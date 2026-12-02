@@ -1,0 +1,5 @@
+.DS_Store
+**/papers/
+**/refs/
+**/downloads/
+**/stderr.log
