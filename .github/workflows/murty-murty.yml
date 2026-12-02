@@ -1,0 +1,24 @@
+name: Murty-Murty constants and numerics
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install mpmath and numpy
+        run: pip install mpmath==1.3.0 numpy==2.3.4
+      - name: Constants of Theorem 1 (murty-murty/proof.md)
+        run: python murty-murty/constants.py
+      - name: Fan-Pomerance Table 1 up to 10^7, and the 10^5 brute force
+        run: cd murty-murty/numerics && python table.py 7
+      - name: Region split of S2 up to 10^7 (must match Fan-Pomerance S2)
+        run: |
+          cd murty-murty/numerics && cc -O2 -o split split.c -lm
+          ./split 7 | tee out.txt
+          grep -q "S2=2.992385" out.txt

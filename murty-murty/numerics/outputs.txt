@@ -1,0 +1,20 @@
+# Outputs recorded 2026-12-02 on an Apple-silicon Mac (cc -O2). Re-run with: cc -O2 -o split split.c && ./split K, etc.
+
+## split.c — ordered prime pairs with lcm(p-1,q-1) <= X, split by g = gcd, a = (p-1)/g, b = (q-1)/g
+X=10^4  S2=2.817500  small=0.1682  middle=0.5495  hard=0.2823   (shares; heuristic limit 0.4548 0.3825 0.1627)
+X=10^5  S2=2.886360  small=0.2040  middle=0.5311  hard=0.2649
+X=10^6  S2=2.950910  small=0.2309  middle=0.5170  hard=0.2522
+X=10^7  S2=2.992385  small=0.2524  middle=0.5068  hard=0.2408
+X=10^8  S2=3.021667  small=0.2696  middle=0.4986  hard=0.2318
+X=10^9  S2=3.043042  small=0.2840  middle=0.4917  hard=0.2243   (S2 matches Fan-Pomerance 3.043042188)
+
+## split2.c — U(X) of proof.md (d-parametrisation), hard part and squares part as shares of U
+X=10^5  T/logX=2.4131  hard=0.1790  squares=0.1494  (limits 0.162, 0.140)
+X=10^6  T/logX=2.4921  hard=0.1817  squares=0.1528
+X=10^7  T/logX=2.5567  hard=0.1831  squares=0.1546
+X=10^8  T/logX=2.6101  hard=0.1837  squares=0.1557
+
+## model2.c — same as split2.c with 1_P(n) replaced by (d/phi(d))/log n (random-prime model)
+model X=10^5  T/logX=4.0096  hard=0.1974  squares=0.1709
+model X=10^6  T/logX=3.9597  hard=0.1938  squares=0.1684
+model X=10^7  T/logX=3.9162  hard=0.1909  squares=0.1662
