@@ -18,8 +18,9 @@ Checked here, exactly (rational arithmetic, no floating point):
      space, so the Fourier convention cannot hide an error.
   B. Every such CLS reaches row z >= h - (m-1) and row z <= -h + (m-1),
      where m = max |dz|. Checked on the CLS found, and separately by showing
-     that no nonzero E = 0 state lives in the interior rows |z| <= h - m
-     inside a finite eta-window (exact rank computation).
+     that no nonzero E = 0 state lives only in rows z <= h - m, or only in
+     rows z >= -h + m, inside a finite eta-window (exact rank computation;
+     a sanity check, not a proof).
 
 Exit status is nonzero if any check fails.
 Run: uv run --with sympy python check_cls.py
@@ -120,28 +121,33 @@ def apply_H(psi, L, V, hops):
     return out
 
 
-def no_interior_state(L, V, hops, window):
-    """Claim B, independently: no nonzero E = 0 state supported in |z| <= h - m, 0 <= eta < window."""
+def no_one_sided_state(L, V, hops, window):
+    """Claim B, independently, on a finite eta-window: no nonzero E = 0 state supported in rows
+    z <= h - m (away from the top edge), and none in rows z >= -h + m (away from the bottom edge).
+    Returns None when the strip has no such rows (nothing to test)."""
     h = (L - 1) // 2
     m = max(abs(dz) for dz, _ in hops)
-    rows_in = [z for z in range(-h, h + 1) if abs(z) <= h - m]
-    if not rows_in:
-        return True
-    unknowns = [(z, e) for z in rows_in for e in range(window)]
-    col = {s: j for j, s in enumerate(unknowns)}
     spread = max(abs(de) for _, de in hops)
-    eqs = []
-    for z in range(-h, h + 1):
-        for e in range(-spread - 1, window + spread + 1):
-            row = [0] * len(unknowns)
-            if (z, e) in col:
-                row[col[(z, e)]] += sp.Rational(V[z].numerator, V[z].denominator)
-            for dz, de in hops:
-                if (z + dz, e + de) in col:
-                    row[col[(z + dz, e + de)]] -= 1
-            if any(row):
-                eqs.append(row)
-    return sp.Matrix(eqs).rank() == len(unknowns)
+    results = []
+    for rows_in in ([z for z in range(-h, h + 1) if z <= h - m], [z for z in range(-h, h + 1) if z >= -h + m]):
+        if not rows_in:
+            return None
+        unknowns = [(z, e) for z in rows_in for e in range(window)]
+        col = {s: j for j, s in enumerate(unknowns)}
+        eqs = []
+        for z in range(-h, h + 1):
+            for e in range(-spread - 1, window + spread + 1):
+                row = [QQ(0)] * len(unknowns)
+                if (z, e) in col:
+                    row[col[(z, e)]] += QQ(V[z].numerator, V[z].denominator)
+                for dz, de in hops:
+                    if (z + dz, e + de) in col:
+                        row[col[(z + dz, e + de)]] -= QQ(1)
+                if any(row):
+                    eqs.append(row)
+        rank = DomainMatrix(eqs, (len(eqs), len(unknowns)), QQ).rank()
+        results.append(rank == len(unknowns))
+    return all(results)
 
 
 def main():
@@ -156,7 +162,7 @@ def main():
         cases.append((name, 9, "V = 0", {z: Fraction(0) for z in range(-4, 5)}))
 
     ok = True
-    print("| direction | L | potential | kernel dim over Q(x) | CLS sites | z-range | eta-range | H psi = 0 | touches both z-edges | no interior state |")
+    print("| direction | L | potential | kernel dim over Q(x) | primitive CLS sites | z-range | eta-range | H psi = 0 | touches both z-edges | no one-sided state (window 6) |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     for name, L, label, V in cases:
         hops = HOPS[name]
@@ -167,16 +173,17 @@ def main():
             print(f"| {name} | {L} | {label} | 0 | - | - | - | FAIL: no kernel | - | - |")
             ok = False
             continue
+        assert psi and all(c != 0 for c in psi.values()), "empty or zero CLS"
         residual = apply_H(psi, L, V, hops)
         zs = [z for z, _ in psi]
         es = [e for _, e in psi]
         edges = max(zs) >= h - (m - 1) and min(zs) <= -h + (m - 1)
-        interior = no_interior_state(L, V, hops, window=6) if L <= 15 else None
+        interior = no_one_sided_state(L, V, hops, window=6) if L <= 15 else "not run"
         good = (not residual) and edges and interior is not False
         ok &= good
         print(f"| {name} | {L} | {label} | {dim} | {len(psi)} | {min(zs)}..{max(zs)} | {min(es)}..{max(es)} | "
               f"{'yes' if not residual else 'NO'} | {'yes' if edges else 'NO'} | "
-              f"{'yes' if interior else ('not run' if interior is None else 'NO')} |")
+              f"{ {True: 'yes', False: 'NO', None: 'n/a (no such rows)', 'not run': 'not run'}[interior] } |")
 
     # The smallest example, printed in full.
     V3 = {-1: Fraction(-1), 0: Fraction(0), 1: Fraction(1)}
@@ -184,7 +191,11 @@ def main():
     print("\nL = 3, direction (1,1), V = (-1, 0, 1): CLS amplitudes psi(z, eta):")
     for (z, e), c in sorted(psi3.items()):
         print(f"  psi({z:+d}, {e:+d}) = {c}")
-    print("  H psi = 0 in real space:", not apply_H(psi3, 3, V3, HOPS["(1,1)"]))
+    expected = {(-1, 0): -1, (-1, 1): -1, (0, 1): 1, (1, 1): 1, (1, 2): 1}
+    ok3 = (not apply_H(psi3, 3, V3, HOPS["(1,1)"])) and (psi3 == {k: Fraction(v) for k, v in expected.items()}
+                                                       or psi3 == {k: Fraction(-v) for k, v in expected.items()})
+    print("  H psi = 0 in real space, and equal to the README example:", ok3)
+    ok &= ok3
 
     print("\nALL CHECKS PASSED" if ok else "\nSOME CHECK FAILED")
     sys.exit(0 if ok else 1)
