@@ -11,7 +11,7 @@
 | `brief.md` | The question, as given to both models | |
 | `gemini/answer.md` | Gemini 4 Neon attempt (PARTIAL) | first pass `review-gemini.md`; full referee `xreview/claude-on-gemini/review.md` |
 | `claude/answer.md` | Claude attempt (PARTIAL) | full referee `xreview/gemini-on-claude/review.md` (Gemini) |
-| `notes-norm-formulation.md` | Our restatement of (★) using finite objects only | **nobody yet** |
+| `notes-norm-formulation.md` | Our restatement of (★) using finite objects only | Gemini referee `xreview/gemini-on-norm/review.md`: one gap (fixed), one wrong side remark (fixed) |
 
 ## What is established
 
@@ -24,6 +24,8 @@
 | 3 | **Joint ⇒ single.** For k uncountable, if the Φ_λ at level r are jointly faithful, one of them is faithful | Claude Thm B | Gemini referee | none |
 | 4 | **T1 ⇔ (★)** for finitely many simples, p > 2, any algebraically closed k | Gemini Thm C(2) (any k); Claude Thm C (uncountable k) | each referee accepted the other model's version, with fixes | (i) CF Remark 4.4 over field extensions; (ii) base change of tensor categories to K ⊇ k; (iii) projectivity detection for infinite-dimensional modules, BIKP arXiv:1510.06773 Thm 5.3, plus Chouinard for arbitrary modules. "T1 ⇒ (★)" needs none of these |
 | 5 | Unipotent or even-pointed C is Tannakian, so T1 holds with r = 1 | prior art: Coulembier–Etingof, appendix to arXiv:1901.00528 | | |
+| 6 | **Norm degrees.** N(C) (degrees n where some u^{⊗n}, u : 1 ↪ W, factors through im Tr_n) contains 1..p−1 and is closed under carry-free addition. So its least gap is a power of p. T1 ⇒ some p^r ∉ N(C) ⇒ (★) | Claude (orchestrator), `notes-norm-formulation.md` | Gemini referee | none for these directions |
+| 7 | For r = 1: p ∉ N(C) ⇔ C is Frobenius exact, for every p > 0. Not object by object when p ≥ 3: Gemini gives a Ver_9 example, which we have not checked | Gemini referee | orchestrator read the proof, not the Ver_9 example | none |
 
 > **(★)** Some M_n = ω(I(1)^{⊗n}) is a non-projective kS_n-module.
 
@@ -35,7 +37,7 @@ On condition (i): Remark 4.4 is asserted in 2610.04096 without proof. Both refer
 - `notes-norm-formulation.md` restates (★):
   > for some r, no u^{⊗p^r} (u : 1 ↪ W) factors through the image of the symmetrizer on W^{⊗p^r}.
 
-  The least degree that fails to be a norm degree is a power of p. **Needs a second reader.**
+  The least degree that fails to be a norm degree is a power of p. Refereed once (items 6–7 above). The referee's view: the restatement is clean but suggests no attack by itself, since nothing yet bounds the witnesses W_r.
 
 ## Corrections the referees asked for
 
@@ -60,7 +62,7 @@ Record of what each referee flagged:
 
 ## Suggested next steps
 
-1. A second reader for `notes-norm-formulation.md`.
+1. ~~A second reader for `notes-norm-formulation.md`~~ (done 2026-12-02; Gemini).
 2. Attack (★) directly. Promising tests:
    - categories with exactly two simples;
    - Ver_{p^2} ⊠ Rep U for unipotent U;
