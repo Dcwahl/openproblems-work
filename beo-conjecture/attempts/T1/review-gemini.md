@@ -2,7 +2,7 @@
 
 - Attempt: `gemini/answer.md` (Gemini 4 Neon, run 2026-12-01 from `brief.md`). Raw output; only local file paths were edited.
 - Reviewer: Claude (Opus 5.5), 2026-12-02. First pass, one reviewer. Nothing here is checked by a person.
-- An independent Claude attempt on the same brief is in progress. A cross-review comes after it lands.
+- **Superseded in part by the cross-review** (`xreview/claude-on-gemini/review.md`, a separate Claude referee, 2026-12-02). That referee checked line by line what this first pass left unchecked, and found no wrong step. It reverses one call made here: **Steps 7–8 hold up** (with fixes), so Theorem C(2) is accepted, conditionally. Updated rows are marked ⟳.
 
 ## Verdict
 
@@ -11,10 +11,10 @@
 | Claim in the attempt | Our status | Matters for |
 |---|---|---|
 | Theorem A: if every simple is even invertible (p > 2), C is Tannakian | **Known.** See below. | Nothing new |
-| Proposition B: moderate growth + one nonzero projective ⇒ some Φ_λ exact (any p) | **Outline checked, looks right.** Step 5 not checked line by line. | T2: reduces it to the dimension-descent half |
-| Theorem C(1): Φ_λ exact ⇔ Θ_λ(ω(I(1)^{⊗p^r})) ≠ 0, with I(1) the injective hull of 1 in Ind C | Claim 3.1 checked. Claim 4.1 (infinite-dimensional version of CF Thm 3.21) **not checked.** | T1: restates it as a question about one module |
-| Theorem C(2): under (S), T1 ⇔ some M_n = ω(I(1)^{⊗n}) is non-projective over kS_n | Rests on Steps 7–8, which Gemini marks UNSURE. **Treat as open.** | T1 |
-| Proposition D: T1 ⇔ "incompressible + f.g. + (S) ⇒ finite" | Plausible from CF Prop 4.16 and Remark 4.4; not checked | Framing only |
+| Proposition B: moderate growth + one nonzero projective ⇒ some Φ_λ exact (any p) | ⟳ **Accepted by two readers.** Step 5 checked by the cross-referee. | T2: reduces it to the dimension-descent half |
+| Theorem C(1): Φ_λ exact ⇔ Θ_λ(ω(I(1)^{⊗p^r})) ≠ 0, with I(1) the injective hull of 1 in Ind C | ⟳ **Accepted.** Claim 3.1 checked here; Claim 4.1 checked line by line against CF §3 by the cross-referee, plus a numerical test (p = 3, r = 2). The independent Claude attempt proves the same criterion (its Theorem A). | T1: restates it as a question about one module |
+| Theorem C(2): under (S), T1 ⇔ some M_n = ω(I(1)^{⊗n}) is non-projective over kS_n | ⟳ **Accepted with fixes, conditionally**, over any algebraically closed k. Conditional on CF Remark 4.4 (over a field extension K), base change of tensor categories to K, and BIKP Thm 5.3 (cite it in place of Friedlander–Pevtsova 2007, whose proof BIKP says was flawed). | T1: the open part is (★) alone |
+| Proposition D: T1 ⇔ "incompressible + f.g. + (S) ⇒ finite" | ⟳ **Accepted, conditional on Remark 4.4.** Also needs "a tensor subcategory of a finite tensor category is finite" (EGNO §6.3). | Framing only |
 
 ## 1. Theorem A is already known
 
@@ -58,6 +58,13 @@ If it holds, T1 becomes: find r and a *k-rational* λ such that one specific inf
 
 ## 4. Where it stops (Steps 7–8, UNSURE)
 
+> ⟳ **Update after cross-review.** The paragraph below was too pessimistic. The cross-referee checked Steps 7–8 and found the descent sound. It goes like this:
+> - Over a large field K, Remark 4.4 turns Φ_μ-exactness of C_K into a tensor functor C_K → Ver_{p^r}(K).
+> - Ver_{p^r} is finite, so the finite case (CF Cor 4.9) gives a parameter ν defined over k itself.
+> - Freeness over k[c]/(c^p) is unchanged by field extension, so C is Φ_ν-exact.
+>
+> This also closes the countable-field gap (F2) of the Claude attempt. Under the stated conditions, the only open input for T1 is (★).
+
 For infinite-dimensional modules over kE_r, non-projectivity is not always seen at k-rational points. It can need generic points over a field extension K/k (Benson–Carlson–Rickard rank varieties; Friedlander–Pevtsova π-points). Gemini passes to C_K and then tries to descend back to k using finitely many simples. Both steps are marked UNSURE and we have not checked them. Even granting them, the missing input stays:
 
 > **(★)** If C is finitely generated with finitely many simples (p > 2), some M_n = ω(I(1)^{⊗n}) is non-projective over kS_n.
@@ -74,6 +81,6 @@ We checked none of these; they are recorded as leads.
 
 ## Next
 
-- Wait for the independent Claude attempt, then cross-review: each model checks the other's key steps (Gemini: Steps 3–6 and 7–8; Claude: whatever it claims).
-- Check Claim 4.1 against CF §3 (needs a read of §3).
+- ~~Wait for the independent Claude attempt, then cross-review.~~ Done for Gemini's answer (`xreview/claude-on-gemini/review.md`). Gemini's review of Claude's answer is running.
+- ~~Check Claim 4.1 against CF §3.~~ Done by the cross-referee.
 - If Proposition B holds up, give it a Lean *statement* (no proof) and add it to the subcase map.

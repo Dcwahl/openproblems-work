@@ -39,7 +39,7 @@ The same in terms of vectors: let P(1) ↠ 1 be the projective cover of 1 in Pro
 - Then its invariant vector would be a norm, because projective modules of any dimension have vanishing Tate H^0.
 - That norm would come from a finite Z ⊂ I(1), so p^r ∈ N(C) via (Z, u_Z).
 
-**Together with Claude's Theorem C** (conditional on (BB1)–(BB4); k uncountable), this gives:
+**Together with (★) ⇒ T1.** This is Gemini's Theorem C(2), accepted by the cross-referee for C with finitely many simples, p > 2 and any algebraically closed k. It is conditional on Remark 4.4 over field extensions, base change, and BIKP Thm 5.3; Claude's Theorem C gives the same for uncountable k. Together they give:
 
 > T1 ⇔ N(C) is not all of ℕ_{≥1} ⇔ for some r, no u^{⊗p^r} (u : 1 ↪ W, W ∈ C) factors through the image of the symmetrizer on W^{⊗p^r}.
 
