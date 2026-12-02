@@ -31,6 +31,13 @@
 - Coulembier–Stroiński–Zorman, [2501.06629](https://arxiv.org/abs/2501.06629): simple algebras; Thm 7.1 gives uniqueness in the finite case.
 - Coulembier–Etingof–Ostrik, [2511.08859](https://arxiv.org/abs/2511.08859): tensor ideals of abelian type.
 - Newton, [2601.11084](https://arxiv.org/abs/2601.11084): higher Verlinde categories of reductive groups.
+- Coulembier–Sherman, [2608.13137](https://arxiv.org/abs/2608.13137) (Aug 2026): semisimple, artinian simple and absolutely flat commutative algebras in Ind C coincide in moderate-growth categories, unconditionally in some and in all "if we accept the main conjectures". Relevant to the general case (§4 of `04-subcases.md`). Its appendix gives a tensor category with finite-dimensional Homs but objects of infinite length.
+- Benson–Etingof, [2008.13149](https://arxiv.org/abs/2008.13149): cohomology in symmetric tensor categories in characteristic p. Possibly relevant to the Ext/cohomology side of T1.
+
+### Read for T1 (2026-12-02)
+
+- Etingof–Gelaki, [1901.00528](https://arxiv.org/abs/1901.00528), with an appendix by Coulembier–Etingof. Thm 7.1: for p > 2, a symmetric tensor category with the Chevalley property whose semisimple part is integral fusion is super-Tannakian, and Tannakian if unipotent. Prop 7.2: for char ≠ 2 the maximal Tannakian and super-Tannakian subcategories are Serre. This makes the "even-pointed / unipotent" case of T1 known.
+- Etingof–Ostrik, [1912.12947](https://arxiv.org/abs/1912.12947) §9: the Serre closure of a Frobenius-exact subcategory is Frobenius exact (p > 2); Cor 9.5: C_ex is Serre.
 
 ## Notes on how this field is moving
 
