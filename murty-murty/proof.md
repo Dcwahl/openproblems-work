@@ -5,6 +5,9 @@
 Refereed once by another AI model (Gemini 4 Neon, `review/review.md`); its fixes are applied, see the end.
 Not checked by a person. Nothing here claims the Murty–Murty conjecture itself.
 
+**Update (2026-12-02):** Theorem 1 below is superseded by Theorem A in [sharp-lower-bound.md](sharp-lower-bound.md),
+which proves $\liminf M_2(x)/\log x\ge\zeta(2)^2\zeta(3)/\zeta(6)$ unconditionally, using Lemma 2.1 of this file.
+
 ## Statements
 
 Let $\omega^*(n)=\#\{p \text{ prime}: p-1\mid n\}$ and $M_2(x)=\frac1x\sum_{n\le x}\omega^*(n)^2$. Murty and Murty

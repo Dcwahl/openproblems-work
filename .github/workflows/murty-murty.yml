@@ -22,3 +22,8 @@ jobs:
           cd murty-murty/numerics && cc -O2 -o split split.c -lm
           ./split 7 | tee out.txt
           grep -q "S2=2.992385" out.txt
+      - name: Positivity-in-n numerics of Theorem A up to 10^6 (murty-murty/sharp-lower-bound.md)
+        run: |
+          cd murty-murty/numerics && cc -O2 -o npos npos.c -lm
+          ./npos 6 30 | tee npos.txt
+          grep -qF "(2<w,W>-|W|^2)/(XlogX)=2.4526" npos.txt
