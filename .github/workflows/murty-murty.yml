@@ -27,3 +27,7 @@ jobs:
           cd murty-murty/numerics && cc -O2 -o npos npos.c -lm
           ./npos 6 30 | tee npos.txt
           grep -qF "(2<w,W>-|W|^2)/(XlogX)=2.4526" npos.txt
+      - name: Constant K of Theorem B (murty-murty/upper-bound.md)
+        run: python murty-murty/constants_K.py
+      - name: Finite checks of the lemmas of Theorem B
+        run: python murty-murty/numerics/check_lemmas.py

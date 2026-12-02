@@ -7,6 +7,7 @@ Not checked by a person. Nothing here claims the Murty–Murty conjecture itself
 
 **Update (2026-12-02):** Theorem 1 below is superseded by Theorem A in [sharp-lower-bound.md](sharp-lower-bound.md),
 which proves $\liminf M_2(x)/\log x\ge\zeta(2)^2\zeta(3)/\zeta(6)$ unconditionally, using Lemma 2.1 of this file.
+[upper-bound.md](upper-bound.md) proves the explicit unconditional bound $\limsup M_2(x)/\log x\le4.7577$.
 
 ## Statements
 
