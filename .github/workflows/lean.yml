@@ -1,0 +1,21 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+      - name: List every sorry (each must be an open problem's statement)
+        working-directory: lean
+        run: |
+          echo "Open problems are stated with a deliberate sorry. Every sorry below must be one of those:"
+          grep -rnwE "sorry" OpenProblems --include=*.lean | grep -v '`sorry`' || true
