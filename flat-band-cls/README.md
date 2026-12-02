@@ -12,7 +12,7 @@ openproblems.space problem `440609957406`, from A. Mallick and A. Andreanov, *Fl
   - So no compact localized state of bounded size survives as the width grows.
 - **Caveat on finite strips.** The paper proves that its flat band exists by counting eigenvalues, and that argument works on strips of odd width L. On such a strip the system is a one-dimensional translation-invariant lattice with an L-site unit cell. So, by the one-dimensional case of Read's theorem (the paper's ref. [36]), its E = 0 flat band does host compact localized states (Proposition 2). Example: 5 sites at L = 3. By Proposition 3 these states are pinned to both edges. They are finite-size states, not bulk ones.
 
-**Scope.** The hopping must have finite range, and this is essential. With exponentially decaying hopping that still satisfies the paper's symmetry conditions, a compact eigenstate can exist (example under Scope). The paper's examples are all finite-range. Propositions 2 and 3 are written for the paper's two-dimensional lattices; they extend to slabs in higher dimensions (Scope).
+**Scope.** The hopping must have finite range, and this is essential. With exponentially decaying hopping that still satisfies the paper's symmetry conditions, a compact E = 0 eigenstate can exist even in the bulk (example under Scope). So if "arbitrary range" in the paper includes infinite range, that general version of the conjecture is false. The paper's examples are all finite-range. Propositions 2 and 3 are written for the paper's two-dimensional lattices; they extend to slabs in higher dimensions (Scope).
 
 **Status:** written by Claude (an AI model), checked by an exact computer-algebra script, and refereed by Gemini 4 Neon (an AI model). The referee report is `review/review.md`; the version it reviewed is `review/writeup-under-review.md`. Its fixes are applied here. Not checked by a person. We do not claim the arguments are new: Proposition 2 is a special case of Read, PRB 95, 115309 (2017), and Propositions 1 and 3 are elementary.
 
@@ -93,7 +93,8 @@ So the paper's Bloch eigenstates, which its numerics show localized along z in t
   - The state has generating function (x² + x⁻² + 4)(1 + x − x⁻¹): seven sites, with amplitudes 1, 1, 3, 4, −3, 1, −1 at n = 3 down to −3.
   - The potential is odd and bounded: V(±2) = ±1, V(±1) = ±1/3, and 0 elsewhere.
   - Then Hψ = 0, so Proposition 1 fails once the hopping range is infinite.
-  - The paper speaks of "arbitrary range" hopping but uses finite-range examples. Its conjecture, for infinite-range hopping, is not settled here.
+  - **The 2D version.** Put the example on the paper's 2D lattice, with hopping only along z (l_η = 0, which satisfies its Eq. (7)). Then ψ(z) δ_{η,0} is a compact E = 0 eigenstate on the infinite lattice, and also in the bulk of every strip of width ≥ 7, away from both edges. So with infinite-range hopping allowed, the bulk statement fails in general.
+  - **Still open.** For the paper's specific potentials (Aubry–André, arctan, polynomial) combined with infinite-range hopping, we have no answer.
 - **Higher dimensions.** Proposition 1 holds for every d. Propositions 2 and 3 extend to slabs |z| ≤ h in ℤ^d:
   - use Laurent polynomials in d − 1 variables; one vanishing on the torus vanishes identically;
   - the ring is still a unique factorization domain;
