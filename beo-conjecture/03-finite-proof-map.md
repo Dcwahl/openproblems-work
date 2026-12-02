@@ -48,3 +48,11 @@ Known partial extensions:
 - Exactness detection works under (P) alone (CF26 Lemma 2.2.2). Lemma 4.8 plausibly needs only a projective cover of 1 plus a projective injective hull of 1.
 
 So each of the two "half-finite" classes is missing exactly one half of the proof. See `04-subcases.md`.
+
+## Cross-check against the independent OpenAI proof
+
+OpenAI's proof (openai/math family 208, see `02-literature.md`) has the same two-door structure.
+- **Selection of an exact Φ (§4–6).** It uses a projective generator P: the module Hom(P, P^{⊗p^r}) over E_r, and "exact evaluation by a projective generator detects internal norm maps" (start of §5). Exactness follows once Θ(Hom(Q, P^{⊗q})) ≠ 0 for projectives P, Q (Prop 4.3).
+- **Removal of the C factor (§7).** This is an FPdim descent on the finite graph of simple constituents. It needs "only finitely many simple isomorphism classes" (§7, on the Etingof–Ostrik inputs).
+
+Idea for target T1, unverified: the norm-map criterion in §5 is stated through ω = Hom(P, −). For an E-object X in C, however, the norm ν_H(X): X_H → X^H is a morphism *in C* (§5.1). An internal version of "projectivity" that needs no P is a natural candidate replacement.
