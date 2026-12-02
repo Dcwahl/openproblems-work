@@ -1,0 +1,17 @@
+name: Flat-band CLS check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install sympy
+        run: pip install sympy==1.14.0
+      - name: Exact check of compact localized states (flat-band-cls/README.md)
+        run: python flat-band-cls/check_cls.py
