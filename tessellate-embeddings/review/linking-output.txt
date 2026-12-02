@@ -1,0 +1,24 @@
+type 1, outer facet (0, 1, 2, 3): embedding True, tiles the outer facet True, Conway-Gordon parity in all 28 K6 True
+type 1, outer facet (4, 5, 6, 7): embedding True, tiles the outer facet True, Conway-Gordon parity in all 28 K6 True
+  |lk| independent of the outer facet: True
+  polytope: cyclic C(8,4) True, 16 combinatorial automorphisms; the 16 linked triangles are exactly the non-2-face triangles: True
+  linking graph: degree sequence {3: 8, 4: 8}; edges joining two degree-3 triangles: 8
+  |lk| distribution over the 280 disjoint triangle pairs: {0: 252, 1: 28}; 16 triangles are in some linked pair
+type 2, outer facet (0, 1, 2, 5): embedding True, tiles the outer facet True, Conway-Gordon parity in all 28 K6 True
+type 2, outer facet (4, 5, 6, 7): embedding True, tiles the outer facet True, Conway-Gordon parity in all 28 K6 True
+  |lk| independent of the outer facet: True
+  polytope: cyclic C(8,4) False, 2 combinatorial automorphisms; the 16 linked triangles are exactly the non-2-face triangles: True
+  linking graph: degree sequence {3: 9, 4: 6, 5: 1}; edges joining two degree-3 triangles: 7
+  |lk| distribution over the 280 disjoint triangle pairs: {0: 252, 1: 28}; 16 triangles are in some linked pair
+type 3, outer facet (0, 1, 2, 3): embedding True, tiles the outer facet True, Conway-Gordon parity in all 28 K6 True
+type 3, outer facet (4, 5, 6, 7): embedding True, tiles the outer facet True, Conway-Gordon parity in all 28 K6 True
+  |lk| independent of the outer facet: True
+  polytope: cyclic C(8,4) False, 4 combinatorial automorphisms; the 16 linked triangles are exactly the non-2-face triangles: True
+  linking graph: degree sequence {3: 8, 4: 8}; edges joining two degree-3 triangles: 6
+  |lk| distribution over the 280 disjoint triangle pairs: {0: 252, 1: 28}; 16 triangles are in some linked pair
+
+types 1 and 2: |lk| patterns differ under every relabelling and mirror: True (simple invariant: 8 vs 7)
+types 1 and 3: |lk| patterns differ under every relabelling and mirror: True (simple invariant: 8 vs 6)
+types 2 and 3: |lk| patterns differ under every relabelling and mirror: True (simple invariant: 7 vs 6)
+
+ALL CHECKS PASSED

@@ -1,0 +1,20 @@
+choice 2 of the candidate (labelling, cell pair) list is collision-free
+stellar-subdivided cells (labels; 0..3 = corners of T0, 4..7 = inner): [(1, 2, 5, 6), (2, 3, 4, 5)]
+quotient graph: 7 vertices per cell, degrees {'L': 34, 'n4': 8, 'n5': 9, 'n6': 8, 'n7': 7, 's0': 4, 's1': 4}
+barycentric placement:
+  L: (0, 0, 0)
+  n4: (7/9, 683/1260, 37/140)
+  n5: (277/351, 757/1404, 1/4)
+  n6: (7/9, 647/1260, 33/140)
+  n7: (268/351, 721/1404, 1/4)
+  s0: (313/351, 25217/49140, 17/140)
+  s1: (313/351, 37853/49140, 53/140)
+no barycentric collisions: True
+type 1: decorated cell is an embedding True; 25 small tetrahedra tile T0 True; 28 linked triangle pairs in the K8
+type 2: decorated cell is an embedding True; 25 small tetrahedra tile T0 True; 28 linked triangle pairs in the K8
+type 3: decorated cell is an embedding True; 25 small tetrahedra tile T0 True; 28 linked triangle pairs in the K8
+types 1 and 2: |lk| patterns inequivalent: True
+types 1 and 3: |lk| patterns inequivalent: True
+types 2 and 3: |lk| patterns inequivalent: True
+
+ALL CHECKS PASSED

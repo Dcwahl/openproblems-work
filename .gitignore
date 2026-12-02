@@ -4,3 +4,4 @@
 **/downloads/
 **/stderr.log
 **/answer-under-review.md
+__pycache__/

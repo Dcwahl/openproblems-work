@@ -1,0 +1,221 @@
+"""A 3-periodic graph with three pairwise non-isotopic tessellate embeddings (for the paper's Conjecture 2).
+
+Construction.
+  Base: the Freudenthal (Kuhn) triangulation of R^3 with vertex set Z^3. Each unit cube is cut into 6 tetrahedra
+  along its main diagonal; two lattice points are adjacent iff their difference is +-(a nonzero 0/1 vector), so
+  every vertex has degree 14.
+  Decoration: in the one tetrahedron T0 = [0, e1, e1+e2, e1+e2+e3] of every unit cell, put an affine copy of the
+  Schlegel diagram of a neighborly 4-polytope with 8 vertices (outer facet = T0). This adds 4 inner vertices that,
+  with the 4 corners, span K8. Then stellar-subdivide two of the small tetrahedra (a new vertex joined to the 4
+  corners of that small tetrahedron). The two subdivided cells are chosen so that (a) they are cells in all three
+  diagrams, under suitable labellings, so the abstract graph is the same for all three, and (b) the 4 inner vertices
+  get different neighbourhoods. Condition (b) is what removes barycentric collisions.
+
+Checked here, exactly (rational arithmetic):
+  1. the abstract periodic graph is identical for the three polytope types (same labelled edge list);
+  2. its barycentric placement has no collisions (all vertices have distinct positions), and every vertex has degree >= 3;
+  3. in each of the three embeddings, the decorated cell is a straight-edge embedding and the small tetrahedra tile T0;
+  4. the |lk| pattern of disjoint triangle pairs in the decorated K8 differs between every two types, under every
+     relabelling and mirror image (computed again from the embedded coordinates).
+The README explains why 4 implies that no ambient isotopy of R^3 (or homeomorphism) carries one embedding onto
+another, even composed with a graph automorphism.
+Writes net.cgd (Systre PERIODIC_GRAPH input) and embeddings.json.
+"""
+import itertools
+import json
+import sys
+from fractions import Fraction as Fr
+
+from sympy import QQ
+from sympy.polys.matrices import DomainMatrix
+
+from linking import (canonical_abs, check_embedding, det3, labelled_lk, schlegel, sub, triangle_pairs)
+
+CORNERS = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1)]  # T0; labels 0..3
+FREUDENTHAL = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (0, 1, 1), (1, 0, 1), (1, 1, 1)]
+
+
+def relabel_options(facets, outer):
+    """All bijections polytope-vertex -> label with the outer facet onto 0..3 and the rest onto 4..7."""
+    inner = [v for v in range(8) if v not in outer]
+    for p in itertools.permutations(outer):
+        for q in itertools.permutations(inner):
+            m = {p[i]: i for i in range(4)}
+            m.update({q[i]: 4 + i for i in range(4)})
+            yield m
+
+
+def labelled_cells(facets, outer, m):
+    return {tuple(sorted(m[v] for v in f)) for f in facets if f != outer}
+
+
+def separates(cells):
+    """Do these cells give the 4 inner vertices (labels 4..7) pairwise different sets of stellar neighbours?"""
+    sig = [frozenset(k for k, c in enumerate(cells) if v in c) for v in range(4, 8)]
+    return len(set(sig)) == 4
+
+
+def candidates(types):
+    """Fix type 1's labelling; yield labellings of types 2, 3 and two cells common to all three that separate."""
+    outers = [tuple(T["facets"][0]) for T in types]
+    facets = [[tuple(f) for f in T["facets"]] for T in types]
+    m0 = next(relabel_options(facets[0], outers[0]))
+    cells0 = labelled_cells(facets[0], outers[0], m0)
+    for m1 in relabel_options(facets[1], outers[1]):
+        c01 = cells0 & labelled_cells(facets[1], outers[1], m1)
+        if len(c01) < 2:
+            continue
+        for m2 in relabel_options(facets[2], outers[2]):
+            common = sorted(c01 & labelled_cells(facets[2], outers[2], m2))
+            for pair in itertools.combinations(common, 2):
+                if separates(pair):
+                    yield [m0, m1, m2], list(pair), outers
+
+
+def quotient_edges(stellar):
+    """Edges (u, v, shift) of the quotient graph: the edge joins u in cell 0 to v in cell `shift`."""
+    E = [("L", "L", d) for d in FREUDENTHAL]
+    name = {i: "L" for i in range(4)}
+    name.update({i: f"n{i}" for i in range(4, 8)})
+    shift = {i: CORNERS[i] for i in range(4)}
+    shift.update({i: (0, 0, 0) for i in range(4, 8)})
+    for i in range(4, 8):
+        for c in range(4):
+            E.append((name[i], "L", CORNERS[c]))
+        for j in range(i + 1, 8):
+            E.append((name[i], name[j], (0, 0, 0)))
+    for k, cell in enumerate(stellar):
+        for v in cell:
+            E.append((f"s{k}", name[v], shift[v]))
+    return E
+
+
+def barycentric(E):
+    verts = sorted({u for u, _, _ in E} | {v for _, v, _ in E}, key=lambda s: (s != "L", s))
+    nbrs = {v: [] for v in verts}
+    for u, v, d in E:
+        nbrs[u].append((v, d))
+        nbrs[v].append((u, tuple(-x for x in d)))
+    free = [v for v in verts if v != "L"]
+    idx = {v: i for i, v in enumerate(free)}
+    n = len(free)
+    pos = {"L": (Fr(0),) * 3}
+    rows = [[QQ(0)] * n for _ in range(n)]
+    rhs = [[Fr(0)] * 3 for _ in range(n)]
+    for v in free:
+        i = idx[v]
+        rows[i][i] += QQ(len(nbrs[v]))
+        for w, d in nbrs[v]:
+            if w != "L":
+                rows[i][idx[w]] -= QQ(1)
+            for k in range(3):
+                rhs[i][k] += d[k]
+    A = DomainMatrix(rows, (n, n), QQ)
+    Ainv = A.inv()
+    inv = [[Fr(int(e.numerator), int(e.denominator)) for e in row] for row in Ainv.to_list()]
+    for v in free:
+        i = idx[v]
+        pos[v] = tuple(sum(inv[i][j] * rhs[j][k] for j in range(n)) for k in range(3))
+    deg = {v: len(nbrs[v]) for v in verts}
+    return pos, deg
+
+
+def affine_to_T0(Y, outer_labels):
+    """Affine map R^3 -> R^3 sending Y[outer vertex with label c] to CORNERS[c]. Returns a function."""
+    src = [Y[outer_labels[c]] for c in range(4)]
+    dst = [[Fr(x) for x in CORNERS[c]] for c in range(4)]
+    S = [sub(src[c], src[0]) for c in (1, 2, 3)]  # rows
+    D = [sub(dst[c], dst[0]) for c in (1, 2, 3)]
+    M = DomainMatrix([[QQ(x) for x in r] for r in S], (3, 3), QQ).inv().to_list()
+    Minv = [[Fr(int(e.numerator), int(e.denominator)) for e in r] for r in M]
+
+    def f(y):
+        w = sub(y, src[0])
+        coef = [sum(w[k] * Minv[k][j] for k in range(3)) for j in range(3)]  # w = sum coef_j S_j
+        return [dst[0][k] + sum(coef[j] * D[j][k] for j in range(3)) for k in range(3)]
+    return f
+
+
+def main():
+    types = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "types.json"))
+    tried = 0
+    for maps, stellar, outers in candidates(types):
+        tried += 1
+        E = quotient_edges(stellar)
+        pos, deg = barycentric(E)
+        verts = sorted(pos)
+        collision_free = all(any((pos[v][k] - pos[w][k]).denominator != 1 for k in range(3))
+                             for v, w in itertools.combinations(verts, 2))
+        if collision_free:
+            break
+    else:
+        print("no collision-free choice of two common cells; FAILED")
+        sys.exit(1)
+    print(f"choice {tried} of the candidate (labelling, cell pair) list is collision-free")
+    print(f"stellar-subdivided cells (labels; 0..3 = corners of T0, 4..7 = inner): {stellar}")
+    ok = collision_free and min(deg.values()) >= 3
+    print(f"quotient graph: {len(verts)} vertices per cell, degrees {dict(sorted(deg.items()))}")
+    print("barycentric placement:")
+    for v in verts:
+        print(f"  {v}: ({', '.join(str(x) for x in pos[v])})")
+    print(f"no barycentric collisions: {collision_free}")
+
+    pairs = triangle_pairs()
+    canon = []
+    embeddings = {}
+    for T, m, outer in zip(types, maps, outers):
+        facets = [tuple(f) for f in T["facets"]]
+        Y = schlegel(T["points"], facets, outer)
+        inv = {lab: v for v, lab in m.items()}
+        f = affine_to_T0(Y, {c: inv[c] for c in range(4)})
+        X = [None] * 8
+        for v in range(8):
+            X[m[v]] = f(Y[v])
+        assert all(X[c] == [Fr(x) for x in CORNERS[c]] for c in range(4))
+        cells = sorted(labelled_cells(facets, outer, m))
+        assert all(c in cells for c in stellar)
+        # stellar points at cell centroids; small tetrahedra after subdivision
+        S = [[sum(X[v][k] for v in c) / 4 for k in range(3)] for c in stellar]
+        pts = X + S
+        small = [c for c in cells if c not in stellar]
+        for k, c in enumerate(stellar):
+            for face in itertools.combinations(c, 3):
+                small.append(face + (8 + k,))
+        edges = sorted({tuple(sorted(e)) for c in small for e in itertools.combinations(c, 2)})
+        emb = check_embedding(pts, edges)
+
+        def vol(c):
+            a, b, cc, d = (pts[i] for i in c)
+            return det3(sub(b, a), sub(cc, a), sub(d, a))
+        til = all(vol(c) != 0 for c in small) and sum(abs(vol(c)) for c in small) == Fr(1, 1)  # |det| of T0 is 1
+        L = labelled_lk(X, pairs)
+        canon.append(canonical_abs(L))
+        ok &= emb and til
+        print(f"type {T['type']}: decorated cell is an embedding {emb}; {len(small)} small tetrahedra tile T0 {til}; "
+              f"{sum(1 for v in L.values() if v)} linked triangle pairs in the K8")
+        embeddings[f"type{T['type']}"] = {
+            "inner_vertices": {f"n{v}": [str(x) for x in X[v]] for v in range(4, 8)},
+            "stellar_vertices": {f"s{k}": [str(x) for x in S[k]] for k in range(len(stellar))},
+            "small_tetrahedra_labels": [list(c) for c in small],
+        }
+    for a, b in itertools.combinations(range(3), 2):
+        d = canon[a] != canon[b]
+        print(f"types {types[a]['type']} and {types[b]['type']}: |lk| patterns inequivalent: {d}")
+        ok &= d
+
+    with open("net.cgd", "w") as fh:
+        fh.write("PERIODIC_GRAPH\nID tessellate-counterexample\nEDGES\n")
+        num = {v: i + 1 for i, v in enumerate(verts)}
+        for u, v, d in E:
+            fh.write(f"  {num[u]} {num[v]}  {d[0]} {d[1]} {d[2]}\n")
+        fh.write("END\n")
+        fh.write("# vertex numbering: " + ", ".join(f"{num[v]}={v}" for v in verts) + "\n")
+    with open("embeddings.json", "w") as fh:
+        json.dump({"T0_corners": CORNERS, "stellar_cells": stellar, "quotient_edges": E,
+                   "barycentric": {v: [str(x) for x in pos[v]] for v in verts}, "embeddings": embeddings}, fh, indent=1)
+    print("\nALL CHECKS PASSED" if ok else "\nSOME CHECK FAILED")
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

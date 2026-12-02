@@ -1,0 +1,24 @@
+name: Tessellate embeddings check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tessellate-embeddings
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install sympy
+        run: pip install sympy==1.14.0
+      - name: Regenerate the three neighborly 4-polytopes and compare with types.json
+        run: python neighborly.py 400 > "$RUNNER_TEMP/types.json" && diff "$RUNNER_TEMP/types.json" types.json
+      - name: K8 has three pairwise non-isotopic tessellate embeddings (exact linking numbers)
+        run: python linking.py types.json
+      - name: Periodic graph with three tessellate embeddings (barycentric placement, tilings, invariants)
+        run: python periodic.py types.json && git diff --exit-code net.cgd embeddings.json
