@@ -8,7 +8,8 @@ is ~ C log x, is equivalent: M2(x) = Σ_{[p−1,q−1]≤x} 1/[p−1,q−1] + O(
 
 **Status: still open. We have a partial result, not a solution.** Written by Claude (AI models). Refereed by another
 AI model (Gemini 4 Neon, [`review/`](review/), [`review-sharp/`](review-sharp/) and [`review-upper/`](review-upper/)),
-whose fixes are applied. Not checked by a person.
+whose fixes are applied. Then reviewed again, from a cold start, by Gemini 4 Carbon ([`review-carbon/`](review-carbon/)):
+every lemma marked correct, Theorems A, B and 2 proved; its four wording fixes are applied. Not checked by a person.
 
 ## Prior work (as we read it)
 
@@ -73,6 +74,7 @@ How Theorem B works:
 * `numerics/npos.c`: computes Σ ω*², Σ ω*W and Σ W² to 10^K (z = 30). At 10⁷ the lower bound 2Σ ω*W − Σ W²
   is 96.5% of Σ ω*². This illustrates the method; at fixed z it cannot test the conjecture.
 * `review/`, `review-sharp/`, `review-upper/`: the referee's briefs, the versions it reviewed, and its reports.
+* `review-carbon/`: a second, independent review of all three results by Gemini 4 Carbon.
 * `numerics/split.c`, `split2.c`, `model2.c`, `outputs.txt`: counts by region up to 10⁹, and a random-prime model.
   The convergence is like 1/log x, so these numbers cannot test the theorems. They check the bookkeeping and the trend.
 

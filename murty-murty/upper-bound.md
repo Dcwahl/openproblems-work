@@ -1,7 +1,7 @@
 # An explicit upper bound for the Murty–Murty second moment
 
 2026-12-02. Written by Claude (an AI model). Refereed by Gemini 4 Neon (report: `review-upper/review.md`; verdict:
-Theorems B and B′ proved; its editorial, citation and discussion fixes are applied here). Not checked by a person.
+Theorems B and B′ proved; its editorial, citation and discussion fixes are applied here). Reviewed again by Gemini 4 Carbon from a cold start (`review-carbon/`): no gap or wrong step. Not checked by a person.
 Nothing here claims the Murty–Murty conjecture.
 
 ## Statements
@@ -307,8 +307,8 @@ $$\limsup\frac{U_{\mathfrak B(C)}}{BL}\le\frac{4h}{(i+k)h}J_C\le4\,\frac{i+k+2}{
 Summing over the finitely many $C\in\mathcal C$:
 $\limsup U_R/(BL)\le4(1+2h/\kappa)\int_{R_h}w$, where $R_h=\bigcup\mathcal C$. Here $w$ is extended by the same
 formula to $[0,1]^3$, since cubes may leave $\Delta$. $R_h$ lies in
-$\{y\in[0,1]^3:\ \mathrm{dist}_\infty(y,R)\le h,\ \delta\ge\kappa/2\}$, on which $w\le4/\kappa^2$. As $h\to0$ these
-sets decrease to $R$, because $R$ is closed. So dominated convergence gives $\int_{R_h}w\to V(R)$. Let
+$\{y\in[0,1]^3:\ \mathrm{dist}_\infty(y,R)\le h,\ \delta\ge\kappa/2\}$, on which $w\le4/\kappa^2$. Since $R$ is
+closed, $\mathbf 1_{R_{1/n}}\to\mathbf 1_R$ pointwise as $n\to\infty$ (the $R_{1/n}$ need not be nested). So dominated convergence gives $\int_{R_h}w\to V(R)$. Let
 $n\to\infty$. ∎
 
 **Proposition 6 (= Theorem B′).** There is an absolute $c_*$ such that for every $\eta\in(0,1/10)$,

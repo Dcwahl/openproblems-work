@@ -2,7 +2,7 @@
 
 2026-12-02. Written by Claude (an AI model) for the openproblems.space problem 420622455203
 (Murty–Murty, *A variant of the Hardy–Ramanujan theorem*, Hardy–Ramanujan J. 44 (2021) 32–40).
-Refereed once by another AI model (Gemini 4 Neon, `review/review.md`); its fixes are applied, see the end.
+Refereed by another AI model (Gemini 4 Neon, `review/review.md`); its fixes are applied, see the end. Reviewed again by Gemini 4 Carbon from a cold start (`review-carbon/`): no gap or wrong step.
 Not checked by a person. Nothing here claims the Murty–Murty conjecture itself.
 
 **Update (2026-12-02):** Theorem 1 below is superseded by Theorem A in [sharp-lower-bound.md](sharp-lower-bound.md),
@@ -45,7 +45,7 @@ implies and which we could not find proved.
 ## 0. Notation and inputs
 
 $p,q$ denote primes; $\mathbf 1_P$ is the indicator of the primes; $L=\log x$; $\pi(y;d,1)$ counts primes $\le y$ that
-are $\equiv1 \bmod d$; $E(y;d)=\pi(y;d,1)-\mathrm{li}(y)/\varphi(d)$. The parameters $\eta,\eta',\varepsilon,A$
+are $\equiv1 \bmod d$; $E(y;d)=\pi(y;d,1)-\mathrm{li}(y)/\varphi(d)$, with $\mathrm{li}(y)=\int_2^y dt/\log t$ for $y\ge2$ and $0$ for $y<2$. The parameters $\eta,\eta',\varepsilon,A$
 are fixed while $x\to\infty$. Implied constants are absolute unless a subscript says otherwise, and terms written
 $o(\cdot)$ or $O_{\eta'}(\cdot)$ may depend on the parameters. In particular the bounds $\ll\eta'\log(1/\eta')L$ in
 Lemma 2.1 and $\ll\varepsilon L$, $\ll\varepsilon$ in §6 have absolute constants (for $x\ge x_0(\eta')$, resp.
@@ -59,7 +59,7 @@ $x_0(\varepsilon)$), which is what lets us send $\eta',\varepsilon\to0$ afterwar
   has a member $d\le\sqrt y$, so the sum is $\le 2\sum_{d\le\sqrt y}\pi(y;d,1)\ll \frac{y}{\log y}\sum_{d\le \sqrt y}\frac1{\varphi(d)}\ll y$ by (BT) and (Lan).)
 * **(EH)** (only for Theorem 2) for every $\vartheta<1$, $A>0$: $\sum_{d\le Y^{\vartheta}}\max_{y\le Y}|E(y;d)|\ll Y(\log Y)^{-A}$.
   The usual statement at $y=Y$ implies this one. Fix $\vartheta<\vartheta'<1$. Apply it at level
-  $\vartheta/\vartheta'$ at the points $y_k=Y(1-\Delta)^k\ge Y^{\vartheta'}$, $\Delta=(\log Y)^{-A-1}$. That is
+  $\vartheta/\vartheta'$ at the points $y_k=Y(1-\Delta)^k\ge Y^{\vartheta'}$, $\Delta=(\log Y)^{-A-1}$, together with $y=Y^{\vartheta'}$. That is
   $\ll(\log Y)^{A+2}$ points, each with a larger $A$. Between neighbouring points $\pi(\cdot\,;d,1)$ is monotone,
   so $|E(y;d)|\le\max_k|E(y_k;d)|+O(\Delta y/(\varphi(d)\log y))$. For $y\le Y^{\vartheta'}$ use
   $|E(y;d)|\le y/d+1+\mathrm{li}(y)/\varphi(d)$.
@@ -111,7 +111,8 @@ $\sum_{a\in[A,2A)}\mathbf 1_P(da+1)/a\le \pi(2dA+1;d,1)/A\ll \frac{d}{\varphi(d)
 So the $d$-term is $\ll \frac{1}{\varphi(d)}\frac{\eta'}{\delta}$, and summing with (Lan) gives
 $\ll\eta' L\int_{2\eta'}^1\frac{d\delta}{\delta}\ll \eta'\log(1/\eta')\,L$.
 
-*(iii).* Fix $d\in[x^{\delta_1},x^{\delta_2})$ and let $I_d=[\max(x^{\sigma_1},d x^{\eta'}),x^{\sigma_2})$. Then
+*(iii).* Fix $d\in[x^{\delta_1},x^{\delta_2})$ and let $I_d=[\max(x^{\sigma_1},d x^{\eta'}),x^{\sigma_2})$. (A boundary integer $a=dx^{\eta'}$, counted here although (iii) says $a>dx^{\eta'}$, contributes
+$\le x^{-\eta'}$, inside the first error term below.) Then
 $\sum_{a\in I_d}\mathbf 1_P(da+1)/a=\sum_{q\equiv1(d),\,q-1\in dI_d} d/(q-1)$. Stieltjes integration against
 $d\pi(t;d,1)=dt/(\varphi(d)\log t)+dE(t;d)$ with $f(t)=d/(t-1)$, $|f|\le 2d/t$, $|f'|\le 2d/t^2$ gives
 $$\sum_{a\in I_d}\frac{\mathbf 1_P(da+1)}a=\frac d{\varphi(d)}\int_{I_d}\frac{ds}{s\log(ds)}+O\!\Bigl(x^{-\eta'}\Bigr)+O\Bigl(d\sum_{j:\,2^{j+1}\ge d^2x^{\eta'}}\frac{\max_{t\le2^{j+1}}|E(t;d)|}{2^j}\Bigr),$$
@@ -123,7 +124,7 @@ $\log Y\le3L$, so the moduli satisfy $d\le Y^{1/2}(\log Y)^{-B_0}$ once $x\ge x_
 inner sum is $\ll 2^{j}j^{-2}$ and the total is $\ll L\cdot(\eta'L)^{-2}=o(1)$. The main term is
 $\sum_d \frac{1}{\varphi(d)}G(\log d/L)$ with $G(\delta)=\int_{\max(\sigma_1,\delta+\eta')}^{\sigma_2}\frac{d\sigma}{\delta+\sigma}$ (zero
 if the range is empty), a bounded piecewise-monotone function; partial summation with (Lan) gives
-$BL\int_{\delta_1}^{\delta_2}G+O(1)$, which is $BL\iint_{R\cap\{\sigma\ge\delta+\eta'\}}\frac{1}{\delta+\sigma}$.
+$BL\int_{\delta_1}^{\delta_2}G+O_{\eta'}(1)$ (the total variation of $G$ is $\ll\log(2/\eta')$), which is $BL\iint_{R\cap\{\sigma\ge\delta+\eta'\}}\frac{1}{\delta+\sigma}$.
 
 *(iv).* The same with the roles of $d$ and $a$ exchanged: fix $a$, the modulus is $a$, the singular factor is
 $a/\varphi(a)$, and (Lan) over $a$ gives $BL\iint_{R\cap\{\delta\ge\sigma+\eta'\}}\frac{1}{\delta+\sigma}$.

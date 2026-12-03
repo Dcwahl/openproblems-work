@@ -177,7 +177,9 @@ ambient isotopy of R³, not only isotopies through periodic embeddings, and also
 - **Nicer graphs.** Both examples are built from K8, which is far denser than chemical nets, and so are intrinsically
   linked. The periodic graph has a vertex of degree 34 and no symmetry except translations. Neither says anything
   about the nets the paper studies (ana, rhr, bmn, mok, fau, ...), nor about vertex- or edge-transitive nets, nor
-  about nets of low coordination. A version of the conjecture restricted to such nets is untouched. We computed the
+  about nets of low coordination. A version of the conjecture restricted to such nets is untouched. The same authors' follow-up, *Symmetric
+  vertex- and edge-transitive 3-periodic nets* (Acta Cryst. A, 2026, doi:10.1107/S2053273326005991), studies
+  exactly these nets; it is closed access and we have read only its abstract, which does not mention uniqueness. We computed the
   symmetry of G ourselves, as above, and have not run it through Systre.
 - **Mirror images.** If mirror-image embeddings count as different topologies (strict, orientation-preserving
   ambient isotopy), then any chiral tessellate embedding and its mirror image already give two. We avoid relying on

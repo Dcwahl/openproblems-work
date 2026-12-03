@@ -2,7 +2,7 @@
 
 2026-12-02. Written by Claude (Opus 5.5) for the openproblems.space Murty–Murty problem. Builds on
 `proof.md` (cited below as **[P]**), whose Lemma 2.1 is used as a black box. Refereed by Gemini 4 Neon
-(report: `review-sharp/review.md`; verdict: Theorem A proved, with local gaps, all fixed in this version). Not checked by a person.
+(report: `review-sharp/review.md`; verdict: Theorem A proved, with local gaps, all fixed in this version). Reviewed again by Gemini 4 Carbon from a cold start (`review-carbon/`): no gap or wrong step. Not checked by a person.
 
 ## Statements
 
