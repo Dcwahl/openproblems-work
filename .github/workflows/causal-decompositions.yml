@@ -1,0 +1,47 @@
+name: Causal decompositions checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: causal-decompositions/scripts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install numpy, scipy, sympy
+        run: pip install numpy==2.5.5 scipy==1.18.1 sympy==1.14.0
+      - name: The 15 irreducible 4x4 relations; the four with a full row and a full column
+        run: python enum44.py
+      - name: Zigzag G# (Lorenz-Barrett Fig. 35), exact decomposition of a test unitary
+        run: python lift_step1_checks.py && python lift_step2.py
+      - name: Lorenz-Barrett Fig. 38, exact decomposition of a test unitary
+        run: python run4.py
+      - name: Lorenz-Barrett Fig. 39, exact decomposition of a test unitary
+        run: python run2.py
+      - name: Index of H in the Coxeter group, and its Reidemeister-Schreier presentation
+        run: python coset.py && python rs8.py
+      - name: Reidemeister-Schreier relators versus the pass-through relations
+        run: python rs_relators_check.py ../data/instances/*.npy
+      - name: Exact ring solutions, re-evaluated in numpy
+        run: |
+          for p in pauli_xyz mono_0 twocut_k1_s4 twocut_k2_s4 twocut_k3_s1 twocut_k3_s2 fg_octa_2 fg_octa_6 fg_icosa_2 fg_icosa_7; do
+            python check_ring.py ../data/instances/$p.npy ../data/solutions/ring8_best_${p}_d2_n1.npy 2 1e-12
+          done
+          python check_ring.py ../data/instances/qudit_k3_s3.npy ../data/solutions/ring8k_best_qudit_k3_s3_d3_n1.npy 3 1e-12
+          python check_ring.py --tensor ../data/instances/twocut_k3_s1.npy ../data/solutions/ring8_best_twocut_k3_s1_d2_n1.npy ../data/instances/twocut_k1_s4.npy ../data/solutions/ring8_best_twocut_k1_s4_d2_n1.npy 2 1e-12
+      - name: Best (non-zero) ring data found for three-cut instances, re-evaluated
+        run: |
+          for p in fg_icosa_11 fg_icosa_5 fg_octa_1 pt0_xyz xi3fam_10; do
+            python check_ring.py ../data/instances/$p.npy ../data/solutions/ring8_best_${p}_d2_n1.npy 2
+          done
+          python check_ring.py ../data/instances/pt0_xyz.npy ../data/solutions/ring8_best_pt0_xyz_d3_n1.npy 3
+      - name: Staircase representations with non-trivial triple commutators
+        run: python circrep.py 2 0
+      - name: Hexagon Weyl code with exact three-cut arc knowledge (n = 3)
+        run: python hexweyl2.py 3

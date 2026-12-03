@@ -1,0 +1,322 @@
+# Part II. The crown case
+
+Written by Claude (an AI model). Not checked by a person. Scripts are in [`scripts/`](scripts/); data is in
+[`data/`](data/). Notation follows [lifting.md](lifting.md) §0.
+
+The **crown** is G_M = {(a_i, b_j) : i ≠ j} on three inputs and three outputs. It is the only relation with
+|A|, |B| ≤ 3 that Corollary B of Part I leaves open. Its G♯ is Lorenz–Barrett's Fig. 34. This part studies one family
+of unitaries with that causal structure.
+
+**What is proved here (§§1–5):**
+* the family and why it matters for Conjecture 4.13;
+* an exact reformulation of a natural class of circuits as a problem about group representations;
+* structural facts about that problem;
+* a no-go-type lemma.
+
+**What is only numerical (§§6–7):** which members of the family are solvable. **We do not settle the crown case.**
+
+## 1. The pass-through family
+
+Let Γ be the group with generators x, y, z and relations
+
+  y x y⁻¹ z y = x z x⁻¹ y x = z y z⁻¹ x z  (=: r).
+
+An **instance** is a unitary representation σ of Γ on C^K, i.e. unitaries x, y, z ∈ U(K) satisfying these relations
+(we use the same letters for the matrices). Put R_000 = 1, R_100 = x, R_010 = y, R_001 = z, R_011 = zy, R_101 = xz,
+R_110 = yx and R_111 = r. Define
+
+  U_σ |a1 a2 a3⟩_A |e⟩_E = |a3⟩_{B1} |a1⟩_{B2} |a2⟩_{B3} ⊗ R_a |e⟩_F.
+
+So each B_j is a copy of one input bit, and E is the "environment" input.
+
+**Proposition 1.** U_σ is unitary, and its causal structure lies in the crown's G♯: a1 ↛ B1, a2 ↛ B2, a3 ↛ B3.
+
+*Proof.* Unitarity is clear. C_{B1} is spanned by the diagonal operators |s⟩⟨s|_{A3} ⊗ 1 and by
+Σ_{a1,a2} |a1 a2 1⟩⟨a1 a2 0| ⊗ R_{a1a21}⁻¹R_{a1a20} and its adjoint. So a1 ↛ B1 iff R_{a1a21}⁻¹R_{a1a20} does not
+depend on a1:
+* for a2 = 0 both are z⁻¹;
+* for a2 = 1 they are (zy)⁻¹y = y⁻¹z⁻¹y and R_111⁻¹yx, which agree iff R_111 = yxy⁻¹zy.
+
+In the same way, a2 ↛ B2 iff R_111 = zyz⁻¹xz: compare R_101⁻¹R_001 = z⁻¹x⁻¹z with R_111⁻¹R_011 = R_111⁻¹zy. And
+a3 ↛ B3 iff R_111 = xzx⁻¹yx: compare R_110⁻¹R_100 = x⁻¹y⁻¹x with R_111⁻¹R_101 = R_111⁻¹xz. The other comparisons
+(those not involving R_111) hold automatically. With R_111 = r, all three hold by the defining relations of Γ. ∎
+
+So, given the other seven R_a, the relations of Γ are exactly the conditions for U_σ to have the crown's causal
+structure.
+
+**The ξ's.** Put
+
+  ξ1 := z y⁻¹ z⁻¹ y,  ξ2 := x z⁻¹ x⁻¹ z,  ξ3 := y x⁻¹ y⁻¹ x,
+
+and, for any unitaries x, y, z, r1 := yxy⁻¹zy, r2 := xzx⁻¹yx, r3 := zyz⁻¹xz. Expanding the words gives
+
+  r2⁻¹r3 = x⁻¹ (y⁻¹ ξ2 y ξ2⁻¹) x,  r1⁻¹r2 = y⁻¹ (z⁻¹ ξ3 z ξ3⁻¹) y,  r3⁻¹r1 = z⁻¹ (x⁻¹ ξ1 x ξ1⁻¹) z.
+
+So [y, ξ2] = 1 ⇔ r2 = r3, [z, ξ3] = 1 ⇔ r1 = r2 and [x, ξ1] = 1 ⇔ r3 = r1. In Γ each ξ_i therefore commutes with
+its generator, and Γ is also presented by any two of these three commutation relations.
+
+**Why this family matters.** Conjecture 4.13 implies Conjecture 4.26 (Thm. 4.28). Through Lemma 4.27 this means: for
+every σ, U_σ is a diamond-norm limit of circuits whose connectivity lies in the crown's G♯ (four inputs a1, a2, a3, e;
+four outputs b1, b2, b3, f; realised in 3+1-dimensional Minkowski space). So **one instance σ for which U_σ has no such
+approximation would refute Conjecture 4.13.** Conversely, approximations for every σ would settle this family only,
+not the crown case in general.
+
+Two kinds of instance are easy:
+* **Pauli point** x, y, z = iX, iY, iZ: U_σ is Clifford, and Clifford unitaries are covered by Thm. 4.32 of the thesis.
+* **Scalar ξ's:** we call σ *k-cut* if exactly k of ξ1, ξ2, ξ3 are not scalars. For qubits, ξ3 is a scalar iff x and y
+  commute or anticommute (likewise for the other pairs). The Pauli point is 0-cut.
+
+`passthru.py` finds random qubit instances. `tangent8.py` checks that at every point we sampled, the qubit instances
+have a 6-dimensional tangent space in SU(2)³ (3 dimensions modulo conjugation).
+
+## 2. Ring circuits
+
+Label the six message wires of a crown circuit as a ring of sites 1, …, 6, each C^d. Each input a_i owns the two sites
+of a bond α_i, and each output b_j collects the two sites of a bond β_j:
+
+| Bond | Sites | Bond | Sites |
+|---|---|---|---|
+| α1 (a1) | {6, 1} | β2 (b2) | {1, 2} |
+| α3 (a3) | {2, 3} | β1 (b1) | {3, 4} |
+| α2 (a2) | {4, 5} | β3 (b3) | {5, 6} |
+
+Each site lies in one α-bond and one β-bond, and b_j's two sites come from the two inputs other than a_j. *Ring data*
+consist of:
+* an isometry V : C^K → (C^d)^{⊗6};
+* six two-site unitaries τ1 on {6,1}, τ2 on {4,5}, τ3 on {2,3}, and φ1 on {3,4}, φ2 on {1,2}, φ3 on {5,6}.
+
+**The circuit.**
+
+| Gate | Action |
+|---|---|
+| e-gate | prepares V\|e⟩ and sends each site to the a-gate of its α-bond |
+| a_i-gate | applies τ_i controlled on a_i, then sends its sites on along their β-bonds; the bit a_i travels with site 1 (a1, to b2), site 3 (a3, to b1) or site 5 (a2, to b3) |
+| b_j-gate | applies φ_j† to its two sites, controlled on the bit it received, and outputs that bit as B_j |
+| f-gate | receives the six sites and applies a channel that inverts V on its range |
+
+The connectivity of this circuit lies in the crown's G♯.
+
+**Proposition 2.** This circuit implements U_σ exactly iff
+
+  τ1 V = φ2 V x,  τ2 V = φ3 V y,  τ3 V = φ1 V z    (the *staircase conditions*).
+
+If the three residuals ‖τ1V − φ2Vx‖, ‖τ2V − φ3Vy‖ and ‖τ3V − φ1Vz‖ are at most ε (operator norm, as everywhere
+below unless marked; `check_ring.py` prints Frobenius norms, which are at least as large), the circuit's channel is within 10ε
+of U_σ in diamond norm.
+
+*Proof.* Let T_a = τ1^{a1}τ2^{a2}τ3^{a3} and O_a = (φ1†)^{a3}(φ2†)^{a1}(φ3†)^{a2}. After the a- and b-gates the state
+is Σ_a ψ_a |a3 a1 a2⟩_B ⊗ O_a T_a V|e⟩. So the circuit implements U_σ iff O_a T_a V = V R_a for all eight a.
+* a = 100, 010, 001 give the three conditions.
+* Conversely, put ρ(x) := φ2†τ1, ρ(y) := φ3†τ2, ρ(z) := φ1†τ3 (unitaries on the ring). Bonds commute when they are
+  disjoint: the τ's pairwise, the φ's pairwise, and τ_i with φ_i. This gives O_a T_a = ρ(w_a), where w_a is the word
+  defining R_a. For example, for a = 111:
+
+    ρ(y)ρ(x)ρ(y)⁻¹ρ(z)ρ(y) = φ3†φ2†φ1† τ1τ2τ3 = O_111 T_111,
+
+  and by cyclic symmetry the same holds for the other two words for r.
+* The staircase conditions say ρ(s)V = Vσ(s) for s = x, y, z. Hence ρ(w)V = Vσ(w) for every word w.
+
+For the bound: every w_a has length ≤ 5, so ‖O_aT_aV − VR_a‖ ≤ 5ε. The circuit's isometry before f is block-diagonal
+in a. ∎
+
+The conditions are also *necessary for every circuit of this shape*. We have only a sketch that every crown circuit for
+U_σ can be brought to this shape at some larger d: copy each bit into a site, and merge the remaining wires into the
+sites. So we treat the ring form as a sufficient condition. In particular, all positive results below give genuine
+exact crown decompositions. A negative result about ring data would need that sketch made rigorous before it said
+anything about Conjecture 4.13.
+
+`ring8.py` (K = 2) and `ring8k.py` (any K) minimise the squared Frobenius residual of twelve equivalent conditions,
+φ_j T_a V = T_{a′} V R_{a′}⁻¹R_a with a′ the flip of the bit read by b_j, normalised by 24. These conditions include
+the three staircase conditions and follow from them, given the relations. `check_ring.py` recomputes both the twelve-term
+cost and the three staircase residuals in plain numpy.
+
+## 3. Staircase representations
+
+The unitaries ρ(x), ρ(y), ρ(z) of §2 satisfy the defining relations of Γ identically: all three words for r equal
+Φ†T, where Φ = φ1φ2φ3 and T = τ1τ2τ3. So every choice g of bond unitaries gives a representation ρ_g of Γ on
+(C^d)^{⊗6}, which we call the **staircase representation**. Proposition 2 says:
+
+> σ has exact ring data ⇔ σ is (isometric to) a subrepresentation of some staircase representation ρ_g.
+
+Let
+* R_ex = the instances with exact ring data, for some d;
+* R_ap = the instances with ring data of arbitrarily small residual, for some d depending on the residual.
+
+By Prop. 2, U_σ has exact (respectively approximate) crown decompositions for σ ∈ R_ex (respectively R_ap). Note that
+ρ_g ∈ R_ex itself (take V = 1). In ρ_g the elements x, y, z, ξ1, ξ2, ξ3 act on three consecutive sites:
+
+| Element | Image | Sites |
+|---|---|---|
+| x | φ2†τ1 | {6,1,2} |
+| y | φ3†τ2 | {4,5,6} |
+| z | φ1†τ3 | {2,3,4} |
+| ξ1 | φ1†τ2†φ1τ2 | {3,4,5} |
+| ξ2 | φ2†τ3†φ2τ3 | {1,2,3} |
+| ξ3 | φ3†τ1†φ3τ1 | {5,6,1} |
+
+## 4. Structure of R_ex and R_ap
+
+**Proposition 3.** R_ex and R_ap contain every 1-dimensional representation. Both are closed under direct sums, tensor
+products, subrepresentations, complex conjugation and unitary equivalence.
+
+*Proof.*
+* **1-dimensional:** d = 1 with phases.
+* **Subrepresentations:** restrict V.
+* **Conjugation:** use ḡ and V̄.
+* **Tensor products:** use sites C^{d1} ⊗ C^{d2}, bond unitaries u¹ ⊗ u² and V1 ⊗ V2. Then ρ_g = ρ_{g1} ⊗ ρ_{g2},
+  and residuals add.
+* **Direct sums:** use sites C^{d1} ⊕ C^{d2} ("flag" 1 or 2). Each bond unitary acts as u¹ on the flag-(1,1) part, as
+  u² on the flag-(2,2) part, and as the identity on mixed flags. Take V(ψ1 ⊕ ψ2) = V1ψ1 + V2ψ2, placed in the
+  all-flag-1 and all-flag-2 subspaces respectively. These subspaces are invariant, and ρ_g acts on them as ρ_{g1} and
+  ρ_{g2}. ∎
+
+**Corollary 4.** Let bΓ be the Bohr compactification of Γ. There are closed normal subgroups N′ ⊆ N ⊆ bΓ such that
+R_ex consists of the representations σ whose continuous extension σ̂ to bΓ is trivial on N (that is, σ factors
+continuously through bΓ/N), and R_ap of those with σ̂ trivial on N′.
+
+*Proof.* Take R = R_ex or R_ap and N := ∩_{σ∈R} ker σ̂, where σ̂ is the extension of σ to bΓ. Every σ ∈ R factors
+through bΓ/N. The matrix coefficients of members of R form a unital *-algebra of functions on bΓ/N (Prop. 3), and it
+separates points, so by Stone–Weierstrass it is dense in C(bΓ/N). Let π be an irreducible representation of bΓ/N. By
+Schur orthogonality its coefficients are orthogonal to those of every irreducible representation not equivalent to π.
+Members of R decompose into irreducibles inside R, so π must be equivalent to a member of R. Direct sums then give
+every representation of bΓ/N. ∎
+
+**Proposition 5 (criterion for R_ex).** σ ∈ R_ex iff for some ring-local g, σ = π ∘ ρ_g for a continuous representation
+π of the compact group K_g := closure of ρ_g(Γ).
+
+*Proof.* "⇒": the range of V is ρ_g-invariant, hence K_g-invariant. "⇐": the representation ρ_g is a faithful
+representation of K_g. Every irreducible representation of K_g occurs in some ρ_g^{⊗a} ⊗ ρ̄_g^{⊗b}, and that is again a
+staircase representation (Prop. 3). ∎
+
+Consequences:
+* **Finite image.** If σ(Γ) = G is finite, then σ ∈ R_ex iff every representation of G (pulled back to Γ) is in R_ex,
+  because the tensor powers of a faithful representation of G contain every irreducible of G. The same holds for R_ap.
+  For example, `fg_icosa_5` and `fg_icosa_11` both have image the binary icosahedral group 2I. Up to a sign on each
+  generator (a 1-dimensional representation), one is the Galois conjugate (√5 → −√5) of the other; we checked this
+  numerically on the traces of 320 random words. So they are in R_ex together or not at all, and likewise for R_ap.
+  Their best ring data at d = 2 (§7) have the same cost to 13 digits, 0.118203395424. Such a σ needs a staircase group K_g whose component group maps onto G.
+* **Dense image.** A qubit σ with dense image needs a K_g with a quotient isomorphic to SU(2) or SO(3).
+
+## 5. What a subsystem of the ring can know (arc lemma)
+
+**Lemma 6.** Let ring data have ‖ρ_g(h)V − Vσ(h)‖ ≤ δ for some h ∈ Γ such that ρ_g(h) acts only on a set S of sites.
+Let K = 2, and let σ(h) rotate the Bloch sphere by an angle θ ∈ (0, π] about an axis n. Let Λ(ρ) := Tr_S(VρV†), the
+state on the complementary sites. Then for every v ⊥ n:
+
+  ‖Λ(v·σ⃗)‖₁ ≤ 2δ|v| / sin(θ/2).
+
+For exact data (δ = 0), the complementary sites see only the n-component of the logical Bloch vector.
+
+*Proof.* Tr_S is unchanged by conjugation with a unitary on S. Hence
+‖Λ(σ(h)ρσ(h)†) − Λ(ρ)‖₁ ≤ 2δ‖ρ‖₁ for every operator ρ. Apply this to ρ = w·σ⃗ with w ⊥ n, for which
+σ(h)ρσ(h)† = (Rw)·σ⃗. Use |(R − 1)w| = 2 sin(θ/2)|w|, so that every v ⊥ n is of the form (R − 1)w. ∎
+
+Suppose x, y, z are not scalars. This is automatic when at least two ξ's are non-scalar: if x is a scalar then
+ξ2 = ξ3 = 1, and cyclically. (For one non-scalar ξ it can fail: x = 1 gives a valid instance, and the arc argument
+below then says nothing.) With h = x, the arc {3,4,5} sees only the n_x component. If ξ1 is not a scalar, it commutes with x and so has the same
+axis; then the arc {6,1,2} also sees only that component. So an instance with k non-scalar ξ's forces k "cuts" of the
+ring, each separating two arcs that both see only one Bloch component. Two such cuts can be satisfied for a dense set
+of axis angles (a Z_n group-code construction in our working notes; not bundled). Three cuts can be satisfied exactly for special axis
+configurations: `hexweyl2.py` builds them from Z_3 and Z_5 hexagon Weyl codes. The Z_5 configuration is exactly that
+of `icosa_11`. So the arc constraints alone do not rule out `icosa_11`. The obstruction, if there is one, is in the
+staircase factorisation.
+
+## 6. Exactly solvable instances (numerical, squared residual ≤ 1e-13)
+
+Every instance below has ring data with twelve-term cost at most 5e-14, recomputed by `check_ring.py`. The solutions
+are in `data/solutions/`. A cost of ~1e-15 here means the optimiser converged to an exact solution, to floating-point
+accuracy. These are numerical solutions, not certified ones.
+
+| Instance | K | ξ1, ξ2, ξ3 (SO(3) angle, degrees; 0 = scalar) | d | cost |
+|---|---|---|---|---|
+| `pauli_xyz` | 2 | 0, 0, 0 | 2 | 2.4e-16 |
+| `mono_0` (monomial) | 2 | 93.4, 0, 0 | 2 | 1.4e-15 |
+| `twocut_k1_s4` | 2 | 0, 162.0, 5.4 | 2 | 4.7e-14 |
+| `twocut_k2_s4` | 2 | 65.1, 0, 30.3 | 2 | 3.7e-15 |
+| `twocut_k3_s1` | 2 | 31.5, 176.8, 0 | 2 | 2.0e-15 |
+| `twocut_k3_s2` | 2 | 94.2, 175.4, 0 | 2 | 1.5e-15 |
+| `fg_octa_2` (image 2T) | 2 | 0, 180, 180 | 2 | 3.1e-16 |
+| `fg_octa_6` (image 2T) | 2 | 180, 0, 180 | 2 | 1.8e-16 |
+| `fg_icosa_2` (image 2T) | 2 | 0, 180, 180 | 2 | 2.2e-16 |
+| `fg_icosa_7` (image 2T) | 2 | 180, 0, 180 | 2 | 3.1e-16 |
+| `qudit_k3_s3` | 3 | non-scalar, non-scalar, scalar | 3 | 3.8e-15 |
+| `twocut_k3_s1 ⊗ twocut_k1_s4` (Prop. 3) | 4 | non-scalar, non-scalar, non-scalar | 4 | 9.8e-14 |
+
+What the table shows:
+* **Beyond Clifford.** Proved: R_ex contains every staircase representation ρ_g and every direct sum of
+  1-dimensional representations (Prop. 3), so exact crown decompositions exist for non-Clifford U_σ, for example
+  diagonal x, y, z with generic phases. Numerically, the table adds non-diagonal qubit instances, including random
+  ones with irrational angles.
+* **Not only monomial (numerical).** At one point we conjectured that only "monomial" instances are solvable (those
+  preserving a pair of lines). The table's solutions contradict this. The four finite two-cut instances generate the binary tetrahedral group 2T (order 24,
+  element orders ≤ 6). 2T has no subgroup of index 2, so they are not monomial. The `fg_*` names come from the search
+  that produced them, not from their image groups.
+* **Not killed by triple commutators (proved).** ρ_g ∈ R_ex for every g, and `circrep.py` evaluates
+  ‖[[ξ1, ξ2], ξ3] − 1‖ ≈ 8 (Frobenius) for a random ρ_g. So R_ex is not the class of representations that kill triple
+  commutators, as we had also conjectured. The K = 4 tensor instance, with all three ξ's non-scalar, is a numerical
+  example of the same kind.
+
+**These solutions are not certified.** A cost c bounds each staircase residual by √(24c) in Frobenius norm, so by about
+1.1e-6 here, and by Prop. 2 each circuit is within about 1.1e-5 of U_σ in diamond norm. Turning them into proofs of
+exact solvability would need a certification step (for example a Newton–Kantorovich argument), which we have not done.
+
+Every qubit instance in the table is 0-, 1- or 2-cut.
+
+## 7. Three-cut qubit instances: numerics only
+
+For qubit instances where no pair of x, y, z commutes or anticommutes, the optimiser never reached zero:
+
+| Instance (ξ angles) | d = 2 | d = 3 | d = 4 |
+|---|---|---|---|
+| `fg_icosa_5`, image 2I (72, 72, 72) | 0.1182034 | — | — |
+| `fg_icosa_11`, image 2I (144, 144, 144) | 0.1182034 (300 restarts; 230 reach it) | 0.1182034 (60/60) | — |
+| `fg_octa_1`, image 2O (120, 180, 120) | 0.1604840 (300; 274) | 0.1604840 (60/60) | 0.1604840 |
+| `pt0`, dense image (151.9, 135.4, 33.9) | 0.03990 (400; 4) | 0.03678 (60; 1) | 0.04120 (12, iteration-capped) |
+| `xi3fam_10` (117.9, 118.2, 10.0) | 1.07995e-3 | 1.07995e-3 | 1.07995e-3 |
+
+`xi3family.py` makes instances whose third ξ has a prescribed angle θ. Their d = 2 optimum is about
+1.08e-5 · θ² (θ in degrees), for 0.01° ≤ θ ≤ 10°. At θ = 10° (and for pt0 at d = 2), the optimal ring data are
+*exact* ring data for a nearby two-cut instance.
+
+**These numbers do not show that three-cut instances are unsolvable.**
+* **Control.** The K = 4 tensor instance is exactly solvable at d = 4 by construction, and also at d = 2: the optimiser
+  found 4.9e-13 there once. But from random starts:
+  * at d = 2 it stopped at 5.752e-4 in 17 of 20 restarts;
+  * at d = 3 it stopped at 5.752e-4 in 3 of 3;
+  * at d = 4 it stopped at 5.752e-4 in 2 of 2.
+* **pt0 still improves.** Its best value decreases with d and with the number of restarts.
+* **The arc constraints do not exclude icosa_11.** At d = 5 they can be met exactly (§5), yet the optimiser started
+  there still ends at 0.1182034.
+
+An earlier claim in our working notes, that the floors were "identical for d = 2…6", rested on too few restarts and is
+false for pt0.
+
+A different probe: `su2circ.py` and `su2scan2.py` scan staircase representations that commute with a global SU(2)
+(sites carry spins up to 3/2) and read off the irreducible pieces of their multiplicity spaces. Among these, every
+2-dimensional piece has at most one non-scalar ξ, and every 3-dimensional piece has at most two. Nontrivial triple
+commutators first appear in dimension 4. So this family contains no three-cut qubit instance. That is weak evidence
+only; it is a very special family.
+
+## 8. The open question
+
+> Is some (equivalently, by §4, are all) three-cut qubit instances σ with a given finite image in R_ap? Is a
+> dense-image three-cut instance such as `pt0` in R_ap?
+
+* **If some three-cut σ is not in R_ap**, and the ring form is shown to be necessary in approximate form, then U_σ has
+  no approximate crown decomposition, and Conjecture 4.13 fails for a situation with four inputs and four outputs in
+  3+1-dimensional Minkowski space.
+* **If all are in R_ap**, the pass-through family is settled. The crown case in general would still be open.
+
+By Proposition 5, a proof of R_ex-membership amounts to exhibiting a staircase circuit whose closure group has the
+right quotient (2I for `icosa_11`).
+
+## Appendix: the group behind the ring
+
+The flip operators of a crown circuit are involutions with prescribed commutations. They generate a quotient of the
+right-angled Coxeter group W on the triangular-prism graph. Let H be the subgroup generated by f2t1, f3t2 and f1t3; it
+has index 8 in W (`coset.py`), and these elements act on the a = 000 sector as ρ(x), ρ(y), ρ(z). `rs8.py` computes a
+Reidemeister–Schreier presentation of H: six relators of length 10. `rs_relators_check.py` checks two directions:
+* every bundled instance satisfies these relators (with p = x, q = y⁻¹, r = z);
+* random non-abelian SU(2) solutions of the relators satisfy the pass-through relations.
+
+So H and Γ have the same SU(2) points we sampled. We have not proved H ≅ Γ, and nothing above depends on it.
