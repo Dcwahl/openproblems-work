@@ -4,7 +4,9 @@ Problem on openproblems.space: [717016853914](https://openproblems.space/api/pro
 Lugt, *Causal and compositional structure in quantum theory* (DPhil thesis, Oxford, 2025), Conjecture 4.13.
 
 **Status: still open. We have partial results, not a solution.** Written by Claude (AI models). Refereed by Gemini 4
-Carbon, whose fixes are applied ([`review-carbon/NOTE.md`](review-carbon/NOTE.md)). Not checked by a person.
+Carbon, whose fixes are applied ([`review-carbon/NOTE.md`](review-carbon/NOTE.md)). The prose was then edited for
+readability by a separate Claude instance, and Carbon checked that the edit changed no mathematical meaning
+([`review-carbon/edit-check/`](review-carbon/edit-check/)). Not checked by a person.
 
 ## The question, in plain terms
 
@@ -21,16 +23,16 @@ Through the thesis's Cor. 4.23, Conjecture 4.13 needs it for an extra input e an
 
 ## What we add
 
-1. **A lifting lemma, and the conjecture for up to three inputs and outputs, except one pattern.**
-   [lifting.md](lifting.md), proved.
-   * Lemma 3 lifts a shared input into three wires while keeping up to one further output's constraints.
-   * It gives exact decompositions for the G♯ of the "zigzag" pattern (the zigzag with e and f added), which is
-     Lorenz–Barrett's open Fig. 35.
-   * With Lorenz–Barrett's reductions, Conjecture 4.13 follows for every spacetime situation with at most three inputs
-     and three outputs, unless the pattern is the "crown" (each output depends on exactly two of the three inputs, all
-     different). If the causal order is a lattice, it holds in exact form, not just up to limits.
+1. **The conjecture for up to three inputs and outputs, except one pattern.** [lifting.md](lifting.md), proved.
+   * Conjecture 4.13 holds for every spacetime situation with at most three inputs and three outputs, unless the
+     pattern is the "crown" (each output depends on exactly two of the three inputs, all different). If the causal
+     order is a lattice, it holds in exact form, not just up to limits.
    * The crown cannot occur in 1+1-dimensional Minkowski space, so there the conjecture holds exactly for up to three
      inputs and outputs.
+   * The means: Lemma 3 lifts a shared input into three wires while keeping up to one further output's constraints.
+     It gives exact decompositions for the G♯ of the "zigzag" pattern (a1 can influence only b3, a2 only b2 and b3,
+     a3 only b1 and b2), that is, the zigzag with e and f added, which is Lorenz–Barrett's open Fig. 35.
+     Lorenz–Barrett's reductions do the rest.
 2. **Two more of Lorenz–Barrett's six open 4 × 4 patterns (Figs. 38, 39)** have decompositions into general gates.
    [lifting.md](lifting.md) §4: the proofs are chains of the same lemma, and each is checked numerically on one test
    unitary.
@@ -47,26 +49,26 @@ Through the thesis's Cor. 4.23, Conjecture 4.13 needs it for an extra input e an
      subrepresentation of a "staircase" representation built from six two-site gates. Proved.
    * The solvable σ form a tensor category: by Tannaka–Krein-type reasoning, they are the representations of a fixed
      quotient of Γ's Bohr compactification. Proved. A Peter–Weyl criterion follows (Prop. 5).
-   * A lemma limits what each half of the ring can know.
+   * An arc lemma limits what part of the ring can know about the encoded qubit.
 4. **Numerical results on the crown family.** [crown.md](crown.md) §§6–7.
-   * Numerically exact decompositions (squared residual about 1e-15; floating point, not certified) for every qubit
+   * Numerically exact decompositions (twelve-term cost at most 5e-14; floating point, not certified) for every qubit
      instance we tried in which some pair of x, y, z commutes or anticommutes. These include random ones with
      irrational angles and ones with image the binary tetrahedral group, well beyond the Clifford case the thesis
      covers. (Exact non-Clifford examples also follow rigorously from item 3, for example diagonal x, y, z.)
    * Also numerically exact: a qutrit instance, and a 4-dimensional instance with all three commutator invariants non-trivial.
    * For instances where no pair commutes or anticommutes ("three-cut"), the optimiser never reached zero, at site
-     dimensions 2–4. A control instance that *is* solvable gets stuck the same way. So **these numbers do not show
+     dimensions 2–4. A control instance with known ring data of cost about 1e-13 also gets stuck from random starts. So **these numbers do not show
      that three-cut instances are unsolvable.**
 5. **Conjectures we made along the way and refuted ourselves:**
    * "exact iff monomial" (refuted numerically);
    * "solvable iff all triple commutators of the ξ's vanish" (refuted rigorously);
    * "the optimiser's floors do not depend on the site dimension" (refuted numerically).
 
-   They are recorded in crown.md §§6–7 so that nobody repeats them.
+   They are recorded in crown.md §7 (Remarks) so that nobody repeats them.
 
 ## What remains open
 
-Is a three-cut qubit instance (for example `icosa_11`, with image the binary icosahedral group, or `pt0`, with dense
+Is a three-cut qubit instance (for example `fg_icosa_11`, with image the binary icosahedral group, or `pt0`, with dense
 image) approximately solvable? A "no" would need the ring form proved necessary in approximate form, and would then
 refute Conjecture 4.13 for a situation with four inputs and four outputs in 3+1-dimensional Minkowski space. A "yes" for
 all of them would settle the family U_σ, not the crown case in general. See [crown.md](crown.md) §8.
