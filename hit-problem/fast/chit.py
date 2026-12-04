@@ -1,0 +1,111 @@
+"""Python face of libgf2hit (gf2hit.c): the same interface as fastspike.FastSpikeHitSpace for P_k^+ (positive), with
+the kept monomials and the hit generators produced in C, and FastSplitSpike / gl_invariants built on it."""
+import array, ctypes, os, sys, time
+from math import comb
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import fastspike
+from fastspike import addr
+from spike import min_spike
+from hitlib import weight
+
+from clib import load
+lib = load("gf2hit")
+V, I32, I64, U32 = ctypes.c_void_p, ctypes.c_int32, ctypes.c_int64, ctypes.c_uint32
+for name, res, args in [("hs_new", V, [ctypes.c_int, ctypes.c_int, U32]), ("hs_free", None, [V]),
+                        ("hs_ncols", I64, [V]), ("hs_rank", I64, [V]), ("hs_nnz", I64, [V]),
+                        ("hs_codes", None, [V, V]), ("hs_lookup", None, [V, V, I64, V]),
+                        ("hs_pivot_mask", None, [V, V]), ("hs_nf", I32, [V, V, I32, V]),
+                        ("hs_insert", ctypes.c_int, [V, V, I32]), ("hs_dual", None, [V, I32, V]),
+                        ("hs_gen", I64, [V, ctypes.c_int])]:
+    f = getattr(lib, name); f.restype = res; f.argtypes = args
+
+def wkey(w):
+    key = 0
+    for j in range(8): key |= w[j] << (4 * (7 - j))
+    return key
+
+class MonView:
+    def __init__(self, H): self.H = H
+    def __len__(self): return self.H.ncols
+    def __getitem__(self, c): return self.H.decode(self.H.codes[c])
+
+class CHitSpace:
+    def __init__(self, k, N, positive=True, log=print):
+        assert positive
+        self.k, self.N, self.B = k, N, N + 1
+        z = min_spike(N, k)
+        self.spike, self.h, self.ncols = z, None, 0
+        self.mons, self.sp = MonView(self), self
+        if z is None or N < k:
+            self.wmin, self.nonpiv, self.codes = None, [], array.array('q'); return
+        self.wmin = weight(z)
+        assert max(self.wmin) < 16 and N < 256
+        self.h = lib.hs_new(k, N, wkey(self.wmin))
+        self.ncols = lib.hs_ncols(self.h)
+        self.codes = array.array('q', bytes(8 * max(self.ncols, 1)))
+        if self.ncols: lib.hs_codes(self.h, addr(self.codes))
+        self.out = array.array('i', bytes(4 * max(self.ncols, 1)))
+        self.nrows = 0
+        r = 1
+        while 2 * r <= N:
+            g = lib.hs_gen(self.h, r)
+            self.nrows += g
+            log(f"  Sq^{r}: {g} generators, rank so far {lib.hs_rank(self.h)}, stored entries {lib.hs_nnz(self.h)}")
+            r *= 2
+        m = array.array('B', bytes(max(self.ncols, 1)))
+        if self.ncols: lib.hs_pivot_mask(self.h, addr(m))
+        self.nonpiv = [i for i in range(self.ncols) if not m[i]]
+    def __del__(self):
+        if getattr(self, "h", None): lib.hs_free(self.h); self.h = None
+    def rank(self): return lib.hs_rank(self.h) if self.h else 0
+    def dim_Q(self): return self.ncols - self.rank()
+    def nonpivots(self): return self.nonpiv
+    def encode(self, e):
+        c = 0
+        for a in e: c = c * self.B + a
+        return c
+    def decode(self, c):
+        e = []
+        for _ in range(self.k): c, a = divmod(c, self.B); e.append(a)
+        return tuple(reversed(e))
+    def project(self, terms):
+        if not terms: return []
+        codes = array.array('q', [self.encode(e) for e in terms])
+        cols = array.array('i', bytes(4 * len(codes)))
+        lib.hs_lookup(self.h, addr(codes), len(codes), addr(cols))
+        out = []
+        for e, c in zip(terms, cols):
+            if c >= 0: out.append(c)
+            else: assert weight(e) < self.wmin and sum(e) == self.N and all(e), e
+        return out
+    def normal_form(self, cols):
+        if not cols: return []
+        a = array.array('i', cols)
+        n = lib.hs_nf(self.h, addr(a), len(a), addr(self.out))
+        return self.out[:n].tolist()
+    def dual(self, c):
+        m = array.array('B', bytes(max(self.ncols, 1)))
+        lib.hs_dual(self.h, c, addr(m))
+        return [i for i in range(self.ncols) if m[i]]
+
+class CSplitSpike(fastspike.FastSplitSpike):
+    def __init__(self, k, N, log=print):
+        self.k, self.N, self.sp = k, N, {}
+        for s in range(1, k + 1):
+            S = CHitSpace(s, N, positive=True, log=log)
+            log(f"P_{s}^+: kept {S.ncols}, rank {S.rank()}, dim QP_{s}^+ = {S.dim_Q()}")
+            if S.dim_Q(): self.sp[s] = S
+            else: del S
+        self.dim = sum(comb(k, s) * S.dim_Q() for s, S in self.sp.items())
+
+if __name__ == "__main__":
+    k, N = int(sys.argv[1]), int(sys.argv[2])
+    t0 = time.time()
+    lg = lambda s: print(s + f"   ({time.time()-t0:.0f}s)", flush=True)
+    X = CSplitSpike(k, N, log=lg)
+    print(f"dim (QP_{k})_{N} = {X.dim_Q()}   ({time.time()-t0:.0f}s)", flush=True)
+    if "inv" in sys.argv[3:]:
+        inv = fastspike.gl_invariants(X, log=lg)
+        print(f"dim (QP_{k})_{N}^GL_{k} = {len(inv)}   ({time.time()-t0:.0f}s)", flush=True)
+        for p in inv: print(f"  invariant with {len(p)} terms")

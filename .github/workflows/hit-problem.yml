@@ -79,3 +79,45 @@ jobs:
         run: python degree31.py && git diff --exit-code data/rank6_31_*.txt data/tr6_31_*.txt
       - name: Degrees 33 and 35 recomputed from scratch (must reproduce the committed files)
         run: python zero_transfer.py 33 && python zero_transfer.py 35 && git diff --exit-code data/rank6_33_*.txt data/rank6_35_*.txt
+  fast:
+    # the C engine in fast/: six variables to degree 50, seven variables to degree 37, five-variable transfers
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: hit-problem
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: The C engine agrees with the Python scan in every degree of scan/ (ranks 2 to 7)
+        run: python fast/validate_fast.py | tee val && grep -qF "mismatches: 0" val
+      - name: Certificates for six variables (degrees 39, 41) and seven variables (degrees 32, 33), checked stand-alone
+        run: for kn in "6 39" "6 41" "7 32" "7 33"; do python verify_invariants.py $kn; done
+      - name: Ext^{7,7+n} for n = 32, 33, 36, 37 (minimal resolution)
+        run: |
+          python ext.py 7 44 7,39 7,40 7,43 7,44 | tee ext7
+          grep -qF "requested: dim Ext^{7,39} = 1" ext7 && grep -qF "requested: dim Ext^{7,40} = 1" ext7
+          grep -qF "requested: dim Ext^{7,43} = 0" ext7 && grep -qF "requested: dim Ext^{7,44} = 2" ext7
+      - name: Six variables, degrees 39 and 41, recomputed from scratch (must reproduce the committed results and certificates)
+        run: |
+          for n in 39 41; do
+            python fast/scan_fast.py 6 $n $n noext && python fast/transfer_fast.py 6 $n domain && python fast/certify.py 6 $n /tmp/cert
+            python fast/same_cert.py data/rank6_${n} /tmp/cert/rank6_${n}
+          done
+      - name: Five variables, Tr_5 is nonzero on the one-dimensional domain in degrees 20, 44 and 92 (Sum's Conjecture 1.7 predicts zero in 44 and 92)
+        run: |
+          for n in 20 44 92; do
+            python fast/scan_fast.py 5 $n $n noext && python fast/transfer_fast.py 5 $n domain && python fast/transfer_c.py 5 $n | tee tr5_$n
+            grep -qF '"inv": 1, "rank": 1,' tr5_$n
+          done
+          python ext.py 5 49 5,25 5,49 | tee ext5 && grep -qF "requested: dim Ext^{5,25} = 1" ext5 && grep -qF "requested: dim Ext^{5,49} = 1" ext5
+      - name: Five variables, Tr_5 sends the domain to h_0 g_d in degrees 20, 44 and 92 (lambda algebra; H^4 in stem 92 is a line)
+        run: |
+          python fast/h0g.py
+          python fast/lambda_ext_c.py 4 92 | tee l4_92 && grep -qF "H^4(Lambda) in stem 92: dim 1 " l4_92
+      - name: Seven variables, degree 32, Tr_7 has rank 1 on the 2-dimensional domain
+        run: |
+          python fast/scan_fast.py 7 32 32 noext && python fast/transfer_fast.py 7 32 domain && python fast/transfer_c.py 7 32 | tee tr7_32
+          grep -qF '"inv": 2, "rank": 1,' tr7_32

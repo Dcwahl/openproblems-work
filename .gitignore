@@ -7,3 +7,5 @@
 __pycache__/
 murty-murty/attempts/
 hit-problem/scan/f*/
+hit-problem/fast/build/
+hit-problem/fast/inv/

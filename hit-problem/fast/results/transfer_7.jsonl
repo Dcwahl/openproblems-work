@@ -1,0 +1,4 @@
+{"k": 7, "n": 29, "inv": 1, "rank": 1, "f_sizes": [23074], "M": [[1]], "boundary_f": [], "t_domain": 29.4, "t": 47.7, "injective": true}
+{"k": 7, "n": 30, "inv": 1, "rank": 1, "f_sizes": [12360], "M": [[1]], "boundary_f": [], "t_domain": 125.0, "t": 138.5, "injective": true}
+{"k": 7, "n": 31, "inv": 1, "rank": 1, "f_sizes": [1], "M": [[1]], "boundary_f": [], "t": 2.4, "engine": "c", "injective": true}
+{"k": 7, "n": 32, "inv": 2, "rank": 1, "f_sizes": [244704, 154868], "M": [[0, 1], [1, 1]], "boundary_f": [1], "t": 806.1, "engine": "c", "injective": false}

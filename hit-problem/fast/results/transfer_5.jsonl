@@ -1,0 +1,3 @@
+{"k": 5, "n": 20, "inv": 1, "rank": 1, "f_sizes": [40], "M": [[1]], "boundary_f": [], "t": 0.0, "engine": "c", "injective": true}
+{"k": 5, "n": 44, "inv": 1, "rank": 1, "f_sizes": [478], "M": [[1]], "boundary_f": [], "t": 0.5, "engine": "c", "injective": true}
+{"k": 5, "n": 92, "inv": 1, "rank": 1, "f_sizes": [6914], "M": [[1]], "boundary_f": [], "t": 22.0, "engine": "c", "injective": true}
