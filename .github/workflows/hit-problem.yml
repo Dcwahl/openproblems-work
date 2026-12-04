@@ -108,6 +108,12 @@ jobs:
             python fast/scan_fast.py 6 $n $n noext && python fast/transfer_fast.py 6 $n domain && python fast/certify.py 6 $n /tmp/cert
             python fast/same_cert.py data/rank6_${n} /tmp/cert/rank6_${n}
           done
+      - name: Six variables, Tr_6 kills Kameko's squares of the kernel classes of degrees 40 and 41 (degrees 86 and 88, chain level)
+        run: |
+          python fast/scan_fast.py 6 40 40 noext && python fast/transfer_fast.py 6 40 domain
+          for m in 40 41; do python fast/sq0_chain.py 6 $m | tee sq0_$m; done
+          grep -qF '"kernel_m": [[0, 1]], "kernel_N_of_squares": [[0, 1]]' sq0_40
+          grep -qF '"kernel_m": [[1]], "kernel_N_of_squares": [[1]]' sq0_41
       - name: Five variables, Tr_5 is nonzero on the one-dimensional domain in degrees 20, 44 and 92 (Sum's Conjecture 1.7 predicts zero in 44 and 92)
         run: |
           for n in 20 44 92; do
