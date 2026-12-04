@@ -120,6 +120,10 @@ jobs:
           python fast/lambda_ext_c.py 4 92 | tee l4_92 && grep -qF "H^4(Lambda) in stem 92: dim 1 " l4_92
       - name: Five variables, Kameko's Sq^0 of the classes in degrees 20 and 44 goes to h_1 g_2 and h_1 g_3 (degrees 45 and 93)
         run: python fast/h1g.py
+      - name: Five variables, every h_j g_d up to stem 92 (Tr_5 misses h_2 g, h_5 g = h_3 g_2 and h_6 g)
+        run: |
+          for n in 75 83; do python fast/scan_fast.py 5 $n $n noext && python fast/transfer_fast.py 5 $n domain; done
+          python fast/hg.py
       - name: Seven variables, degree 32, Tr_7 has rank 1 on the 2-dimensional domain
         run: |
           python fast/scan_fast.py 7 32 32 noext && python fast/transfer_fast.py 7 32 domain && python fast/transfer_c.py 7 32 | tee tr7_32
