@@ -52,3 +52,30 @@ jobs:
         run: python lambda_transfer.py validate
       - name: Tr_6 in degree 36, (epsilon_1, epsilon_2) = (0, 1), and its certificates (must match the committed ones)
         run: python lambda_transfer.py 36 && git diff --exit-code data/tr6_36_boundary.txt data/tr6_36_cocycle.txt
+  rank6:
+    # six variables, degrees 31, 33, 35 (new) and 40 (Phuc, arXiv:2612.04865); runs in parallel with the job above
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: hit-problem
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Ext^{6,6+n} for n = 31, 33, 35 and 40 (minimal resolution)
+        run: |
+          python ext.py 6 46 6,37 6,39 6,41 6,46 | tee ext46
+          grep -qF "requested: dim Ext^{6,37} = 1" ext46 && grep -qF "requested: dim Ext^{6,39} = 0" ext46
+          grep -qF "requested: dim Ext^{6,41} = 0" ext46 && grep -qF "requested: dim Ext^{6,46} = 2" ext46
+      - name: Degree 31 certificates and kernel witness, checked stand-alone
+        run: python verify_rank6_31.py
+      - name: Degrees 33 and 35 certificates, checked stand-alone
+        run: python verify_zero_transfer.py 33 && python verify_zero_transfer.py 35
+      - name: Degree 40, Phuc's representatives through our transfer (rank 1 on a 2-dimensional domain)
+        run: python phuc40.py
+      - name: Degree 31 recomputed from scratch (must reproduce the committed files)
+        run: python degree31.py && git diff --exit-code data/rank6_31_*.txt data/tr6_31_*.txt
+      - name: Degrees 33 and 35 recomputed from scratch (must reproduce the committed files)
+        run: python zero_transfer.py 33 && python zero_transfer.py 35 && git diff --exit-code data/rank6_33_*.txt data/rank6_35_*.txt

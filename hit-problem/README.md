@@ -9,7 +9,9 @@ Theorem numbers follow the arXiv versions cited.
 1. **Phúc's paper (the problem's source).** Every numerical claim, its closing conjecture, and the explicit answer to that conjecture in [arXiv:2601.00048](https://arxiv.org/abs/2601.00048) all agree with our computation.
 2. **Sum's claimed counterexample to Singer's conjecture (five variables, degree 108; [arXiv:2408.06669](https://arxiv.org/abs/2408.06669) v3) does not hold.** dim (QP_5)_108 is 2170, not the 2171 his argument needs, and there is no nonzero GL_5-invariant in that degree. This agrees with Phúc's objection ([arXiv:2509.09455](https://arxiv.org/abs/2509.09455)), and we add explicit, separately checkable certificates.
 3. **Phúc's counterexample to Singer's conjecture (six variables, degree 36; [arXiv:2509.09455](https://arxiv.org/abs/2509.09455) v12) checks out.** The GL_6-invariants of (QP_6)_36 form a 2-dimensional space spanned by his two polynomials. Ext_A^{6,42}(F_2, F_2) is 1-dimensional; we computed this with our own minimal resolution, and it matches Lin and Chen. So the transfer cannot be injective there. **New:** we also find that t is in the image of Tr_6, which answers the question Phúc leaves open, so the kernel is exactly one line.
-4. **Other recent values agree.** These are the degree-33, 44, 49 and 92 dimensions and invariant counts in four 2025–26 preprints (table below).
+4. **New: smaller counterexamples to Singer's conjecture (six variables, degrees 31, 33 and 35).** A degree-by-degree scan finds that Tr_6 is injective in every degree from 1 to 30 and fails to be injective in degrees 31, 33 and 35. In degree 31 the domain is 2-dimensional while Ext_A^{6,37} is 1-dimensional; in degrees 33 and 35 the domain is a line while Ext is 0. As far as we can find, none of these degrees has been computed before. No kernel class is a product of lower-rank classes. Each case has certificates with a stand-alone checker, and Gemini reproduced degree 31 independently.
+5. **Phúc's second counterexample (six variables, degree 40; [arXiv:2612.04865](https://arxiv.org/abs/2612.04865), 3 December 2026) checks out.** With his two representatives and our own code, Tr_6 has rank 1 on the 2-dimensional domain, and Ext_A^{6,46} is 2-dimensional. Its kernel class is not a product either.
+6. **Other recent values agree.** These are the degree-33, 44, 49 and 92 dimensions and invariant counts in four 2025–26 preprints (table below).
 
 Not refereed.
 
@@ -108,6 +110,102 @@ Phúc leaves one question open, stated as a conjecture in the Introduction of ar
 
 Not refereed by a person.
 
+## Six variables, degrees 31, 33 and 35: smaller counterexamples (new)
+
+A degree-by-degree scan (below) finds that Tr_6 is injective in every degree from 1 to 30, and that Singer's conjecture already fails in degrees 31, 33 and 35, below Phúc's degrees 36 and 40. We have not found any of these degrees computed in the literature. Phúc's six-variable computations are in degrees 17, 36 and 40 ([arXiv:2509.09455](https://arxiv.org/abs/2509.09455), [arXiv:2612.04865](https://arxiv.org/abs/2612.04865)), and [arXiv:2412.02494](https://arxiv.org/abs/2412.02494) treats degrees 16·2^s − 6 and degrees up to 10.
+
+**Degree 31.**
+
+- dim (QP_6)_31 = 9492 = 6·1 + 15·1 + 20·8 + 15·47 + 6·536 + 5390, from monomials using 1, …, 6 variables.
+- The GL_6-invariants form a plane. It is spanned by the classes of q_1 (63 terms) and q_2 (97 terms) in [`data/rank6_31_q.txt`](data/rank6_31_q.txt). q_1 has one monomial for each nonempty set of variables: x_1^31, x_1 x_2^30, x_1 x_2^2 x_3^28, …, and finally x_1 x_2^2 x_3^4 x_4^8 x_5^8 x_6^8. q_1 + q_2 has 36 terms, all using all six variables.
+- Ext_A^{6,37} is 1-dimensional, spanned by h_0^5 h_5.
+- So Tr_6 has a kernel. Write e_1, e_2 for the classes dual to [q_1], [q_2]. Then Tr_6(e_1) = h_0^5 h_5 and Tr_6(e_2) = 0. So the transfer is onto in this bidegree, and its kernel is exactly the line through e_2.
+- A small representative of e_2 is the A-annihilated element z in [`data/tr6_31_kernel_witness.txt`](data/tr6_31_kernel_witness.txt). It has 2,872 terms and was found by Gemini's independent computation (below). φ_6(z) has 106 terms and is the boundary of 49 words of Λ (one of several choices; [`data/tr6_31_kernel_boundary.txt`](data/tr6_31_kernel_boundary.txt)).
+
+**Degrees 33 and 35.**
+
+- dim (QP_6)_33 = 13,102 and dim (QP_6)_35 = 12,642.
+- In each degree the GL_6-invariants form a line. It is spanned by the class of q in [`data/rank6_33_q.txt`](data/rank6_33_q.txt) (48 terms) and [`data/rank6_35_q.txt`](data/rank6_35_q.txt) (170 terms). Every term uses all six variables.
+- Ext_A^{6,39} = Ext_A^{6,41} = 0.
+- So in these degrees the transfer is the zero map on a nonzero space.
+
+**None of the three classes is a product.** The domains, summed over all ranks, form an algebra, and the transfer respects products. So a product of lower-rank classes could lie in a kernel: nonzero in the domain while the product of the Ext images is zero. [`products.py`](products.py) forms every product of lower-rank classes and pairs it with the invariants. In degree 31 each product is 0 or e_1 + e_2, which maps to h_0^5 h_5. In degrees 33 and 35 every product is 0. So e_2 in degree 31, and the classes in degrees 33 and 35, are not sums of products. Gemini found the same for degree 31.
+
+**How it is checked.**
+
+- [`degree31.py`](degree31.py) and [`zero_transfer.py`](zero_transfer.py) (degrees 33, 35) recompute everything from scratch and write the data files; CI checks that the files are reproduced exactly.
+- [`verify_rank6_31.py`](verify_rank6_31.py) and [`verify_zero_transfer.py`](verify_zero_transfer.py) are stand-alone and share no code with the rest of the folder.
+  - **Invariance, with nothing left over.** For each invariant and each generator g of GL_6, the data give Steenrod-square terms with g(q) + q = Σ Sq^r(x^z) as polynomials. In degree 31 nothing lies below the minimal spike x^31. In degrees 33 and 35 the leftover monomials below the minimal spike are written out with the χ-trick, u·Sq^r(v) = Σ_j Sq^j(χ(Sq^{r−j})(u)·v).
+    - Monomials with exactly one odd exponent: x_i y^2, with y of degree 16 in degree 33 (17 in degree 35). In degree 33, x_i y^2 = Sq^16(x_i y) + Sq^15(x_i^2 y) + Sq^13(x_i^4 y) + Sq^9(x_i^8 y) + Sq^1(x_i^16 y).
+    - Degree 35 also has monomials x_a x_b x_c w^4. Here the χ-trick reduces them to the first kind.
+
+    So none of these checks uses Singer's criterion.
+  - **Nonzero.** The functionals in the dual files vanish on every Sq^r(x^z): 309,149 checks for the larger one in degree 31, 457,569 in degree 33 and 655,566 in degree 35. Their values on the invariants form an invertible matrix.
+- **Ext.** `python ext.py 6 46 6,37 6,39 6,41` gives dim Ext^{6,37} = 1 and dim Ext^{6,39} = dim Ext^{6,41} = 0 from the minimal resolution. H^6 of the lambda algebra gives the same in stems 31, 33 and 35.
+- **Transfer in degree 31.** The method is the one used for degree 36 above.
+  - [`data/tr6_31_boundary.txt`](data/tr6_31_boundary.txt) gives 637 words of Λ whose boundary is φ_6(f_1 + f_2), where f_1 + f_2 represents e_2.
+  - [`data/tr6_31_cocycle.txt`](data/tr6_31_cocycle.txt) gives a functional (6 words) that vanishes on boundaries and is 1 on φ_6(f_1), where f_1 = a_1^(31) represents e_1 + e_2.
+  - Images of f_1 and f_1 + f_2 under the generators of GL_6 give the same classes.
+- **Second opinion.** Gemini was given only the task: degree 31, six variables, with its own code. It obtained the same results:
+  - dim (QP_6)_31 = 9492;
+  - an invariant plane spanned by q_1 and q_1 + q_2;
+  - Ext_A^{6,37} = 1, both from its own lambda algebra and from a separate cobar resolution;
+  - Tr_6 of rank 1.
+
+  Its stand-alone checker passes on our machine, and its witness z passes ours. Its report is [`review/gemini-rank6-31-independent.md`](review/gemini-rank6-31-independent.md).
+
+Not refereed by a person.
+
+## Six variables, degree 40: Phúc's second counterexample checks out
+
+Phúc ([arXiv:2612.04865](https://arxiv.org/abs/2612.04865), posted 3 December 2026) states that in degree 40 the domain of Tr_6 is 2-dimensional and Tr_6 is neither injective nor surjective. He gives explicit A-annihilated representatives u_ζ (28,766 terms) and u_η (62 terms) of a basis of the domain, in a Zenodo archive ([10.5281/zenodo.22868522](https://doi.org/10.5281/zenodo.22868522)). He finds Tr_6([u_ζ]) = 0 and Tr_6([u_η]) = h_0 h_3 p_0, while Ext_A^{6,46} is 2-dimensional, spanned by h_5 Ph_1 and h_0 h_3 p_0.
+
+[`phuc40.py`](phuc40.py) checks this with our code only, in about 20 seconds.
+
+- **The domain.** dim (QP_6)_40 = 23,869, and the GL_6-invariants form a plane, as in his paper. `python phuc40.py invariants` recomputes both (about 30 minutes and 8 GB) and writes our basis q_1, q_2 to [`data/rank6_40_q.txt`](data/rank6_40_q.txt).
+- **His representatives.** u_ζ and u_η ([`data/phuc40_dual.txt`](data/phuc40_dual.txt), copied from his archive, CC BY 4.0) are A-annihilated. Their pairings with q_1, q_2 form the identity matrix, so they represent a basis of the domain.
+- **The transfer.** In our lambda algebra, φ_6(u_ζ) (932 terms) is a boundary and φ_6(u_η) (3 terms) is not. The boundaries in Λ^6_40 have rank 13,124, the number in his paper.
+- **Ext.** Our minimal resolution gives dim Ext_A^{6,46} = 2.
+
+So Tr_6 has rank 1 in this bidegree: its kernel is the line of [u_ζ], and it is not onto. In addition, [`products.py`](products.py) finds that the products of lower-rank classes span only the line of [u_η], which is itself the product a^(0) a^(7) p in his notation. So the kernel class is not a product.
+
+## Scanning degree by degree (new)
+
+[`scan.py`](scan.py) treats one degree n at a time. It computes dim (QP_k)_n and a basis of the GL_k-invariants with spike.py, then A-annihilated classes dual to them, then the rank of Tr_k on these classes in the lambda algebra. Tr_k is injective in degree n exactly when that rank equals the number of invariants. Ext comes from the minimal resolution of [`ext.py`](ext.py) in every degree (`python ext.py 7 66`), and also from H^k of the lambda algebra where that is small enough; the two agree in all 206 degrees where both were computed. The results are in [`scan/`](scan/), one JSON line per degree.
+
+| Rank | Degrees | Tr_k not injective in degrees | Tr_k not onto in degrees |
+|---|---|---|---|
+| 2 | 1–45 | none | none |
+| 3 | 1–45 | none | none |
+| 4 | 1–45 | none | 20, 44 |
+| 5 | 1–61 | none | 9, 11, 23, 51 |
+| 6 | 1–35 | 31, 33, 35 | 10, 11, 26 |
+| 7 | 1–25 | none | 11, 23 |
+
+"Not onto" lists the degrees where Ext_A^{k,k+n} is larger than the image. Among these are Singer's Ph_1 (rank 5, degree 9), Quỳnh's Ph_2 (rank 5, degree 11), g_1 and g_2 (rank 4, degrees 20 and 44; Bruner–Hà–Hưng), and h_1 Ph_1 (rank 6, degree 10; Chơn–Hà).
+
+In six variables, the degrees with a nonzero domain or nonzero Ext:
+
+| n | dim (QP_6)_n | invariants (domain) | rank of Tr_6 | dim Ext^{6,6+n} | |
+|---|---|---|---|---|---|
+| 10 | 945 | 0 | 0 | 1 | not onto |
+| 11 | 1,205 | 0 | 0 | 1 | not onto |
+| 14 | 1,660 | 1 | 1 | 1 |  |
+| 15 | 2,184 | 1 | 1 | 1 |  |
+| 16 | 2,451 | 1 | 1 | 1 |  |
+| 17 | 3,135 | 1 | 1 | 1 |  |
+| 20 | 4,622 | 1 | 1 | 1 |  |
+| 23 | 8,444 | 1 | 1 | 1 |  |
+| 26 | 9,765 | 0 | 0 | 1 | not onto |
+| 30 | 9,121 | 1 | 1 | 1 |  |
+| 31 | 9,492 | 2 | 1 | 1 | **not injective** |
+| 32 | 10,918 | 1 | 1 | 1 |  |
+| 33 | 13,102 | 1 | 0 | 0 | **not injective** |
+| 34 | 15,177 | 1 | 1 | 1 |  |
+| 35 | 12,642 | 1 | 0 | 0 | **not injective** |
+
+dim (QP_6)_n agrees with the literature where we found it: 945 in degree 10 and 9765 in degree 26 ([arXiv:2412.02494](https://arxiv.org/abs/2412.02494)), 1205 in degree 11 (Mothebe, Kaelo and Ramatebele, as cited there), 2184 in degree 15 and 14,574 in degree 36 (arXiv:2509.09455), and 23,869 in degree 40 (arXiv:2612.04865). So do the invariant counts in degrees 17, 26, 36 and 40.
+
 ## Other recent values
 
 | Claim | Where | Result here |
@@ -154,9 +252,17 @@ Python 3, standard library only. Times and peak memory on a laptop.
 | `python verify_hit_certificates.py` | the degree-108 certificates, stand-alone | 3 s |
 | `python rank6_36.py` | six variables, degree 36: 14,574 and the two invariants | ~5 min, 1.6 GB |
 | `python verify_rank6.py` | the degree-36 certificates, stand-alone | 30 s, 60 MB |
-| `python ext.py 6 42` | dim Ext_A^{s,t} for s ≤ 6, t ≤ 42 | 2 s |
+| `python ext.py 6 46 [s,t …]` | dim Ext_A^{s,t} for s ≤ 6, t ≤ 46; each requested s,t is printed even when it is 0 | 3 s |
 | `python lambda_transfer.py validate` | the lambda algebra and the transfer formula against Ext and known results | 30 s |
 | `python lambda_transfer.py 36` | Tr_6 in degree 36: (ε_1, ε_2) = (0, 1); writes the two certificates | 65 s, 1 GB |
 | `python certificates.py sum108` / `phuc36` | regenerate the certificate files | 15 s / 3 min |
+| `python degree31.py` | six variables, degree 31: 9492, the invariant plane, Tr_6(e_1) = h_0^5 h_5 and Tr_6(e_2) = 0; writes its data files | 4 min, 2 GB |
+| `python verify_rank6_31.py` | the degree-31 certificates and the witness z, stand-alone | 10 s |
+| `python zero_transfer.py 33` / `35` | degrees 33 and 35: 13,102 / 12,642 and the invariant line; writes the certificates | 7 min, 2.5 GB / 23 min, 4.5 GB |
+| `python verify_zero_transfer.py 33` / `35` | those certificates, stand-alone | 11 s / 35 s |
+| `python phuc40.py` | degree 40: Phúc's representatives through our transfer | 20 s |
+| `python phuc40.py invariants` | degree 40: 23,869 and the invariant plane | ~30 min, 8 GB |
+| `python products.py 6 N` | which classes of the domain are sums of products of lower-rank classes | 20 min the first time, then about a minute |
+| `python scan.py K N1 N2 [ext=LIMIT]` | the scan, appended to `scan/results_K.jsonl` | rank 6, degree 35: 20 min |
 
 [`data/`](data/) holds the polynomials and monomial lists transcribed by script from the papers' arXiv LaTeX sources (each file says where from), and the certificates.

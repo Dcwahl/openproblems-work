@@ -1,0 +1,45 @@
+{"k": 2, "n": 1, "dimQ": 2, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 2, "n": 2, "dimQ": 1, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 3, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [1], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 4, "dimQ": 2, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 2, "n": 5, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 6, "dimQ": 1, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 7, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [1], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 8, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 9, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 10, "dimQ": 2, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 2, "n": 11, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 12, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 13, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 14, "dimQ": 1, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 15, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [1], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 16, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 17, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 18, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 19, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 20, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 21, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 22, "dimQ": 2, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 2, "n": 23, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 24, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 25, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 26, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 27, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 28, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 29, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 30, "dimQ": 1, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 31, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [1], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 32, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 33, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 34, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 35, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 36, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 37, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 38, "dimQ": 3, "inv": 1, "t_domain": 0.0, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 2, "n": 39, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 40, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 41, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 42, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 43, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 44, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 2, "n": 45, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}

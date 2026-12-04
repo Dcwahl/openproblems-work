@@ -8,7 +8,8 @@ the sum over matrices X = (x_ij), i, j >= 0, x_00 omitted, with sum_j 2^j x_ij =
 A minimal resolution ... -> F_1 -> F_0 = A -> F2 is built one internal degree t at a time: the new generators of F_s
 in degree t span a complement of the image of d_s inside the kernel of d_(s-1). Then dim Ext^{s,t} is the number of
 generators of F_s in degree t.
-Usage: python ext.py SMAX TMAX     (prints the nonzero dim Ext^{s,t} by stem t - s)"""
+Usage: python ext.py SMAX TMAX [s,t ...]     (prints the nonzero dim Ext^{s,t} by stem t - s, then each
+requested s,t even when it is zero)"""
 import sys
 from functools import lru_cache
 
@@ -152,3 +153,7 @@ if __name__ == "__main__":
     ext = resolve(smax, tmax)
     for (s, t), d in sorted(ext.items(), key=lambda x: (x[0][1] - x[0][0], x[0][0])):
         print(f"stem {t - s:3d}  s = {s}:  dim Ext^{{{s},{t}}} = {d}")
+    for arg in sys.argv[3:]:                    # e.g. "6,39": report a bidegree even when it is zero
+        s, t = map(int, arg.split(","))
+        assert s <= smax and t <= tmax
+        print(f"requested: dim Ext^{{{s},{t}}} = {ext.get((s, t), 0)}")

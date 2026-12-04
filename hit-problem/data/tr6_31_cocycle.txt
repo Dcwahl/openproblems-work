@@ -1,0 +1,9 @@
+# A functional c on Lambda^6, stem 31 (the admissible words where it is 1, Ravenel's convention).
+# c vanishes on d(w) for every admissible w of length 5 and stem 32, and c(phi_6(f_1)) = 1.
+# Written and checked by degree31.py.
+22 2 4 1 1 1
+22 2 4 2 1 0
+22 2 4 3 0 0
+22 4 5 0 0 0
+24 7 0 0 0 0
+31 0 0 0 0 0

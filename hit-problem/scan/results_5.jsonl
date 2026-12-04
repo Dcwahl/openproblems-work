@@ -1,0 +1,61 @@
+{"k": 5, "n": 1, "dimQ": 5, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 2, "dimQ": 10, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 3, "dimQ": 25, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 4, "dimQ": 45, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 5, "dimQ": 46, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 6, "dimQ": 74, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 7, "dimQ": 110, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 8, "dimQ": 174, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 9, "dimQ": 191, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 5, "n": 10, "dimQ": 280, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 11, "dimQ": 315, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 5, "n": 12, "dimQ": 190, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 13, "dimQ": 250, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 14, "dimQ": 320, "inv": 1, "t_domain": 0.0, "f_sizes": [36], "f_supports": [4], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 1}
+{"k": 5, "n": 15, "dimQ": 432, "inv": 2, "t_domain": 0.0, "f_sizes": [1, 46], "f_supports": [1, 5], "rank": 2, "boundary_f": [], "t_transfer": 0.0, "ext": 2, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 2}
+{"k": 5, "n": 16, "dimQ": 443, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 17, "dimQ": 566, "inv": 1, "t_domain": 0.0, "f_sizes": [40], "f_supports": [4], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.1, "ext_mr": 1}
+{"k": 5, "n": 18, "dimQ": 730, "inv": 1, "t_domain": 0.1, "f_sizes": [152], "f_supports": [4], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.1, "ext_mr": 1}
+{"k": 5, "n": 19, "dimQ": 905, "inv": 0, "t_domain": 0.1, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.1, "ext_mr": 0}
+{"k": 5, "n": 20, "dimQ": 641, "inv": 1, "t_domain": 0.0, "f_sizes": [40], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.1, "ext_mr": 1}
+{"k": 5, "n": 21, "dimQ": 840, "inv": 1, "t_domain": 0.1, "f_sizes": [126], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.1, "ext_mr": 1}
+{"k": 5, "n": 22, "dimQ": 965, "inv": 0, "t_domain": 0.2, "rank": 0, "ext": 0, "t_ext": 0.0, "injective": true, "t": 0.2, "ext_mr": 0}
+{"k": 5, "n": 23, "dimQ": 1245, "inv": 0, "t_domain": 0.1, "rank": 0, "ext": 1, "t_ext": 0.1, "injective": true, "t": 0.2, "ext_mr": 1}
+{"k": 5, "n": 24, "dimQ": 961, "inv": 1, "t_domain": 0.1, "f_sizes": [4], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 0.0, "ext": 1, "t_ext": 0.0, "injective": true, "t": 0.2, "ext_mr": 1}
+{"k": 5, "n": 25, "dimQ": 1240, "inv": 0, "t_domain": 0.1, "rank": 0, "ext": 0, "t_ext": 0.1, "injective": true, "t": 0.2, "ext_mr": 0}
+{"k": 5, "n": 26, "dimQ": 1024, "inv": 0, "t_domain": 0.1, "rank": 0, "ext": 0, "t_ext": 0.1, "injective": true, "t": 0.2, "ext_mr": 0}
+{"k": 5, "n": 27, "dimQ": 315, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.1, "injective": true, "t": 0.1, "ext_mr": 0}
+{"k": 5, "n": 28, "dimQ": 480, "inv": 0, "t_domain": 0.0, "rank": 0, "ext": 0, "t_ext": 0.1, "injective": true, "t": 0.2, "ext_mr": 0}
+{"k": 5, "n": 29, "dimQ": 645, "inv": 0, "t_domain": 0.2, "rank": 0, "ext": 0, "t_ext": 0.2, "injective": true, "t": 0.4, "ext_mr": 0}
+{"k": 5, "n": 30, "dimQ": 840, "inv": 1, "t_domain": 1.6, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.1, "ext": 1, "t_ext": 0.3, "injective": true, "t": 2.1, "ext_mr": 1}
+{"k": 5, "n": 31, "dimQ": 866, "inv": 2, "t_domain": 4.9, "f_sizes": [1, 1994], "f_supports": [1, 5], "rank": 2, "boundary_f": [], "t_transfer": 0.8, "ext": 2, "t_ext": 0.3, "injective": true, "t": 6.4, "ext_mr": 2}
+{"k": 5, "n": 32, "dimQ": 1004, "inv": 0, "t_domain": 5.7, "rank": 0, "ext": 0, "t_ext": 0.5, "injective": true, "t": 6.4, "ext_mr": 0}
+{"k": 5, "n": 33, "dimQ": 1322, "inv": 1, "t_domain": 3.8, "f_sizes": [866], "f_supports": [4], "rank": 1, "boundary_f": [], "t_transfer": 0.3, "ext": 1, "t_ext": 0.4, "injective": true, "t": 5.1, "ext_mr": 1}
+{"k": 5, "n": 34, "dimQ": 1554, "inv": 0, "t_domain": 16.6, "rank": 0, "ext": 0, "t_ext": 0.8, "injective": true, "t": 17.6, "ext_mr": 0}
+{"k": 5, "n": 35, "dimQ": 1117, "inv": 1, "t_domain": 7.0, "f_sizes": [6386], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 3.9, "ext": 1, "t_ext": 0.8, "injective": true, "t": 13.5, "ext_mr": 1}
+{"k": 5, "n": 36, "dimQ": 1189, "inv": 0, "t_domain": 1.2, "rank": 0, "ext": 0, "t_ext": 1.2, "injective": true, "t": 2.7, "ext_mr": 0}
+{"k": 5, "n": 37, "dimQ": 1539, "inv": 1, "t_domain": 5.2, "f_sizes": [4078], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 2.8, "ext": 1, "t_ext": 1.4, "injective": true, "t": 11.3, "ext_mr": 1}
+{"k": 5, "n": 38, "dimQ": 2015, "inv": 1, "t_domain": 67.4, "f_sizes": [1], "f_supports": [2], "rank": 1, "boundary_f": [], "t_transfer": 0.3, "ext": 1, "t_ext": 2.0, "injective": true, "t": 71.7, "ext_mr": 1}
+{"k": 5, "n": 39, "dimQ": 2130, "inv": 1, "t_domain": 19.0, "f_sizes": [11342], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 11.6, "ext": 1, "t_ext": 2.2, "injective": true, "t": 38.1, "ext_mr": 1}
+{"k": 5, "n": 40, "dimQ": 2047, "inv": 2, "t_domain": 3.3, "f_sizes": [152, 4], "f_supports": [4, 5], "rank": 2, "boundary_f": [], "t_transfer": 0.5, "ext": 2, "t_ext": 2.7, "injective": true, "t": 9.0, "ext_mr": 2}
+{"k": 5, "n": 41, "dimQ": 2630, "inv": 1, "t_domain": 11.6, "f_sizes": [4], "f_supports": [3], "rank": 1, "boundary_f": [], "t_transfer": 0.4, "ext": 1, "t_ext": 3.3, "injective": true, "t": 18.4, "ext_mr": 1}
+{"k": 5, "n": 42, "dimQ": 2520, "inv": 0, "t_domain": 1.4, "rank": 0, "ext": 0, "t_ext": 4.3, "injective": true, "t": 7.2, "ext_mr": 0}
+{"k": 5, "n": 43, "dimQ": 905, "inv": 0, "t_domain": 0.1, "rank": 0, "ext": 0, "t_ext": 2.7, "injective": true, "t": 3.0, "ext_mr": 0}
+{"k": 5, "n": 44, "dimQ": 1426, "inv": 1, "t_domain": 0.3, "f_sizes": [478], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 0.4, "ext": 1, "t_ext": 3.2, "injective": true, "t": 4.7, "ext_mr": 1}
+{"k": 5, "n": 45, "dimQ": 1731, "inv": 2, "t_domain": 7.1, "f_sizes": [36, 4962], "f_supports": [5, 5], "rank": 2, "boundary_f": [], "t_transfer": 3.4, "ext": 2, "t_ext": 4.1, "injective": true, "t": 16.4, "ext_mr": 2}
+{"k": 5, "n": 46, "dimQ": 2349, "inv": 0, "t_domain": 748.6, "rank": 0, "ext": 0, "t_ext": 3.9, "injective": true, "t": 752.8, "ext_mr": 0}
+{"k": 5, "n": 47, "dimQ": 1894, "inv": 1, "t_domain": 61.0, "f_sizes": [31132], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 29.4, "ext": 1, "t_ext": 4.6, "injective": true, "t": 103.5, "ext_mr": 1}
+{"k": 5, "n": 48, "dimQ": 2302, "inv": 1, "t_domain": 8.4, "f_sizes": [40], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 0.4, "ext": 1, "t_ext": 4.7, "injective": true, "t": 15.2, "ext_mr": 1}
+{"k": 5, "n": 49, "dimQ": 2856, "inv": 1, "t_domain": 35.0, "f_sizes": [152], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 0.6, "ext": 1, "t_ext": 7.0, "injective": true, "t": 45.7, "ext_mr": 1}
+{"k": 5, "n": 50, "dimQ": 3115, "inv": 0, "t_domain": 2.3, "rank": 0, "ext": 0, "t_ext": 8.6, "injective": true, "t": 12.5, "ext_mr": 0}
+{"k": 5, "n": 51, "dimQ": 1245, "inv": 0, "t_domain": 0.2, "rank": 0, "ext": 1, "t_ext": 11.2, "injective": true, "t": 11.8, "ext_mr": 1}
+{"k": 5, "n": 52, "dimQ": 1985, "inv": 1, "t_domain": 0.6, "f_sizes": [1468], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 1.4, "injective": true, "t": 3.2, "ext_mr": 1}
+{"k": 5, "n": 53, "dimQ": 2201, "inv": 1, "t_domain": 59.0, "f_sizes": [286], "f_supports": [5], "rank": 1, "boundary_f": [], "t_transfer": 1.5, "injective": true, "t": 63.3, "ext_mr": 1}
+{"k": 5, "n": 54, "dimQ": 2790, "inv": 0, "t_domain": 2.9, "rank": 0, "injective": true, "t": 3.4, "ext_mr": 0}
+{"k": 5, "n": 55, "dimQ": 1240, "inv": 0, "t_domain": 0.3, "rank": 0, "injective": true, "t": 0.8, "ext_mr": 0}
+{"k": 5, "n": 56, "dimQ": 1984, "inv": 0, "t_domain": 0.8, "rank": 0, "injective": true, "t": 1.5, "ext_mr": 0}
+{"k": 5, "n": 57, "dimQ": 1024, "inv": 0, "t_domain": 0.2, "rank": 0, "injective": true, "t": 0.6, "ext_mr": 0}
+{"k": 5, "n": 58, "dimQ": 0, "inv": 0, "rank": 0, "note": "mu(n) > k: every monomial is hit", "injective": true, "ext_mr": 0}
+{"k": 5, "n": 59, "dimQ": 315, "inv": 0, "t_domain": 0.0, "rank": 0, "injective": true, "t": 0.0, "ext_mr": 0}
+{"k": 5, "n": 60, "dimQ": 650, "inv": 0, "t_domain": 0.3, "rank": 0, "injective": true, "t": 0.3, "ext_mr": 0}
+{"k": 5, "n": 61, "dimQ": 945, "inv": 0, "t_domain": 267.0, "rank": 0, "injective": true, "t": 267.1, "ext_mr": 0}
