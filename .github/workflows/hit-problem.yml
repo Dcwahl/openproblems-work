@@ -6,7 +6,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: hit-problem
@@ -31,3 +31,20 @@ jobs:
         run: |
           python total.py 5 22 | tee out22 && grep -qF "dim (QP_5)_22 = 965" out22
           python total.py 5 49 | tee out49 && grep -qF "dim (QP_5)_49 = 2856" out49 && grep -qF "(3, 3, 2, 2, 1) : 1891" out49
+      - name: Singer's criterion reduction agrees with the full computation (five variables, degree 41; six variables, degree 20)
+        run: python spike_check.py 41 inv && python spike_check.py 20 k=6 inv
+      - name: Degrees 33, 44 and 92 (one-dimensional invariants)
+        run: |
+          python spike.py 33 inv | tee s33 && grep -qF "dim (QP_5)_33 = 1322 " s33 && grep -qF "dim (QP_5)_33^GL_5 = 1 " s33
+          python spike.py 44 inv | tee s44 && grep -qF "dim (QP_5)_44 = 1426 " s44 && grep -qF "dim (QP_5)_44^GL_5 = 1 " s44
+          python spike.py 92 inv | tee s92 && grep -qF "dim (QP_5)_92 = 1706 " s92 && grep -qF "dim (QP_5)_92^GL_5 = 1 " s92
+      - name: Degree 108, Sum's claimed counterexample (dimension 2170, no invariants, all p_j hit)
+        run: python check_sum108.py
+      - name: Degree 108 certificates, checked stand-alone
+        run: python verify_hit_certificates.py
+      - name: Six variables, degree 36, Phuc's counterexample (two independent invariants)
+        run: python rank6_36.py
+      - name: Degree 36 certificates, checked stand-alone
+        run: python verify_rank6.py
+      - name: Ext^{6,42} is one-dimensional (minimal resolution)
+        run: python ext.py 6 42 | tee ext && grep -qF "dim Ext^{6,42} = 1" ext
