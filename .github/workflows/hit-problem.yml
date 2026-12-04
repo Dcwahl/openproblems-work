@@ -135,4 +135,5 @@ jobs:
           python fast/scan_fast.py 7 32 32 noext && python fast/transfer_fast.py 7 32 domain && python fast/transfer_c.py 7 32 | tee tr7_32
           grep -qF '"inv": 2, "rank": 1,' tr7_32
       - name: The transfer of fast/lam.py (one level at a time) equals the term-by-term transfer, on random elements and the domains computed above
-        run: python fast/validate_phi.py | tee vphi && grep -qF "OK: phi_stream equals" vphi
+        run: |
+          python fast/validate_phi.py | tee vphi && grep -qF "OK: phi_stream equals" vphi
