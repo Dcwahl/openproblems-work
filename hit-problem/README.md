@@ -13,7 +13,7 @@ Theorem numbers follow the arXiv versions cited.
 5. **Phúc's second counterexample (six variables, degree 40; [arXiv:2612.04865](https://arxiv.org/abs/2612.04865), 3 December 2026) checks out.** With his two representatives and our own code, Tr_6 has rank 1 on the 2-dimensional domain, and Ext_A^{6,46} is 2-dimensional. Its kernel class is not a product either.
 6. **Other recent values agree.** These are dimensions and invariant counts in degrees 20, 30, 33, 44, 49, 71 and 92 from four 2024–26 preprints, including Sum's result that Tr_5 is an isomorphism in degrees 20 and 30 (table below).
 7. **New: Tr_5 is injective in degrees 44 and 92, against Sum's Conjecture 1.7.** Singer's conjecture is open in five variables. Sum ([arXiv:2408.06669](https://arxiv.org/abs/2408.06669) v3) conjectures that it fails in these two degrees, because he expects h_0 g_2 and h_0 g_3 not to be in the image of the transfer. We find that in both degrees the domain is a line and Tr_5 sends it onto the line of h_0 g_2, respectively h_0 g_3. These classes are not zero, so Tr_5 is injective there (in fact an isomorphism, since Ext is a line in both degrees). Gemini reproduced this with its own code. In the next degree of the family, 188, there are no invariants at all, as Sum expects.
-8. **New: more counterexamples in six variables (degrees 39 and 41) and seven variables (degrees 32, 33, 36, 37 and 38).** A faster engine, written in C, extends the scan to six variables through degree 50 and seven variables through degree 39. Through degree 50, Tr_6 fails to be injective in exactly seven degrees: 31, 33, 35, 36, 39, 40 and 41. In degrees 39 and 41 the domain is a line and Ext is 0. In seven variables the domain is larger than Ext in degrees 32, 33, 36, 37 and 38; we have not found any seven-variable degree computed in the literature. In degrees 32, 33, 36 and 37 the seven-variable kernel comes from six-variable classes multiplied by one-variable classes. Each case except seven variables, degree 38 (to follow) has certificates with a stand-alone checker.
+8. **New: more counterexamples in six variables (degrees 39 and 41) and seven variables (degrees 32, 33, 36, 37 and 38).** A faster engine, written in C, extends the scan to six variables through degree 50 and seven variables through degree 39. Through degree 50, Tr_6 fails to be injective in exactly seven degrees: 31, 33, 35, 36, 39, 40 and 41. In degrees 39 and 41 the domain is a line and Ext is 0. In seven variables the domain is larger than Ext in degrees 32, 33, 36, 37 and 38; we have not found any seven-variable degree computed in the literature. In degrees 32, 33, 36 and 37 the seven-variable kernel comes from six-variable classes multiplied by one-variable classes. In degree 38 it does not: the only nonzero product there has a nonzero transfer. Each case has certificates with a stand-alone checker.
 9. **New: no counterexample in five variables through degree 93.** Singer's conjecture is open in five variables. In every degree from 1 to 93, and in degrees 108 and 188, the rank of Tr_5 equals the number of GL_5-invariants, so Tr_5 is injective. Where Ext is known (through degree 92), it fails to be onto exactly in degrees 9, 11, 23, 51 and 83, and the classes it misses there are Ph_1, Ph_2, h_2 g, h_5 g = h_3 g_2 and h_6 g ([`fast/hg.py`](fast/hg.py)).
 
 Not refereed.
@@ -318,7 +318,7 @@ Seven variables, degrees 26 to 39 (degrees 1 to 25 are covered by the scan above
 | 35 | 130,965 | 1 | 1 | 1 |  |
 | 36 | 150,044 | 1 | 0 | 0 | **not injective** |
 | 37 | 170,478 | 3 | 2 | 2 | **not injective** |
-| 38 | 200,907 | 2 | — | 1 | **not injective** |
+| 38 | 200,907 | 2 | 1 | 1 | **not injective** |
 | 39 | 212,290 | 1 | — | 1 |  |
 
 **New counterexamples.** In six variables, degrees 39 and 41: the invariants form a line and Ext is 0. In seven variables, degrees 32, 33, 36, 37 and 38: the invariants have a larger dimension than Ext. We have not found any seven-variable degree computed in the literature.
@@ -331,7 +331,7 @@ Seven variables, degrees 26 to 39 (degrees 1 to 25 are covered by the scan above
 | k = 7, n = 33 | 118,552 | 2 (1022, 1644) | 1 | [`data/rank7_33_*`](data/) |
 | k = 7, n = 36 | 150,044 | 1 (4534) | 0 | [`data/rank7_36_*`](data/) |
 | k = 7, n = 37 | 170,478 | 3 (3870, 280, 11,862) | 2 | [`data/rank7_37_*`](data/) |
-| k = 7, n = 38 | 200,907 | 2 (791, 1261) | 1 | to follow |
+| k = 7, n = 38 | 200,907 | 2 (791, 1261) | 1 | [`data/rank7_38_*`](data/) |
 
 **Where the seven-variable kernels come from.** The domains of the transfers, summed over all ranks, form an algebra, and the transfer respects products. [`fast/products_fast.py`](fast/products_fast.py) forms every product of lower-rank classes and pairs it with the invariants.
 
@@ -339,14 +339,14 @@ Seven variables, degrees 26 to 39 (degrees 1 to 25 are covered by the scan above
 - Degree 33. Write a^(0) for the class with Tr_1(a^(0)) = h_0, and e for the class spanning the six-variable domain in degree 33. The product a^(0)·e is not zero in the domain, and its transfer is h_0·0 = 0, so it lies in the kernel.
 - Degree 36. The domain is a line. It is spanned by a^(0) times a class of the six-variable domain in degree 36 (Phúc's degree), and also by a^(1) times the class spanning the six-variable domain in degree 35. Ext_A^{7,43} = 0, so its transfer is 0.
 - Degree 37. The domain (dimension 3) is spanned by products. Write u for the class spanning the kernel of Tr_6 in degree 36 (Phúc's degree). The product a^(1)·u is not zero in the domain, and its transfer is h_1·0 = 0, so the kernel of Tr_7 is the line of a^(1)·u. (At the chain level, φ_7(a^(1)·u) = φ_6(u)·λ_1 exactly, and φ_6(u) is a boundary.)
-- Degree 38: to follow.
+- Degree 38. The domain has dimension 2 and Tr_7 has rank 1, so the kernel is a line. Only one product of lower-rank classes is nonzero in the domain: a^(0)·b, where b is a class of the six-variable domain in degree 38. In particular a^(3) and a^(7) times the six-variable kernel classes of degrees 35 and 31 are zero there. The transfer of a^(0)·b is h_0·Tr_6(b), which is not zero (φ_6(b)·λ_0 is not a boundary). So the kernel in degree 38 is not a product. It is the first seven-variable kernel we have found that does not come from six variables.
 
 In six variables the picture is different: the degree-39 kernel class is not a product. All 13 products of lower-rank classes in that degree vanish on the invariant.
 
 **How it is checked.**
 
 - **Certificates.** [`fast/certify.py`](fast/certify.py) eliminates over all monomials, without Singer's criterion, and keeps track of how each pivot was formed. For each invariant q and each generator g of GL_k it writes terms with g(q) + q = Σ Sq^r(x^z) exactly. It also writes A-annihilated functionals that vanish on every Sq^r(x^z) and whose values on the invariants form an invertible matrix. [`verify_invariants.py`](verify_invariants.py) checks these files stand-alone, like the earlier checkers; it shares no code with the rest of the folder. The invariance and functional files are gzipped (up to 13 MB each).
-- **Ext** comes from the minimal resolution. In the counterexample degrees, H^k of the lambda algebra gives the same: H^6 = 0 in stems 39 and 41, and H^7 = 1, 1, 0 and 2 in stems 32, 33, 36 and 37 ([`fast/lambda_ext_c.py`](fast/lambda_ext_c.py)).
+- **Ext** comes from the minimal resolution. In the counterexample degrees, H^k of the lambda algebra gives the same: H^6 = 0 in stems 39 and 41, and H^7 = 1, 1, 0, 2 and 1 in stems 32, 33, 36, 37 and 38 ([`fast/lambda_ext_c.py`](fast/lambda_ext_c.py)).
 - **CI** recomputes degrees 39 and 41 in six variables from scratch, checks that the certificates are reproduced, checks all the certificates above, recomputes Tr_7 in degree 32 and Tr_5 in degrees 20, 44 and 92, and runs `fast/h0g.py`, `fast/h1g.py` and `fast/hg.py`.
 
 ## Other recent values
