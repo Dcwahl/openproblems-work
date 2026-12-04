@@ -13,7 +13,8 @@ Theorem numbers follow the arXiv versions cited.
 5. **Phúc's second counterexample (six variables, degree 40; [arXiv:2612.04865](https://arxiv.org/abs/2612.04865), 3 December 2026) checks out.** With his two representatives and our own code, Tr_6 has rank 1 on the 2-dimensional domain, and Ext_A^{6,46} is 2-dimensional. Its kernel class is not a product either.
 6. **Other recent values agree.** These are dimensions and invariant counts in degrees 20, 30, 33, 44, 49, 71 and 92 from four 2024–26 preprints, including Sum's result that Tr_5 is an isomorphism in degrees 20 and 30 (table below).
 7. **New: Tr_5 is injective in degrees 44 and 92, against Sum's Conjecture 1.7.** Singer's conjecture is open in five variables. Sum ([arXiv:2408.06669](https://arxiv.org/abs/2408.06669) v3) conjectures that it fails in these two degrees, because he expects h_0 g_2 and h_0 g_3 not to be in the image of the transfer. We find that in both degrees the domain is a line and Tr_5 sends it onto the line of h_0 g_2, respectively h_0 g_3. These classes are not zero, so Tr_5 is injective there (in fact an isomorphism, since Ext is a line in both degrees). Gemini reproduced this with its own code. In the next degree of the family, 188, there are no invariants at all, as Sum expects.
-8. **New: more counterexamples in six variables (degrees 39 and 41) and seven variables (degrees 32, 33, 36, 37 and 38).** A faster engine, written in C, extends the scan to six variables through degree 50 and seven variables through degree 39. Through degree 50, Tr_6 fails to be injective in exactly seven degrees: 31, 33, 35, 36, 39, 40 and 41. In degrees 39 and 41 the domain is a line and Ext is 0. In seven variables the domain is larger than Ext in degrees 32, 33, 36, 37 and 38; we have not found any seven-variable degree computed in the literature. In degrees 32, 33 and 36 the seven-variable kernel comes from six-variable classes multiplied by one-variable classes. Each case except seven variables, degree 38 (to follow) has certificates with a stand-alone checker.
+8. **New: more counterexamples in six variables (degrees 39 and 41) and seven variables (degrees 32, 33, 36, 37 and 38).** A faster engine, written in C, extends the scan to six variables through degree 50 and seven variables through degree 39. Through degree 50, Tr_6 fails to be injective in exactly seven degrees: 31, 33, 35, 36, 39, 40 and 41. In degrees 39 and 41 the domain is a line and Ext is 0. In seven variables the domain is larger than Ext in degrees 32, 33, 36, 37 and 38; we have not found any seven-variable degree computed in the literature. In degrees 32, 33, 36 and 37 the seven-variable kernel comes from six-variable classes multiplied by one-variable classes. Each case except seven variables, degree 38 (to follow) has certificates with a stand-alone checker.
+9. **New: no counterexample in five variables through degree 93.** Singer's conjecture is open in five variables. In every degree from 1 to 93, and in degrees 108 and 188, the rank of Tr_5 equals the number of GL_5-invariants, so Tr_5 is injective. Where Ext is known (through degree 92), it fails to be onto exactly in degrees 9, 11, 23, 51 and 83.
 
 Not refereed.
 
@@ -180,11 +181,11 @@ So Tr_6 has rank 1 in this bidegree: its kernel is the line of [u_ζ], and it is
 | 2 | 1–45 | none | none |
 | 3 | 1–45 | none | none |
 | 4 | 1–45 | none | 20, 44 |
-| 5 | 1–61 | none | 9, 11, 23, 51 |
+| 5 | 1–93 | none | 9, 11, 23, 51, 83 |
 | 6 | 1–50 | 31, 33, 35, 36, 39, 40, 41 | 10, 11, 26, 40, 42 |
 | 7 | 1–39 | 32, 33, 36, 37, 38 | 11, 23, 26 |
 
-In ranks 6 and 7 the degrees above 35 and 25 come from [`fast/`](fast/); see the section on it below. "Not onto" lists the degrees where Ext_A^{k,k+n} is larger than the image. Among these are Singer's Ph_1 (rank 5, degree 9), Quỳnh's Ph_2 (rank 5, degree 11), g_1 and g_2 (rank 4, degrees 20 and 44; Bruner–Hà–Hưng), and h_1 Ph_1 (rank 6, degree 10; Chơn–Hà).
+In ranks 5, 6 and 7 the degrees above 61, 35 and 25 come from [`fast/`](fast/); see the section on it below. In rank 5 we know Ext only through degree 92. "Not onto" lists the degrees where Ext_A^{k,k+n} is larger than the image. Among these are Singer's Ph_1 (rank 5, degree 9), Quỳnh's Ph_2 (rank 5, degree 11), g_1 and g_2 (rank 4, degrees 20 and 44; Bruner–Hà–Hưng), and h_1 Ph_1 (rank 6, degree 10; Chơn–Hà).
 
 In six variables, the degrees with a nonzero domain or nonzero Ext:
 
@@ -234,7 +235,7 @@ The degree-92 test eliminates the 27,364-dimensional space of boundaries in Λ^5
 
 **Second opinion.** Gemini was given f and q in the three degrees and asked whether Tr_5(f) is zero, without being told our answer. With its own lambda algebra, transfer and minimal resolution, written from scratch in the other ordering of Λ, it found Tr_5(f) = h_0 g_d ≠ 0 in all three degrees, with explicit chains whose boundary is φ_5(f) + λ_0 g_d, and dim Ext^{5,97} = 1. Its report: [`review/gemini-tr5-independent.md`](review/gemini-tr5-independent.md).
 
-## Six variables to degree 50, seven variables to degree 39 (new)
+## Five variables to degree 93, six variables to degree 50, seven variables to degree 39 (new)
 
 [`fast/`](fast/) is a faster version of the scan. The mathematics is that of [`spike.py`](spike.py) and [`scan.py`](scan.py):
 
@@ -244,6 +245,37 @@ The degree-92 test eliminates the 27,364-dimensional space of boundaries in Λ^5
 - the transfer through Chơn and Hà's formula in the lambda algebra.
 
 The difference is that the monomials, the hit elements and the elimination over F_2 are handled in C, with sparse rows. The C files are compiled with `cc` on first use. The engine agrees with the Python scan in all 256 degrees of [`scan/`](scan/) (`python fast/validate_fast.py`, about 6 minutes). The results are in [`fast/results/`](fast/results/), one JSON line per degree.
+
+Five variables, degrees 62 to 93, where the domain or Ext is not zero (degrees 1 to 61 are in the table above):
+
+| n | dim (QP_5)_n | invariants | rank of Tr_5 | dim Ext^{5,5+n} | |
+|---|---|---|---|---|---|
+| 62 | 1,171 | 3 | 3 | 3 |  |
+| 63 | 1,141 | 1 | 1 | 1 |  |
+| 64 | 1,690 | 1 | 1 | 1 |  |
+| 65 | 1,961 | 1 | 1 | 1 |  |
+| 67 | 1,487 | 2 | 2 | 2 |  |
+| 68 | 1,910 | 1 | 1 | 1 |  |
+| 69 | 2,555 | 1 | 1 | 1 |  |
+| 70 | 3,170 | 2 | 2 | 2 |  |
+| 71 | 2,841 | 1 | 1 | 1 |  |
+| 72 | 3,311 | 1 | 1 | 1 |  |
+| 75 | 1,117 | 1 | 1 | 1 |  |
+| 76 | 1,954 | 1 | 1 | 1 |  |
+| 77 | 2,739 | 1 | 1 | 1 |  |
+| 78 | 3,295 | 1 | 1 | 1 |  |
+| 79 | 3,058 | 1 | 1 | 1 |  |
+| 80 | 4,014 | 2 | 2 | 2 |  |
+| 81 | 4,836 | 2 | 2 | 2 |  |
+| 83 | 2,130 | 1 | 1 | 2 | not onto |
+| 84 | 3,565 | 1 | 1 | 1 |  |
+| 85 | 4,372 | 3 | 3 | 3 |  |
+| 86 | 5,115 | 1 | 1 | 1 |  |
+| 87 | 2,630 | 1 | 1 | 1 |  |
+| 92 | 1,706 | 1 | 1 | 1 |  |
+| 93 | 2,511 | 2 | 2 | — |  |
+
+So Tr_5 is injective in every degree from 1 to 93, and also in degrees 108 and 188. Singer's conjecture is open in five variables; we found no counterexample. Ext_A^{5,5+n} comes from the minimal resolution for n ≤ 92 (`python ext.py 5 97`, a few hours); in degree 93 the rank of Tr_5 shows that it is at least 2.
 
 Six variables, degrees 36 to 50 (degrees 1 to 35 are in the table above):
 
@@ -299,7 +331,8 @@ Seven variables, degrees 26 to 39 (degrees 1 to 25 are covered by the scan above
 - Degree 32. Write a^(1) for the one-variable class with Tr_1(a^(1)) = h_1, and e_2 for the six-variable kernel class of degree 31 (section above). The product a^(1)·e_2 is not zero in the domain, and its transfer is h_1·0 = 0. So the kernel is the line of a^(1)·e_2.
 - Degree 33. Write a^(0) for the class with Tr_1(a^(0)) = h_0, and e for the class spanning the six-variable domain in degree 33. The product a^(0)·e is not zero in the domain, and its transfer is h_0·0 = 0, so it lies in the kernel.
 - Degree 36. The domain is a line. It is spanned by a^(0) times a class of the six-variable domain in degree 36 (Phúc's degree), and also by a^(1) times the class spanning the six-variable domain in degree 35. Ext_A^{7,43} = 0, so its transfer is 0.
-- Degrees 37 and 38: to follow.
+- Degree 37. The domain (dimension 3) is spanned by products. Write u for the class spanning the kernel of Tr_6 in degree 36 (Phúc's degree). The product a^(1)·u is not zero in the domain, and its transfer is h_1·0 = 0, so the kernel of Tr_7 is the line of a^(1)·u. (At the chain level, φ_7(a^(1)·u) = φ_6(u)·λ_1 exactly, and φ_6(u) is a boundary.)
+- Degree 38: to follow.
 
 In six variables the picture is different: the degree-39 kernel class is not a product. All 13 products of lower-rank classes in that degree vanish on the invariant.
 
@@ -368,8 +401,8 @@ Python 3, standard library only; [`fast/`](fast/) also needs a C compiler (`cc`)
 | `python products.py 6 N` | which classes of the domain are sums of products of lower-rank classes | 20 min the first time, then about a minute |
 | `python scan.py K N1 N2 [ext=LIMIT]` | the scan, appended to `scan/results_K.jsonl` | rank 6, degree 35: 20 min |
 | `python fast/validate_fast.py` | the C engine against every degree of `scan/` | 6 min |
-| `python fast/scan_fast.py K N1 N2 [noext]` | dim (QP_K)_n, the invariants and Ext for n = N1..N2, in `fast/results/scan_K.jsonl`; a degree already there is recomputed only if `fast/inv/` lacks it, and must then agree | rank 6, degree 50: 3 min; rank 7, degree 37: 18 min, 3 GB |
-| `python fast/transfer_fast.py K N domain`, then `python fast/transfer_c.py K N` | A-annihilated duals of the invariants, then the rank of Tr_K, in `fast/results/transfer_K.jsonl` | rank 7, degree 32: 4 + 13 min |
+| `python fast/scan_fast.py K N1 N2 [noext]` | dim (QP_K)_n, the invariants and Ext for n = N1..N2, in `fast/results/scan_K.jsonl`; a degree already there is recomputed only if `fast/inv/` lacks it, and must then agree | rank 6, degree 50: 3 min; rank 7, degree 37: 18 min, 3 GB; rank 5, degree 94: 2.7 hours |
+| `python fast/transfer_fast.py K N domain`, then `python fast/transfer_c.py K N` | A-annihilated duals of the invariants, then the rank of Tr_K, in `fast/results/transfer_K.jsonl` | rank 7, degree 32: 4 + 13 min; rank 5, degree 79: 19 + 63 min |
 | `python fast/certify.py K N [DIR]` | the certificates in `data/rankK_N_*` | rank 7, degree 33: 4 min |
 | `python verify_invariants.py K N` | those certificates, stand-alone | rank 6: 1–2 min; rank 7: 2–15 min, under 4 GB |
 | `python fast/products_fast.py K N [DIR]` | products of lower-rank classes paired with the invariants (read from `DIR/rankK_N_q.txt`, default `data/`), and their transfers | rank 6, degree 39: seconds; rank 7, degree 36: 20 min |

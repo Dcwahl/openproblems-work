@@ -32,5 +32,6 @@
 {"k": 5, "n": 91, "ext_mr": 0, "dimQ": 905, "dim_plus": {"5": 905}, "t_dim": 15.1, "inv": 0, "inv_terms": [], "t": 15.2, "flag": ""}
 {"k": 5, "n": 92, "ext_mr": 1, "dimQ": 1706, "dim_plus": {"4": 55, "5": 1431}, "t_dim": 18.9, "inv": 1, "inv_terms": [60], "t": 19.2, "flag": ""}
 {"k": 5, "n": 93, "ext_mr": null, "dimQ": 2511, "dim_plus": {"3": 7, "4": 77, "5": 2056}, "t_dim": 126.5, "inv": 2, "inv_terms": [1031, 247], "t": 128.8, "flag": ""}
+{"k": 5, "n": 94, "ext_mr": null, "dimQ": 2604, "dim_plus": {"2": 2, "3": 8, "4": 131, "5": 1849}, "t_dim": 9564.6, "inv": 0, "inv_terms": [], "t": 9625.8, "flag": ""}
 {"k": 5, "n": 108, "ext_mr": null, "dimQ": 2170, "dim_plus": {"4": 70, "5": 1820}, "t_dim": 47.8, "inv": 0, "inv_terms": [], "t": 48.3, "flag": ""}
 {"k": 5, "n": 188, "ext_mr": null, "dimQ": 1705, "dim_plus": {"4": 55, "5": 1430}, "t_dim": 2010.9, "inv": 0, "inv_terms": [], "t": 2011.2, "flag": ""}
