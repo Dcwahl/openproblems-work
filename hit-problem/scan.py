@@ -52,6 +52,8 @@ def degree(k, n, ext_limit=0, save=None):
     inv = split_invariants(X)
     D = res["inv"] = len(inv)
     res["t_domain"] = round(time.time() - t0, 1)
+    if save and not D:
+        with open(save, "w") as fh: json.dump({"inv": [], "f": [], "M": []}, fh)
     if D:
         vecs = [X.coords(p) for p in inv]
         order = sorted(range(len(X.basis)), key=lambda t: (len(X.basis[t][0]), t))

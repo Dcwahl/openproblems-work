@@ -1,8 +1,9 @@
 """Which classes of the rank-k, degree-n domain of Tr_k are products of lower-rank classes? As ../products.py, but the
 invariants come from ../data/rankK_N_q.txt, pairings are computed without expanding the product, and Tr is computed
 (with the C elimination of the lambda-algebra boundaries) only for products that are nonzero in the domain.
-Lower-rank domain bases come from ../scan/fA/f_P.json, computed by ../scan.py if missing.
-Usage: python products_fast.py K N"""
+Lower-rank domain bases come from inv/A_P_f.json (transfer_fast.py A P domain) if present, else from
+../scan/fA/f_P.json, computed by ../scan.py if missing.
+Usage: python products_fast.py K N [DIR]   (DIR holds rankK_N_q.txt; default ../data)"""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -16,6 +17,8 @@ from lam import phi_stream
 def domain_basis(a, p):
     if a == 1: return [[(p,)]] if (p + 1) & p == 0 else []
     if p == 0: return []
+    fast = os.path.join(HERE, "inv", f"{a}_{p}_f.json")      # written by transfer_fast.py A P domain
+    if os.path.exists(fast): return [[tuple(m) for m in f] for f in json.load(open(fast))["f"]]
     fn = os.path.join(scan.OUT, f"f{a}", f"f_{p}.json")
     if not os.path.exists(fn):
         os.makedirs(os.path.dirname(fn), exist_ok=True)
@@ -25,7 +28,7 @@ def domain_basis(a, p):
 
 k, n = int(sys.argv[1]), int(sys.argv[2])
 t0 = time.time()
-Q = read_blocks(os.path.join(REPO, "data", f"rank{k}_{n}_q.txt"))
+Q = read_blocks(os.path.join(sys.argv[3] if len(sys.argv) > 3 else os.path.join(REPO, "data"), f"rank{k}_{n}_q.txt"))
 inv = [list(Q[f"q_{b}"]) for b in range(1, len(Q) + 1)]
 print(f"rank {k}, degree {n}: {len(inv)} invariants", flush=True)
 basis = LT.admissible(k, n); index = {J: i for i, J in enumerate(basis)}
