@@ -8,7 +8,7 @@ Theorem numbers follow the arXiv versions cited.
 
 1. **Phúc's paper (the problem's source).** Every numerical claim, its closing conjecture, and the explicit answer to that conjecture in [arXiv:2601.00048](https://arxiv.org/abs/2601.00048) all agree with our computation.
 2. **Sum's claimed counterexample to Singer's conjecture (five variables, degree 108; [arXiv:2408.06669](https://arxiv.org/abs/2408.06669) v3) does not hold.** dim (QP_5)_108 is 2170, not the 2171 his argument needs, and there is no nonzero GL_5-invariant in that degree. This agrees with Phúc's objection ([arXiv:2509.09455](https://arxiv.org/abs/2509.09455)), and we add explicit, separately checkable certificates.
-3. **Phúc's counterexample to Singer's conjecture (six variables, degree 36; [arXiv:2509.09455](https://arxiv.org/abs/2509.09455) v12) checks out.** The GL_6-invariants of (QP_6)_36 form a 2-dimensional space spanned by his two polynomials. Ext_A^{6,42}(F_2, F_2) is 1-dimensional; we computed this with our own minimal resolution, and it matches Lin and Chen. So the transfer cannot be injective there.
+3. **Phúc's counterexample to Singer's conjecture (six variables, degree 36; [arXiv:2509.09455](https://arxiv.org/abs/2509.09455) v12) checks out.** The GL_6-invariants of (QP_6)_36 form a 2-dimensional space spanned by his two polynomials. Ext_A^{6,42}(F_2, F_2) is 1-dimensional; we computed this with our own minimal resolution, and it matches Lin and Chen. So the transfer cannot be injective there. **New:** we also find that t is in the image of Tr_6, which answers the question Phúc leaves open, so the kernel is exactly one line.
 4. **Other recent values agree.** These are the degree-33, 44, 49 and 92 dimensions and invariant counts in four 2025–26 preprints (table below).
 
 Not refereed.
@@ -78,6 +78,34 @@ Phúc ([arXiv:2509.09455](https://arxiv.org/abs/2509.09455) v12, Theorems 1.2–
 
 So, on the invariant side, we confirm Phúc's counterexample completely; on the Ext side, our resolution agrees with the literature.
 
+## Degree 36: the transfer is onto, and its kernel is one line (new)
+
+Phúc leaves one question open, stated as a conjecture in the Introduction of arXiv:2509.09455v12: is the nonzero class t ∈ Ext_A^{6,42} in the image of Tr_6? He shows that either way the transfer has a kernel. Write e_1, e_2 for the coinvariant classes dual to [ζ_1], [ζ_2], and Tr_6(e_i) = ε_i t. Then the kernel is the line through ε_2 e_1 + ε_1 e_2, or everything if both ε_i are 0. As far as we can tell, this question is still open in the literature; Phúc's arXiv:2612.04865, posted 3 December 2026, does not address it.
+
+**Result: (ε_1, ε_2) = (0, 1).** So t is in the image of Tr_6, as Phúc conjectured. Tr_6 is onto in this bidegree, and its kernel is exactly the line through e_1, the class dual to [ζ_1].
+
+**How.** [`lambda_transfer.py`](lambda_transfer.py) uses the lambda algebra Λ, a chain complex whose homology is Ext, and Chơn and Hà's chain-level formula for Singer's transfer (C. R. Acad. Sci. Paris 349, 2011), in the recursive form given by Phúc ([arXiv:2507.10108](https://arxiv.org/abs/2507.10108), Cor. 2.3). The two certified functionals f_1, f_2 from the previous section are A-annihilated homology classes, so they lie in the transfer's domain. Their pairings with ζ_1, ζ_2 give e_1 = f_1 + f_2 and e_2 = f_2. The script finds:
+
+- φ_6(e_1) is a boundary in Λ, so Tr_6(e_1) = 0;
+- φ_6(e_2) is a cycle that is not a boundary, so Tr_6(e_2) = t, since H^6(Λ) in stem 36 is one-dimensional;
+- replacing f_1 or f_2 by its image under each generator of GL_6 gives the same class, as it must, although the chain-level formula treats the variables very differently.
+
+[`data/tr6_36_boundary.txt`](data/tr6_36_boundary.txt) gives an element z of Λ (710 words) with d(z) = φ_6(e_1). [`data/tr6_36_cocycle.txt`](data/tr6_36_cocycle.txt) gives a functional (449 words) that vanishes on every boundary and takes the value 1 on φ_6(e_2).
+
+**Conventions, and why we trust them.** The cited formula multiplies by λ_i on the left, in the ordering of Λ where λ_{i_1}⋯λ_{i_s} is admissible when i_j ≤ 2 i_{j+1}. We work in Ravenel's ordering (admissible when 2 i_j ≥ i_{j+1}), where the same formula multiplies on the right. Read the other way, it sends some A-annihilated classes to non-cycles, so it is not a chain map. `python lambda_transfer.py validate` checks the following.
+
+- **Λ against Ext.** The homology of our Λ equals the Ext groups from the independent minimal resolution in [`ext.py`](ext.py), for s ≤ 5 and stems ≤ 24.
+- **Cycles.** Every A-annihilated class goes to a cycle.
+- **Known isomorphisms.** Tr_1, Tr_2 and Tr_3 come out as isomorphisms (Singer; Boardman), in stems ≤ 30, 24 and 40.
+- **Rank 4.** Tr_4 detects d_0 and e_0 but not g_1 (Bruner–Hà–Hưng).
+- **Rank 5.** Tr_5 detects neither Ph_1 (Singer) nor Ph_2 (Quỳnh).
+- **Rank 6.**
+  - Tr_6 does not detect h_1Ph_1 (Chơn–Hà).
+  - It detects h_0^2 d_0 and h_0^5 h_4, which are products of detected classes.
+  - It is onto in bidegree (6, 23), where arXiv:2612.04865 states it is an isomorphism.
+
+Not refereed.
+
 ## Other recent values
 
 | Claim | Where | Result here |
@@ -125,6 +153,8 @@ Python 3, standard library only. Times and peak memory on a laptop.
 | `python rank6_36.py` | six variables, degree 36: 14,574 and the two invariants | ~5 min, 1.6 GB |
 | `python verify_rank6.py` | the degree-36 certificates, stand-alone | 30 s, 60 MB |
 | `python ext.py 6 42` | dim Ext_A^{s,t} for s ≤ 6, t ≤ 42 | 2 s |
+| `python lambda_transfer.py validate` | the lambda algebra and the transfer formula against Ext and known results | 30 s |
+| `python lambda_transfer.py 36` | Tr_6 in degree 36: (ε_1, ε_2) = (0, 1); writes the two certificates | 65 s, 1 GB |
 | `python certificates.py sum108` / `phuc36` | regenerate the certificate files | 15 s / 3 min |
 
 [`data/`](data/) holds the polynomials and monomial lists transcribed by script from the papers' arXiv LaTeX sources (each file says where from), and the certificates.

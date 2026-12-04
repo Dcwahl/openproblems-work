@@ -48,3 +48,7 @@ jobs:
         run: python verify_rank6.py
       - name: Ext^{6,42} is one-dimensional (minimal resolution)
         run: python ext.py 6 42 | tee ext && grep -qF "dim Ext^{6,42} = 1" ext
+      - name: Lambda algebra and the transfer formula, validated against Ext and known results
+        run: python lambda_transfer.py validate
+      - name: Tr_6 in degree 36, (epsilon_1, epsilon_2) = (0, 1), and its certificates (must match the committed ones)
+        run: python lambda_transfer.py 36 && git diff --exit-code data/tr6_36_boundary.txt data/tr6_36_cocycle.txt
