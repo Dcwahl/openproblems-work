@@ -92,7 +92,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: The C engine agrees with the Python scan in every degree of scan/ (ranks 2 to 7)
-        run: python fast/validate_fast.py | tee val && grep -qF "mismatches: 0" val
+        run: |
+          python fast/validate_fast.py | tee val && grep -qF "mismatches: 0" val
       - name: Certificates for six variables (degrees 39, 41) and seven variables (degrees 32, 33), checked stand-alone
         run: for kn in "6 39" "6 41" "7 32" "7 33"; do python verify_invariants.py $kn; done
       - name: Ext^{7,7+n} for n = 32, 33, 36, 37 (minimal resolution)
