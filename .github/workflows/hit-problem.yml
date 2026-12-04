@@ -122,7 +122,8 @@ jobs:
         run: python fast/h1g.py
       - name: Five variables, every h_j g_d up to stem 92 (Tr_5 misses h_2 g, h_5 g = h_3 g_2 and h_6 g)
         run: |
-          for n in 75 83; do python fast/scan_fast.py 5 $n $n noext && python fast/transfer_fast.py 5 $n domain; done
+          for n in 21 23 35 47 51 59 75 83; do python fast/scan_fast.py 5 $n $n noext; done
+          for n in 21 35 47 75 83; do python fast/transfer_fast.py 5 $n domain; done
           python fast/hg.py
       - name: Seven variables, degree 32, Tr_7 has rank 1 on the 2-dimensional domain
         run: |

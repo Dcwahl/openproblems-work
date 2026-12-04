@@ -4,8 +4,8 @@ H^4 in stem 20), c_2 = theta c_1 and c_3 = theta c_2, as in h0g.py; h_j g_d is r
 In each stem: is the cycle a boundary (then h_j g_d = 0), and is it in the span of the boundaries and the transfers
 phi_5(f) of a basis of the domain (then h_j g_d is in the image of Tr_5)?
 Stems 20, 44, 45 and 92 are in h0g.py and h1g.py; h_3 g_1 lies in stem 27, where Ext^5 is 0.
-Needs the domains: scan/f5/ for stems up to 61, and fast/inv/5_75_f.json, fast/inv/5_83_f.json
-(python fast/scan_fast.py 5 N N noext && python fast/transfer_fast.py 5 N domain, a few seconds each).
+Needs the domains: python fast/scan_fast.py 5 N N noext for N = 21, 23, 35, 47, 51, 59, 75, 83, then
+python fast/transfer_fast.py 5 N domain for N = 21, 35, 47, 75, 83 (a few seconds each; scan/f5/ from scan.py also works).
 Usage: python hg.py   (about 3 minutes)"""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +21,8 @@ def theta(X): return {tuple(2 * i + 1 for i in J) for J in X}
 
 def domain_f(n):
     """the A-annihilated duals of the GL_5-invariants in degree n ([] if there are none)"""
+    q = os.path.join(HERE, "inv", f"5_{n}.json")
+    if os.path.exists(q) and not json.load(open(q)): return []
     for fn in (os.path.join(HERE, "inv", f"5_{n}_f.json"), os.path.join(REPO, "scan", "f5", f"f_{n}.json")):
         if os.path.exists(fn): return [[tuple(m) for m in f] for f in json.load(open(fn))["f"]]
     sys.exit(f"missing the domain in degree {n}: run python fast/scan_fast.py 5 {n} {n} noext && python fast/transfer_fast.py 5 {n} domain")

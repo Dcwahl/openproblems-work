@@ -415,7 +415,7 @@ Python 3, standard library only; [`fast/`](fast/) also needs a C compiler (`cc`)
 | `python fast/products_fast.py K N [DIR]` | products of lower-rank classes paired with the invariants (read from `DIR/rankK_N_q.txt`, default `data/`), and their transfers | rank 6, degree 39: seconds; rank 7, degree 36: 20 min |
 | `python fast/h0g.py` | Tr_5 = h_0 g_d in degrees 20, 44 and 92 (needs the three `domain` runs) | 1 min |
 | `python fast/h1g.py` | Tr_5(Sq^0 f) = h_1 g_2, h_1 g_3 in degrees 45 and 93 (needs the `domain` runs for 20 and 44) | 20 s |
-| `python fast/hg.py` | every h_j g_d up to stem 92: zero or not, in the image of Tr_5 or not (needs the `domain` runs for 75 and 83) | 3 min |
+| `python fast/hg.py` | every h_j g_d up to stem 92: zero or not, in the image of Tr_5 or not (needs `scan_fast.py` in degrees 21 to 83 and the `domain` runs listed in the script) | 3 min |
 | `python fast/lambda_ext_c.py S N` | dim H^S(Λ) in stem N, with the C elimination | S = 4, N = 92: 16 s |
 
 [`data/`](data/) holds the polynomials and monomial lists transcribed by script from the papers' arXiv LaTeX sources (each file says where from), and the certificates.
