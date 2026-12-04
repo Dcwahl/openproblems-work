@@ -10,11 +10,15 @@ given by Phuc (arXiv:2507.10108, Cor. 2.3), for a basis element a_1^{(t_1)} ... 
     phi_k(a_1^{(t_1)} ... a_k^{(t_k)}) = sum_{i >= t_1} phi_{k-1}( (a_2^{(t_2)} ... a_k^{(t_k)}) Sq_*^{i - t_1} ) . lambda_i
 with (a^{(t)}) Sq_*^j = C(t-j, j) a^{(t-j)} and the Cartan formula. In Ravenel's convention used here, lambda_i
 multiplies on the RIGHT; that source writes it on the left, for the opposite ordering of Lambda (admissible meaning
-i_j <= 2 i_{j+1}). The two orderings are exchanged by reversing words. Multiplying on the left in Ravenel's
-convention does not give a chain map (primitive classes go to non-cycles), and `validate` checks this.
+i_j <= 2 i_{j+1}). The two orderings are exchanged by reversing words, which is an anti-isomorphism of algebras and
+an isomorphism of chain complexes. The right placement also follows from Singer's construction: each variable
+peeled off contributes through a connecting homomorphism of right Lambda-modules (pointed out by the Gemini referee,
+review/). Multiplying on the left in Ravenel's convention does not give a chain map, and `validate` checks this.
 
 `python lambda_transfer.py validate` (about 2 minutes) checks:
-  - H(Lambda) equals Ext from the independent minimal resolution in ext.py, for s <= 5 and stems <= 24;
+  - H(Lambda) equals Ext from the independent minimal resolution in ext.py, for s <= 6 and stems <= 36;
+  - the transfer with lambda_i on the left instead is not a chain map (k = 2, stem 3);
+  - Tr_k(g x) = Tr_k(x) for A-annihilated x and the generators g of GL_k (k = 3, 4; stems <= 20);
   - every A-annihilated class goes to a cycle, and the rank of Tr_k equals dim Ext for k = 1, 2, 3 (Singer; Boardman:
     isomorphisms), stems <= 24 (k = 2) and <= 40 (k = 3);
   - known values: Tr_4 detects d_0 (stem 14) and e_0 (stem 17) but not g_1 (stem 20, Bruner-Ha-Hung); Tr_5 does not
@@ -25,9 +29,10 @@ convention does not give a chain map (primitive classes go to non-cycles), and `
 data/phuc36_dual.txt, which pair with Phuc's invariants by f_a(zeta_b) = [[1, 1], [0, 1]]. So e_1 = f_1 + f_2 and
 e_2 = f_2 are the coinvariant classes dual to [zeta_1], [zeta_2]. It finds Tr_6(e_1) = 0 and Tr_6(e_2) = t != 0:
 in the notation of arXiv:2509.09455v12 (proposition "The geometric transfer kernel in degree 36"), (epsilon_1,
-epsilon_2) = (0, 1),
-so ker Tr_6 = F2 e_1 and t lies in the image of Tr_6 (that paper's Conjecture on t). It also checks that g(f_a)
-gives the same class for the generators g of GL_6, and writes two certificates:
+epsilon_2) = (0, 1), so ker Tr_6 = F2 e_1 and t lies in the image of Tr_6 (that paper's Conjecture on t). It also
+checks that g(e_a) gives the same class as e_a for the generators g of GL_6 and the reversal of the variables (so
+another order of peeling off variables), and that Tr_6 kills the classes of all spike monomials (which pair to zero
+with both invariants, so must vanish in the coinvariants). It writes two certificates:
   data/tr6_36_boundary.txt: z in Lambda^5 (stem 37) with d(z) = phi_6(f_1 + f_2), so Tr_6(e_1) = 0;
   data/tr6_36_cocycle.txt: a functional c on Lambda^6 (stem 36) vanishing on d(w) for every admissible w of length 5
   and stem 37, with c(phi_6(f_2)) = 1, so Tr_6(e_2) != 0."""
@@ -224,11 +229,34 @@ def read_blocks(path):
 def validate():
     t0 = time.time()
     from ext import resolve
-    ext = resolve(5, 29)
-    for s in range(1, 6):
-        for n in range(0, 25):
+    ext = resolve(6, 42)
+    for s in range(1, 7):
+        for n in range(0, 37):
             assert homology(s, n)[0] == ext.get((s, s + n), 0), (s, n)
-    print(f"H(Lambda) = Ext (ext.py) for s <= 5, stems <= 24   ({time.time()-t0:.0f}s)", flush=True)
+    print(f"H(Lambda) = Ext (ext.py) for s <= 6, stems <= 36   ({time.time()-t0:.0f}s)", flush=True)
+    def phi_left(T):
+        if len(T) == 1: return {T}
+        out = set()
+        for j in range(sum(T[1:]) // 2 + 1):
+            for R in sqstar(T[1:], j):
+                for K in phi_left(R): out ^= lmul(T[0] + j, K)
+        return out
+    bad = 0
+    for x in primitives(2, 3):
+        y = set()
+        for T in x: y ^= phi_left(T)
+        bad += bool(d_elt(y))
+    assert bad
+    print(f"lambda_i on the left: {bad} A-annihilated class(es) in stem 3 go to non-cycles, so it is not a chain map")
+    for k in (3, 4):
+        for n in range(21):
+            _, B, _ = homology(k, n)
+            for x in primitives(k, n):
+                y = phi_elt(x)
+                for gname, gx in g_images_elt(x).items():
+                    r, _ = B.reduce(B.vec(y ^ phi_elt(gx)), full=True)
+                    assert r == 0, (k, n, gname)
+        print(f"Tr_{k}(g x) = Tr_{k}(x) for the generators g of GL_{k}, stems <= 20   ({time.time()-t0:.0f}s)", flush=True)
     for k, top in ((1, 30), (2, 24), (3, 40)):
         for n in range(top + 1):
             r, h = tr_rank(k, n)
@@ -248,12 +276,35 @@ def g_images(e):
     swap = [(e[1], e[0]) + e[2:]]
     cycle = [(e[-1],) + e[:-1]]
     transvection = [(c, e[1] + e[0] - c) + e[2:] for c in range(e[0] + 1) if odd(e[0], c)]
-    return {"swap": swap, "cycle": cycle, "transvection": transvection}
+    return {"swap": swap, "cycle": cycle, "transvection": transvection, "reverse": [e[::-1]]}
+
+def g_images_elt(x):
+    """g_*(x) for x in H_n(BV_k): the functional m -> x(g . m), over all monomials m of degree n"""
+    xs, k, n = set(x), len(next(iter(x))), sum(next(iter(x)))
+    out = {}
+    for gname in ("swap", "cycle", "transvection", "reverse"):
+        out[gname] = [m for m in compositions(k, n) if sum(1 for t in g_images(m)[gname] if t in xs) % 2]
+    return out
+
+def spikes(k, n):
+    out = []
+    def rec(acc, rem):
+        if len(acc) == k:
+            if rem == 0: out.append(tuple(acc))
+            return
+        a = 0
+        while (1 << a) - 1 <= rem:
+            acc.append((1 << a) - 1); rec(acc, rem - (1 << a) + 1); acc.pop(); a += 1
+    rec([], n)
+    return out
 
 def degree36():
     t0 = time.time()
     F = read_blocks(os.path.join(HERE, "data", "phuc36_dual.txt"))
     Z = read_blocks(os.path.join(HERE, "data", "phuc36_zeta.txt"))
+    for blocks in (F, Z):
+        for key, terms in blocks.items():
+            assert len(set(terms)) == len(terms) and all(len(t) == 6 and min(t) >= 0 and sum(t) == 36 for t in terms), key
     f1, f2 = set(F["f_1"]), set(F["f_2"])
     M = [[len(f & set(Z[z])) % 2 for z in ("zeta_1", "zeta_2")] for f in (f1, f2)]
     print("pairing f_a(zeta_b):", M)
@@ -272,13 +323,21 @@ def degree36():
               f"{'zero (a boundary)' if r == 0 else 'nonzero, so equal to t'}   ({time.time()-t0:.0f}s)", flush=True)
         if name.startswith("e_1"): assert r == 0
         else: assert r != 0
-    for a, f in (("f_1", f1), ("f_2", f2)):
-        for gname in ("swap", "cycle", "transvection"):
-            gf = [m for m in compositions(6, 36) if sum(1 for t in g_images(m)[gname] if t in f) % 2]
-            assert is_primitive(gf)
-            r, _ = B.reduce(B.vec(phi_elt(gf)), full=True)
-            print(f"  g = {gname}: Tr_6(g f) = Tr_6({a}) = t: {r != 0}", flush=True)
-            assert r != 0
+    for name, x in e.items():
+        for gname, gx in g_images_elt(x).items():
+            assert is_primitive(gx)
+            yg = phi_elt(gx)
+            assert not d_elt(yg)
+            r, _ = B.reduce(B.vec(yg ^ y[name]), full=True)
+            print(f"  g = {gname}: Tr_6(g {name[:3]}) = Tr_6({name[:3]}): {r == 0}", flush=True)
+            assert r == 0
+    zs = set(Z["zeta_1"]) | set(Z["zeta_2"])
+    sp = spikes(6, 36)
+    assert not any(m in zs for m in sp)
+    for m in sp:
+        ym = phi(m)
+        assert not d_elt(ym) and B.reduce(B.vec(ym), full=True)[0] == 0
+    print(f"the {len(sp)} spike monomials: none occurs in zeta_1 or zeta_2, and Tr_6 kills each of their classes", flush=True)
     # certificates
     r, combo = B.reduce(B.vec(y["e_1 = f_1 + f_2"]), full=True, track=0)
     z = [src[i] for i in range(len(src)) if combo >> i & 1]

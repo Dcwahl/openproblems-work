@@ -104,7 +104,9 @@ Phúc leaves one question open, stated as a conjecture in the Introduction of ar
   - It detects h_0^2 d_0 and h_0^5 h_4, which are products of detected classes.
   - It is onto in bidegree (6, 23), where arXiv:2612.04865 states it is an isomorphism.
 
-Not refereed.
+**Second opinions** (in [`review/`](review/)). A Gemini referee went through the code and the argument. It found no error, derived the right-multiplication rule from Singer's construction, and suggested more checks, which we added. Separately, Gemini wrote its own implementation from scratch. It was given only the data files and the published formula, worked in the other ordering of Λ, and also built a second implementation in Ravenel's. It obtained the same three classes: Tr_6(f_1) = Tr_6(f_2) = t and Tr_6(f_1 + f_2) = 0, with its own certificates.
+
+Not refereed by a person.
 
 ## Other recent values
 
