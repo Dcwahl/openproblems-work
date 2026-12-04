@@ -1,0 +1,33 @@
+name: Hit problem checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: hit-problem
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Degree 18, by weight (730 = 300 + 15 + 10 + 110 + 15 + 280)
+        run: python total.py 5 18 | tee out18 && grep -qF "dim (QP_5)_18 = 730" out18
+      - name: Degree 41, five-variable part by weight (the 925) and total (2630)
+        run: |
+          python total.py 5 41 plus | tee out41p && grep -qF "(3, 3, 2, 1, 1) : 925" out41p
+          python total.py 5 41 | tee out41 && grep -qF "dim (QP_5)_41 = 2630" out41
+      - name: GL_5-invariants in degree 41, and inside Kameko's kernel (the paper's Conjecture 2.10)
+        run: |
+          python gl5_invariants.py 41 | tee inv41
+          grep -qF "dim (QP_5)_41^GL_5 = 1" inv41 && grep -qF "dim Ker(Kameko)^GL_5 = 0" inv41 && grep -qF "rank of Kameko's map = 730" inv41
+      - name: The papers' explicit invariant polynomials
+        run: python check_phuc_polys.py
+      - name: Degrees 22 and 49 (arXiv:2607.20566)
+        run: |
+          python total.py 5 22 | tee out22 && grep -qF "dim (QP_5)_22 = 965" out22
+          python total.py 5 49 | tee out49 && grep -qF "dim (QP_5)_49 = 2856" out49 && grep -qF "(3, 3, 2, 2, 1) : 1891" out49

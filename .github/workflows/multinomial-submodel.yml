@@ -1,0 +1,24 @@
+name: Multinomial submodel checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multinomial-submodel
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install sympy and mpmath
+        run: pip install sympy==1.14.0 mpmath==1.3.0
+      - name: Examples A (symbolic) and B (exact enumeration, unconditional margin)
+        run: python check.py
+      - name: The paper's Example 1 at 30 digits, and the literal reading of Example 1-2
+        run: python paper_example1.py && python paper_example1.py --printed
+      - name: Exact ranges of n where the submodel is worse
+        run: python paper_example1.py --crossover 1000
