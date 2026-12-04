@@ -231,6 +231,8 @@ The degree-92 test eliminates the 27,364-dimensional space of boundaries in Λ^5
 
 **Products.** In degree 20 the invariant is a product: a^(3) times the four-variable class of degree 17, whose transfer is e_0. So Tr_5 sends it to h_2 e_0, which equals h_0 g_1. In degrees 44 and 92 no product of lower-rank classes is nonzero on the invariant (6 and 8 products, [`fast/products_fast.py`](fast/products_fast.py)), so these classes are new in rank 5.
 
+**Kameko's Sq^0.** Doubling every exponent and adding one, a^(z) ↦ a^(2z+1), sends A-annihilated classes of degree n to degree 2n + 5 and commutes with GL_5, and Tr_5 turns it into Sq^0 on Ext (λ_i ↦ λ_(2i+1) in Λ). [`fast/h1g.py`](fast/h1g.py) applies it to the classes of degrees 20 and 44 and checks that Tr_5 sends the results, in degrees 45 and 93, to h_1 g_2 and h_1 g_3, which are not zero. So h_1 g_2 and h_1 g_3 are in the image of Tr_5 too. In degree 93 the domain is 2-dimensional, and its image is spanned by h_1 g_3 and h_0^2 h_4^2 h_6 (the transfer of the spike x_1^15 x_2^15 x_3^63).
+
 **Degree 188 (d = 4).** dim (QP_5)_188 = 1705, and there are no GL_5-invariants, so Tr_5 is injective there for the trivial reason, as Sum expects for d ≥ 4 (`python fast/scan_fast.py 5 188 188 noext`, about 35 minutes). Two consistency checks: the four-variable summands have dimension 55 in all four degrees 20, 44, 92 and 188, as Kameko's isomorphism (QP_4)_{2n+4} ≅ (QP_4)_n requires here; and the five-variable part goes 366, 1151, 1431, 1430, where the drop of one from d = 3 to d = 4 matches Sum's description (the summand he calls (SF~_5)_{n_d} is a line for d = 3 and zero for d ≥ 4).
 
 **Second opinion.** Gemini was given f and q in the three degrees and asked whether Tr_5(f) is zero, without being told our answer. With its own lambda algebra, transfer and minimal resolution, written from scratch in the other ordering of Λ, it found Tr_5(f) = h_0 g_d ≠ 0 in all three degrees, with explicit chains whose boundary is φ_5(f) + λ_0 g_d, and dim Ext^{5,97} = 1. Its report: [`review/gemini-tr5-independent.md`](review/gemini-tr5-independent.md).
@@ -340,7 +342,7 @@ In six variables the picture is different: the degree-39 kernel class is not a p
 
 - **Certificates.** [`fast/certify.py`](fast/certify.py) eliminates over all monomials, without Singer's criterion, and keeps track of how each pivot was formed. For each invariant q and each generator g of GL_k it writes terms with g(q) + q = Σ Sq^r(x^z) exactly. It also writes A-annihilated functionals that vanish on every Sq^r(x^z) and whose values on the invariants form an invertible matrix. [`verify_invariants.py`](verify_invariants.py) checks these files stand-alone, like the earlier checkers; it shares no code with the rest of the folder. The invariance and functional files are gzipped (up to 13 MB each).
 - **Ext** comes from the minimal resolution. In the counterexample degrees, H^k of the lambda algebra gives the same: H^6 = 0 in stems 39 and 41, and H^7 = 1, 1, 0 and 2 in stems 32, 33, 36 and 37 ([`fast/lambda_ext_c.py`](fast/lambda_ext_c.py)).
-- **CI** recomputes degrees 39 and 41 in six variables from scratch, checks that the certificates are reproduced, checks all the certificates above, recomputes Tr_7 in degree 32 and Tr_5 in degrees 20, 44 and 92, and runs `fast/h0g.py`.
+- **CI** recomputes degrees 39 and 41 in six variables from scratch, checks that the certificates are reproduced, checks all the certificates above, recomputes Tr_7 in degree 32 and Tr_5 in degrees 20, 44 and 92, and runs `fast/h0g.py` and `fast/h1g.py`.
 
 ## Other recent values
 
@@ -407,6 +409,7 @@ Python 3, standard library only; [`fast/`](fast/) also needs a C compiler (`cc`)
 | `python verify_invariants.py K N` | those certificates, stand-alone | rank 6: 1–2 min; rank 7: 2–15 min, under 4 GB |
 | `python fast/products_fast.py K N [DIR]` | products of lower-rank classes paired with the invariants (read from `DIR/rankK_N_q.txt`, default `data/`), and their transfers | rank 6, degree 39: seconds; rank 7, degree 36: 20 min |
 | `python fast/h0g.py` | Tr_5 = h_0 g_d in degrees 20, 44 and 92 (needs the three `domain` runs) | 1 min |
+| `python fast/h1g.py` | Tr_5(Sq^0 f) = h_1 g_2, h_1 g_3 in degrees 45 and 93 (needs the `domain` runs for 20 and 44) | 20 s |
 | `python fast/lambda_ext_c.py S N` | dim H^S(Λ) in stem N, with the C elimination | S = 4, N = 92: 16 s |
 
 [`data/`](data/) holds the polynomials and monomial lists transcribed by script from the papers' arXiv LaTeX sources (each file says where from), and the certificates.
