@@ -94,13 +94,14 @@ jobs:
       - name: The C engine agrees with the Python scan in every degree of scan/ (ranks 2 to 7)
         run: |
           python fast/validate_fast.py | tee val && grep -qF "mismatches: 0" val
-      - name: Certificates for six variables (degrees 39, 41) and seven variables (degrees 32, 33, 36, 37), checked stand-alone
+      - name: Certificates for six variables (degrees 39, 41) and seven variables (degrees 32, 33, 36, 37, 38), checked stand-alone
         run: for kn in "6 39" "6 41" "7 32" "7 33" "7 36" "7 37" "7 38"; do python verify_invariants.py $kn; done
-      - name: Ext^{7,7+n} for n = 32, 33, 36, 37 (minimal resolution)
+      - name: Ext^{7,7+n} for n = 32, 33, 36, 37, 38 (minimal resolution)
         run: |
-          python ext.py 7 44 7,39 7,40 7,43 7,44 | tee ext7
+          python ext.py 7 45 7,39 7,40 7,43 7,44 7,45 | tee ext7
           grep -qF "requested: dim Ext^{7,39} = 1" ext7 && grep -qF "requested: dim Ext^{7,40} = 1" ext7
           grep -qF "requested: dim Ext^{7,43} = 0" ext7 && grep -qF "requested: dim Ext^{7,44} = 2" ext7
+          grep -qF "requested: dim Ext^{7,45} = 1" ext7
       - name: Six variables, degrees 39 and 41, recomputed from scratch (must reproduce the committed results and certificates)
         run: |
           for n in 39 41; do
@@ -125,7 +126,13 @@ jobs:
           for n in 21 23 35 47 51 59 75 83; do python fast/scan_fast.py 5 $n $n noext; done
           for n in 21 35 47 75 83; do python fast/transfer_fast.py 5 $n domain; done
           python fast/hg.py
+      - name: Five variables, Kameko's degrees 99, 103 and 111 (copies of 47, 49 and 53), Tr_5 is injective
+        run: |
+          for n in 49 53; do python fast/scan_fast.py 5 $n $n noext && python fast/transfer_fast.py 5 $n domain; done
+          python fast/kameko5.py 47 49 53 | tee kam && grep -qF "OK [99, 103, 111]" kam
       - name: Seven variables, degree 32, Tr_7 has rank 1 on the 2-dimensional domain
         run: |
           python fast/scan_fast.py 7 32 32 noext && python fast/transfer_fast.py 7 32 domain && python fast/transfer_c.py 7 32 | tee tr7_32
           grep -qF '"inv": 2, "rank": 1,' tr7_32
+      - name: The transfer of fast/lam.py (one level at a time) equals the term-by-term transfer, on random elements and the domains computed above
+        run: python fast/validate_phi.py | tee vphi && grep -qF "OK: phi_stream equals" vphi

@@ -5,7 +5,7 @@ Sq^0(h_0 g_d) = h_1 g_(d+1). Checked directly, with c_d as in h0g.py:
   1. lambda_1 c_(d+1) is a cycle and not a boundary, so h_1 g_(d+1) != 0;
   2. phi_5(Sq^0 f) + lambda_1 c_(d+1) is a boundary, so Tr_5(Sq^0 [f]) = h_1 g_(d+1); in particular Sq^0 [f] != 0.
 Needs inv/5_20_f.json and inv/5_44_f.json (python transfer_fast.py 5 N domain).
-Usage: python h1g.py   (about 20 seconds)"""
+Usage: python h1g.py   (about 10 seconds)"""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]

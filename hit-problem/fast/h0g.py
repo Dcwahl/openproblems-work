@@ -10,7 +10,7 @@ In the lambda algebra (lambda_transfer.py; boundaries eliminated with the C engi
   3. lambda_0 c_d is not a boundary, so h_0 g_d != 0 (and c_d is not a boundary).
   4. phi_5(f) + lambda_0 c_d is a boundary, where f is the A-annihilated element dual to the invariant
      (inv/5_N_f.json, written by transfer_fast.py 5 N domain). So Tr_5([f]) = h_0 g_d.
-Usage: python h0g.py   (about a minute)"""
+Usage: python h0g.py   (about 10 seconds)"""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]

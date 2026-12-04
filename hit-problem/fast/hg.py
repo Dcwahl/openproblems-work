@@ -6,7 +6,7 @@ phi_5(f) of a basis of the domain (then h_j g_d is in the image of Tr_5)?
 Stems 20, 44, 45 and 92 are in h0g.py and h1g.py; h_3 g_1 lies in stem 27, where Ext^5 is 0.
 Needs the domains: python fast/scan_fast.py 5 N N noext for N = 21, 23, 35, 47, 51, 59, 75, 83, then
 python fast/transfer_fast.py 5 N domain for N = 21, 35, 47, 75, 83 (a few seconds each; scan/f5/ from scan.py also works).
-Usage: python hg.py   (about 3 minutes)"""
+Usage: python hg.py   (about 15 seconds)"""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)

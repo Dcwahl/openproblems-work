@@ -5,3 +5,5 @@
 {"k": 7, "n": 33, "inv": 2, "rank": 1, "f_sizes": [42254, 237096], "M": [[1, 1], [1, 0]], "boundary_f": [0], "t": 1015.4, "engine": "c", "injective": false}
 {"k": 7, "n": 35, "inv": 1, "rank": 1, "f_sizes": [313488], "M": [[1]], "boundary_f": [], "t": 1945.3, "engine": "c", "injective": true}
 {"k": 7, "n": 37, "inv": 3, "rank": 2, "f_sizes": [4078, 465182, 177962], "M": [[1, 0, 0], [1, 1, 0], [1, 0, 1]], "boundary_f": [2], "t": 3305.2, "engine": "c", "injective": false}
+{"k": 7, "n": 38, "inv": 2, "rank": 1, "f_sizes": [111210, 758156], "M": [[1, 1], [0, 1]], "boundary_f": [1], "t": 6534.9, "engine": "c", "injective": false}
+{"k": 7, "n": 39, "inv": 1, "rank": 1, "f_sizes": [582894], "M": [[1]], "boundary_f": [], "t": 2652.6, "engine": "c", "injective": true}
