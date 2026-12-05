@@ -255,3 +255,266 @@ int gsp_insert(void *S, const int32_t *cols, int32_t n) { return sp_insert((Spac
 int64_t gsp_rank(void *S) { return ((Space *)S)->rank; }
 int64_t gsp_nnz(void *S) { return ((Space *)S)->nnz; }
 int32_t gsp_nf(void *S, const int32_t *cols, int32_t n, int32_t *out) { return sp_nf((Space *)S, cols, n, out); }
+
+/* ---------------- parallel generation (hs_gen_par) ----------------
+   The rows of one stage r are grouped by the prefix (z_0, z_1, z_2) of z (z_0, z_1 when k = 3). A batch of prefixes
+   is processed in two phases:
+   (A) in parallel, every thread takes prefixes from the batch, generates their rows and reduces each one against the
+   pivot rows inserted so far (read-only), keeping the nonzero remainders, prefix by prefix; (B) one thread inserts the
+   remainders in prefix order with sp_insert. A remainder differs from its row by a sum of pivot rows, so the row space,
+   its pivot columns and the normal forms are the same as with hs_gen; only the stored pivot rows (and nnz) can differ.
+   With progress != 0 a line goes to stderr at most every `progress` seconds: stage, rows done of the stage's total,
+   rank, stored entries, seconds in the stage and a linear estimate of the seconds left in the stage. The remainders of
+   a batch wait in memory until they are settled and can be long, so the batch shrinks (down to one prefix per thread)
+   while they exceed a budget of `budget` megabytes and grows again when they are far below it. */
+#include <pthread.h>
+#include <stdio.h>
+#include <time.h>
+
+static double wall(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + 1e-9 * t.tv_nsec; }
+
+typedef struct { int32_t *a; int64_t n, cap; } Buf;
+static void buf_put(Buf *b, int32_t x) {
+    if (b->n == b->cap) { b->cap = b->cap ? 2 * b->cap : 1024; b->a = realloc(b->a, (size_t)b->cap * sizeof(int32_t)); }
+    b->a[b->n++] = x;
+}
+
+typedef struct {                       /* per-thread workspace */
+    Hit *H; int r, k;
+    int z[16], t[16], suf[17];
+    Buf row;
+    uint64_t *ws; uint8_t *inheap; int64_t *heap, hn;
+    int32_t *rem;
+    Buf *out;                          /* remainders of the current prefix: length, then the columns */
+    int64_t nz;                        /* z processed by this thread in this batch */
+} Work;
+
+static inline void w_push(Work *W, int64_t w) {
+    if (W->inheap[w]) return;
+    W->inheap[w] = 1;
+    int64_t i = W->hn++, *h = W->heap;
+    h[i] = w;
+    while (i > 0) { int64_t p = (i - 1) / 2; if (h[p] >= h[i]) break; int64_t t = h[p]; h[p] = h[i]; h[i] = t; i = p; }
+}
+static inline void w_pop(Work *W) {
+    int64_t *h = W->heap;
+    W->inheap[h[0]] = 0;
+    h[0] = h[--W->hn];
+    int64_t i = 0, n = W->hn;
+    for (;;) {
+        int64_t l = 2 * i + 1, r = l + 1, m = i;
+        if (l < n && h[l] > h[m]) m = l;
+        if (r < n && h[r] > h[m]) m = r;
+        if (m == i) break;
+        int64_t t = h[m]; h[m] = h[i]; h[i] = t; i = m;
+    }
+}
+static inline void w_flip(Work *W, int32_t c) { W->ws[c >> 6] ^= 1ULL << (c & 63); w_push(W, c >> 6); }
+static inline int64_t w_lead(Work *W) {
+    while (W->hn) {
+        int64_t w = W->heap[0];
+        if (W->ws[w]) return w * 64 + 63 - __builtin_clzll(W->ws[w]);
+        w_pop(W);
+    }
+    return -1;
+}
+/* reduce the row against the pivot rows of S (read-only) until its leading column is not a pivot; return the length of
+   the remainder (written to W->rem) or 0 */
+static int32_t w_reduce(Space *S, Work *W, const int32_t *cols, int64_t n) {
+    for (int64_t i = 0; i < n; i++) w_flip(W, cols[i]);
+    for (;;) {
+        int64_t L = w_lead(W);
+        if (L < 0) return 0;
+        if (S->len[L] == 0) {
+            int32_t m = 0;
+            while (W->hn) {
+                int64_t w = W->heap[0]; w_pop(W);
+                uint64_t x = W->ws[w];
+                while (x) { int b = 63 - __builtin_clzll(x); W->rem[m++] = (int32_t)(w * 64 + b); x &= ~(1ULL << b); }
+                W->ws[w] = 0;
+            }
+            return m;
+        }
+        int32_t *p = arena_get(&S->A, S->where[L]);
+        for (int32_t i = 0; i < S->len[L]; i++) w_flip(W, p[i]);
+    }
+}
+static void w_term(Work *W, int v, int rem) {
+    int k = W->k;
+    if (v == k) {
+        if (rem) return;
+        int64_t c = 0; for (int u = 0; u < k; u++) c = c * W->H->B + W->t[u];
+        int64_t col = lookup(W->H, c);
+        if (col >= 0) buf_put(&W->row, (int32_t)col);
+        return;
+    }
+    if (rem > W->suf[v]) return;
+    int zv = W->z[v], s = zv;
+    for (;;) {
+        if (s <= rem) { W->t[v] = zv + s; w_term(W, v + 1, rem - s); }
+        if (s == 0) break;
+        s = (s - 1) & zv;
+    }
+}
+static void w_z(Work *W, int v, int rem) {
+    int k = W->k;
+    if (v == k - 1) {
+        if (rem < 1) return;
+        W->z[v] = rem;
+        W->suf[k] = 0;
+        for (int u = k - 1; u >= 0; u--) W->suf[u] = W->suf[u + 1] + W->z[u];
+        W->row.n = 0;
+        W->nz++;
+        w_term(W, 0, W->r);
+        if (W->row.n) {
+            int32_t m = w_reduce(W->H->S, W, W->row.a, W->row.n);
+            if (m) { buf_put(W->out, m); for (int32_t i = 0; i < m; i++) buf_put(W->out, W->rem[i]); }
+        }
+        return;
+    }
+    for (int a = 1; a <= rem - (k - 1 - v); a++) { W->z[v] = a; w_z(W, v + 1, rem - a); }
+}
+
+typedef struct {
+    Work *W; int nth;
+    int (*pre)[3]; int plen; int64_t npre, lo, hi;   /* this batch: prefixes lo..hi-1 of length plen */
+    int64_t next; pthread_mutex_t mu;
+    Buf *outs;                          /* one per prefix of the batch, or one per chunk of pending remainders */
+    int mode;                           /* 0: generate the rows of prefixes; 1: reduce pending remainders again */
+    Buf pend; int64_t *poff, npend;     /* pending remainders: poff[i] indexes pend.a (length, then columns) */
+    int64_t chunk;
+} Pool;
+static Pool *g_pool;
+static void *worker(void *arg) {
+    Work *W = arg; Pool *P = g_pool;
+    for (;;) {
+        pthread_mutex_lock(&P->mu);
+        int64_t i = P->next < P->hi ? P->next++ : -1;
+        pthread_mutex_unlock(&P->mu);
+        if (i < 0) return NULL;
+        W->out = &P->outs[i - P->lo];
+        if (P->mode == 0) {
+            int rest = W->H->N - W->r;
+            for (int j = 0; j < P->plen; j++) { W->z[j] = P->pre[i][j]; rest -= W->z[j]; }
+            w_z(W, P->plen, rest);
+        } else {
+            int64_t a = i * P->chunk, b = a + P->chunk < P->npend ? a + P->chunk : P->npend;
+            for (int64_t j = a; j < b; j++) {
+                int32_t *x = P->pend.a + P->poff[j];
+                int32_t m = w_reduce(W->H->S, W, x + 1, x[0]);
+                if (m) { buf_put(W->out, m); for (int32_t t = 0; t < m; t++) buf_put(W->out, W->rem[t]); }
+            }
+        }
+    }
+}
+static void run_pool(Pool *P, pthread_t *th) {
+    P->next = P->lo;
+    for (int t = 0; t < P->nth; t++) pthread_create(&th[t], NULL, worker, &P->W[t]);
+    for (int t = 0; t < P->nth; t++) pthread_join(th[t], NULL);
+}
+/* insert, in order, every remainder of outs[0..n) whose leading column (its first entry) is not yet a pivot; the others
+   still reduce against a pivot row inserted in this step and are appended to *next for another parallel round, or,
+   once *next holds `cap` entries, reduced here with sp_insert (so that waiting rows never take more than the budget) */
+static void settle(Space *S, Buf *outs, int64_t n, Buf *next, int64_t *nnext, double cap) {
+    for (int64_t i = 0; i < n; i++) {
+        Buf *b = &outs[i];
+        for (int64_t j = 0; j < b->n; j += 1 + b->a[j]) {
+            int32_t m = b->a[j], *x = b->a + j + 1;
+            if (S->len[x[0]] == 0 || next->n + m > cap) sp_insert(S, x, m);
+            else { buf_put(next, m); for (int32_t t = 0; t < m; t++) buf_put(next, x[t]); (*nnext)++; }
+        }
+        b->n = 0;
+        if (b->cap > (1 << 20)) { free(b->a); b->a = NULL; b->cap = 0; }
+    }
+}
+static int64_t binom(int64_t n, int64_t r) {
+    if (r < 0 || n < r) return 0;
+    int64_t b = 1;
+    for (int64_t i = 1; i <= r; i++) b = b * (n - r + i) / i;
+    return b;
+}
+int64_t hs_gen_par(Hit *H, int r, int nth, double progress, double budget) {
+    int k = H->k, n = H->N - r;
+    if (k < 3 || nth < 1) return hs_gen(H, r);
+    H->ngen = 0;
+    if (n < k) return 0;
+    Space *S = H->S;
+    Pool P = {0};
+    P.nth = nth; pthread_mutex_init(&P.mu, NULL);
+    P.plen = k >= 4 ? 3 : 2;
+    P.pre = malloc((size_t)n * n * (P.plen == 3 ? n : 1) * sizeof(int[3]));
+    for (int a = 1; a <= n - (k - 1); a++)
+        for (int b = 1; a + b <= n - (k - 2); b++) {
+            if (P.plen == 2) { P.pre[P.npre][0] = a; P.pre[P.npre][1] = b; P.npre++; continue; }
+            for (int c = 1; a + b + c <= n - (k - 3); c++) { P.pre[P.npre][0] = a; P.pre[P.npre][1] = b; P.pre[P.npre][2] = c; P.npre++; }
+        }
+    int64_t rows_total = binom(n - 1, k - 1);
+    P.W = calloc((size_t)nth, sizeof(Work));
+    for (int t = 0; t < nth; t++) {
+        Work *W = &P.W[t];
+        W->H = H; W->r = r; W->k = k;
+        W->ws = calloc((size_t)S->nwords, sizeof(uint64_t));
+        W->inheap = calloc((size_t)S->nwords, 1);
+        W->heap = malloc((size_t)S->nwords * sizeof(int64_t));
+        W->rem = malloc((size_t)(S->ncols + 64) * sizeof(int32_t));
+    }
+    int64_t maxbatch = 64 * nth, batch = 4 * nth, nouts = maxbatch;
+    double cap = (budget > 0 ? budget : 256) * 1e6 / sizeof(int32_t);   /* budget in int32 entries */
+    P.outs = calloc((size_t)nouts, sizeof(Buf));
+    pthread_t *th = malloc((size_t)nth * sizeof(pthread_t));
+    double t0 = wall(), last = t0, tA = 0, tB = 0;
+    int64_t done = 0, rounds = 0;
+    Buf next = {0};
+    g_pool = &P;
+    int64_t bhi = 0;
+    for (int64_t lo = 0; lo < P.npre; lo = bhi) {
+        double ta = wall();
+        bhi = lo + batch < P.npre ? lo + batch : P.npre;
+        P.mode = 0; P.lo = lo; P.hi = bhi;
+        for (int t = 0; t < nth; t++) P.W[t].nz = 0;
+        run_pool(&P, th);
+        for (int t = 0; t < nth; t++) done += P.W[t].nz;
+        double tb = wall(); tA += tb - ta;
+        double held = 0;
+        for (int64_t i = 0; i < P.hi - P.lo; i++) held += P.outs[i].n;
+        if (held > cap && batch > nth) batch = batch / 2 > nth ? batch / 2 : nth;
+        else if (held < cap / 4 && batch < maxbatch) batch = 2 * batch < maxbatch ? 2 * batch : maxbatch;
+        int64_t npend = 0; next.n = 0;
+        settle(S, P.outs, P.hi - P.lo, &next, &npend, cap);
+        tB += wall() - tb;
+        while (npend) {                  /* rounds: reduce the pending remainders in parallel, then settle them */
+            rounds++;
+            Buf cur = next; next = (Buf){0};
+            P.pend = cur; P.npend = npend;
+            P.poff = malloc((size_t)npend * sizeof(int64_t));
+            for (int64_t j = 0, o = 0; j < npend; j++) { P.poff[j] = o; o += 1 + cur.a[o]; }
+            P.chunk = (npend + nouts - 1) / nouts;
+            int64_t nch = (npend + P.chunk - 1) / P.chunk;
+            ta = wall();
+            P.mode = 1; P.lo = 0; P.hi = nch;
+            run_pool(&P, th);
+            tb = wall(); tA += tb - ta;
+            npend = 0;
+            settle(S, P.outs, nch, &next, &npend, cap);
+            tB += wall() - tb;
+            free(P.poff); free(cur.a);
+            for (int64_t i = 0; i < nch; i++) if (P.outs[i].cap > (1 << 20)) { free(P.outs[i].a); P.outs[i].a = NULL; P.outs[i].cap = 0; }
+        }
+        double now = wall();
+        if (progress > 0 && (now - last >= progress || bhi == P.npre)) {
+            double el = now - t0, f = rows_total ? (double)done / rows_total : 1;
+            fprintf(stderr, "  [Sq^%d, %d threads] rows %lld of %lld (%.1f%%), rank %lld, stored entries %lld, %.0f s in this stage, about %.0f s left in it\n",
+                    r, nth, (long long)done, (long long)rows_total, 100 * f, (long long)S->rank, (long long)S->nnz, el,
+                    f > 0 ? el * (1 - f) / f : -1.0);
+            fflush(stderr);
+            last = now;
+        }
+    }
+    H->ngen = done;
+    if (progress > 0) fprintf(stderr, "  [Sq^%d] parallel %.1f s, serial %.1f s, %lld extra rounds\n", r, tA, tB, (long long)rounds);
+    for (int t = 0; t < nth; t++) { Work *W = &P.W[t]; free(W->ws); free(W->inheap); free(W->heap); free(W->rem); free(W->row.a); }
+    for (int64_t i = 0; i < nouts; i++) free(P.outs[i].a);
+    free(next.a); free(P.outs); free(P.W); free(P.pre); free(th);
+    pthread_mutex_destroy(&P.mu);
+    return H->ngen;
+}

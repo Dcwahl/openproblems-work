@@ -1,5 +1,8 @@
 """dim (QP_k)_n and the GL_k-invariants for n = N1..N2 with the sparse engine; one JSON line per degree in
-results/scan_K.jsonl (see rows.py) and the invariants in inv/K_N.json. Ext from ext.py's minimal resolution."""
+results/scan_K.jsonl (see rows.py) and the invariants in inv/K_N.json. Ext from ext.py's minimal resolution.
+Options after N2: noext (skip Ext), log (stage lines with times on stderr). Environment: HIT_THREADS=T runs the hit
+matrix on T threads, HIT_PROGRESS=S adds a progress line (rows done, rank, an estimate of the time left in the stage)
+at most every S seconds (see chit.py)."""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -9,6 +12,8 @@ from spike import min_spike
 import ext as EXT
 k, n1, n2 = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 NOEXT = "noext" in sys.argv[4:]
+T0 = time.time()
+LOG = (lambda s: print(f"{s}   ({time.time() - T0:.0f}s)", file=sys.stderr, flush=True)) if "log" in sys.argv[4:] else (lambda s: None)
 mr = {} if NOEXT else EXT.resolve(k, k + n2)
 os.makedirs(os.path.join(HERE, "inv"), exist_ok=True)
 from rows import record, recorded
@@ -20,11 +25,11 @@ for n in range(n1, n2 + 1):
     if min_spike(n, k) is None:
         r.update(dimQ=0, inv=0)
     else:
-        X = FastSplitSpike(k, n, log=lambda s: None)
+        X = FastSplitSpike(k, n, log=LOG)
         r["dimQ"] = X.dim_Q()
         r["dim_plus"] = {s: S.dim_Q() for s, S in X.sp.items()}
         r["t_dim"] = round(time.time() - t0, 1)
-        inv = gl_invariants(X, log=lambda s: None) if X.dim_Q() else []
+        inv = gl_invariants(X, log=LOG) if X.dim_Q() else []
         r["inv"] = len(inv)
         r["inv_terms"] = [len(p) for p in inv]
         with open(os.path.join(HERE, "inv", f"{k}_{n}.json"), "w") as fh: json.dump([sorted(map(list, p)) for p in inv], fh)

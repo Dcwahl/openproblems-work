@@ -11,6 +11,6 @@ def load(name):
         os.makedirs(os.path.dirname(lib), exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=os.path.dirname(lib), suffix=EXT)
         os.close(fd)
-        subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", tmp, src], check=True)
+        subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-pthread", "-o", tmp, src], check=True)
         os.replace(tmp, lib)
     return ctypes.CDLL(lib)

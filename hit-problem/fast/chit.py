@@ -11,13 +11,17 @@ from hitlib import weight
 
 from clib import load
 lib = load("gf2hit")
+THREADS = int(os.environ.get("HIT_THREADS", "1"))          # > 1: hs_gen_par (same pivots and normal forms as hs_gen)
+PROGRESS = float(os.environ.get("HIT_PROGRESS", "0"))      # > 0: a progress line on stderr at most every this many seconds
+BUDGET = float(os.environ.get("HIT_BUDGET_MB", "256"))      # memory for rows waiting between the parallel and serial steps
 V, I32, I64, U32 = ctypes.c_void_p, ctypes.c_int32, ctypes.c_int64, ctypes.c_uint32
 for name, res, args in [("hs_new", V, [ctypes.c_int, ctypes.c_int, U32]), ("hs_free", None, [V]),
                         ("hs_ncols", I64, [V]), ("hs_rank", I64, [V]), ("hs_nnz", I64, [V]),
                         ("hs_codes", None, [V, V]), ("hs_lookup", None, [V, V, I64, V]),
                         ("hs_pivot_mask", None, [V, V]), ("hs_nf", I32, [V, V, I32, V]),
                         ("hs_insert", ctypes.c_int, [V, V, I32]), ("hs_dual", None, [V, I32, V]),
-                        ("hs_gen", I64, [V, ctypes.c_int])]:
+                        ("hs_gen", I64, [V, ctypes.c_int]),
+                        ("hs_gen_par", I64, [V, ctypes.c_int, ctypes.c_int, ctypes.c_double, ctypes.c_double])]:
     f = getattr(lib, name); f.restype = res; f.argtypes = args
 
 def wkey(w):
@@ -49,7 +53,7 @@ class CHitSpace:
         self.nrows = 0
         r = 1
         while 2 * r <= N:
-            g = lib.hs_gen(self.h, r)
+            g = lib.hs_gen_par(self.h, r, THREADS, PROGRESS, BUDGET) if THREADS > 1 or PROGRESS > 0 else lib.hs_gen(self.h, r)
             self.nrows += g
             log(f"  Sq^{r}: {g} generators, rank so far {lib.hs_rank(self.h)}, stored entries {lib.hs_nnz(self.h)}")
             r *= 2
