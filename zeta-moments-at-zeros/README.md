@@ -98,6 +98,10 @@ The Conrey–Farmer–Zirnbauer ratios conjecture ([arXiv:0711.0718](https://arx
 
 The extra term matters only when the shifts are fixed. For shifts ≪ 1/log T, the usual regime in applications, it is O(T^{1/2}).
 
+It also needs a numerator shift that points left of the critical line by more than the crossed denominator shift points right (b < −g). Two recent papers derive prime-pair asymptotics from ratios formulas: Lee ([arXiv:2610.32672](https://arxiv.org/abs/2610.32672)) and Gou, Wang and Xu ([arXiv:2611.18825](https://arxiv.org/abs/2611.18825)). Both assume two-over-two formulas
+∫ ζ(1/2+α+it)ζ(1/2+β−it) / (ζ(1/2+γ+it)ζ(1/2+δ−it)) dt
+only with all four shifts of positive real part. By the same mechanism, the corresponding terms there would have exponents 1/2 − Re(α+δ) and 1/2 − Re(β+γ), both below 1/2. So nothing here bears on those hypotheses.
+
 **Numerics.** We integrated I(T) to T = 200,000 (step 0.01, with b = ±0.2 and g = 0.05). We compared I(T) − (T−1)/ζ(1+b+g) with
 
 P(T) = 2π Σ_ρ ζ(ρ−b−g) x^{ρ−b−g}/((ρ−b−g)ζ'(ρ))
