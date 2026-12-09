@@ -1,0 +1,15 @@
+[Unit]
+Description=hit-problem scan queue (hit-problem/cloud/queue.sh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+EnvironmentFile=/home/ubuntu/hit/env
+ExecStart=/home/ubuntu/openproblems/hit-problem/cloud/queue.sh
+Restart=on-failure
+RestartSec=120
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

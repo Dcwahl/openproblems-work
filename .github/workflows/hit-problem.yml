@@ -100,6 +100,8 @@ jobs:
           HIT_THREADS=2 python fast/scan_fast.py 7 26 29 noext | tee par7 && test "$(grep -c 'agree with the line' par7)" = 4
           HIT_THREADS=2 python fast/scan_fast.py 5 74 76 noext | tee par5 && test "$(grep -c 'agree with the line' par5)" = 3
           rm -f fast/inv/*
+      - name: The cloud scripts parse (bash -n)
+        run: for f in cloud/*.sh; do bash -n "$f" || exit 1; done
       - name: Checkpoints (HIT_CKPT) - a scan killed mid-run, or checkpointed after every batch, reproduces the recorded scan
         run: |
           mkdir -p ck
