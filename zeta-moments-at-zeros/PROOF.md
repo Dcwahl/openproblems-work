@@ -193,3 +193,59 @@ By Theorem 3 this is false whenever b + g < 0. Take for example b = −0.2 and g
 Two remarks:
 - The extra term has size T^{1/2+Re(α₁−γ₁)}. It is harmless when the shifts are ≪ 1/log T, which is the usual regime in applications. A weaker error term O(T^{1−δ}) is also consistent with it.
 - CFZ say plainly that they have no objective evidence for the square-root error term, and that they did not specify the allowed range of shifts. This corollary marks one boundary of that range.
+
+## Theorem 5 (the leading main terms, any k)
+
+*Assume RH. Let k ≥ 1 and let α₁, …, α_k satisfy 0 < μ := min_j Re α_j ≤ 1. Put*
+
+*d_α(n) = Σ_{n₁⋯n_k=n} Π_j n_j^{−α_j}.*
+
+*Then*
+
+*S_α(T) = Σ_{0<γ≤T} Π_j ζ(ρ+α_j) = (T/2π)(log(T/2π) − 1) + C₀(α)·T/2π + O(T^{1−μ+ε}),*
+
+*where*
+
+*C₀(α) = Σ_j (ζ'/ζ)(1+α_j) + ∂_δ log A_α(δ)|_{δ=0} = −Σ_n Λ(n) d_α(n)/n.*
+
+So when every shift has positive real part, the zero-swap part of Conjecture 1.1 holds for every k. That includes the arithmetic factor A and the corrected X(T). The error term is the size of the largest one-swap term, T^{1−μ}, so this theorem does not reach the one-swap terms themselves.
+
+This is Theorem 1(a) of a second Gemini 4 Neon report; we checked every estimate. Its idea is to approximate F(s) = Π_j ζ(s+α_j) on the left edge by a smoothed Dirichlet series of length T/2π, without applying the functional equation to F. The same report also found the k = 1 Ω result (its Proposition 8) independently.
+
+**Proof.**
+
+(i) *Contour.* Put η = 1/log T and σ₀ = 1/2 − η. Choose heights t₁ ≍ (log T)² and T' ∈ [T, T+1] where ζ'/ζ ≪ log² T. Integrate (ζ'/ζ)(s)F(s) around the rectangle [σ₀, 2] × [t₁, T'].
+- The right edge is O(1): the Dirichlet series has no constant term.
+- The horizontal edges are O(T^ε): this uses the Lindelöf bound, which follows from RH.
+- On the left edge, write (ζ'/ζ)(s) = (χ'/χ)(s) − (ζ'/ζ)(1−s). The χ'/χ part, moved to Re s = 2, gives N₀(T) + O(T^ε).
+
+Hence S_α(T) = N₀(T) + I + O(T^ε), where
+
+I = (1/2πi)∫_{σ₀+it₁}^{σ₀+iT'} (ζ'/ζ)(1−s) F(s) ds.
+
+(ii) *Smoothing.* Let X = T/2π and D(s) = Σ_n d_α(n) n^{−s} e^{−n/X}. By the Cahen–Mellin integral,
+
+D(s) = (1/2πi)∫_{(2)} F(s+z)Γ(z)X^z dz.
+
+Move this to Re z = c₀ = −μ + ε₁. Here ε₁ ∈ (ε/4, ε/2) is fixed so that the line avoids the poles of F by a fixed distance.
+- The pole at z = 0 gives F(s).
+- The poles of F(s+z) at z = 1 − α_ℓ − s have |Im z| ≥ (log T)², so the factor Γ(z) makes them O(T^{−9}).
+- On Re z = c₀, every factor ζ(s+z+α_j) has real part at least 1/2 + ε₁/2. Lindelöf therefore bounds the product by T^{ε/4}.
+
+So F(s) − D(s) ≪ X^{−μ+ε₁}T^{ε/4} on the left edge. Under RH, |(ζ'/ζ)(1/2+η+it)| ≪ log² T, since every zero is at distance ≥ η from that line. So the contribution of F − D to I is ≪ T^{1−μ+ε}.
+
+(iii) *The main term.* D is entire, and (ζ'/ζ)(1−s) is analytic for Re(1−s) > 1/2. So move ∫(ζ'/ζ)(1−s)D(s)ds to Re s = −η.
+- The horizontal pieces are ≪ log² T · Σ_n d_k(n) n^{−μ+η} e^{−n/X} ≪ T^{1−μ+ε}.
+- On Re s = −η both factors are absolutely convergent Dirichlet series: −Σ_m Λ(m) m^{−1−η+it} and Σ_n d_α(n) n^{η−it} e^{−n/X}. Integrate term by term.
+- The diagonal m = n gives −(T/2π) Σ_n Λ(n) d_α(n) e^{−n/X}/n = C₀(α)X + O(T^{1−μ+ε}).
+- For the off-diagonal terms, use |∫(m/n)^{it}dt| ≤ 2/|log(m/n)|. Their total is ≪ (log T) Σ_n d_k(n) n^{−μ+η} log²(2n) e^{−n/X} ≪ T^{1−μ+ε}.
+
+(iv) *The constant.* Put x_j = p^{−1−α_j} and P = Π_j(1 − x_j). Grouping n by prime powers gives Σ_e d_α(p^e)p^{−e} = 1/P, so
+
+−Σ_n Λ(n)d_α(n)/n = −Σ_p log p (1/P − 1).
+
+Split this as −Σ_j Σ_p log p · x_j/(1−x_j), which equals Σ_j (ζ'/ζ)(1+α_j), plus −Σ_p log p (1/P − 1 − Σ_j x_j/(1−x_j)), which equals ∂_δ log A_α(0). ∎
+
+Numerically, with these constants (and the one-swap terms) the leftover |E(T)|/(T/2π) at T = 1.13·10⁶ is below 0.005 for the five k = 2 sets with positive shifts, and 0.01 to 0.06 for the three k = 3 sets ([`results/test_shift.log`](results/test_shift.log)). Dropping A moves it by 0.3 to 1.1 for k = 2 and by 0.5 to 2.2 for k = 3. At k = 4 the data are noisier: leftovers 0.1 and 0.7, against 0.6 and 7 without A.
+
+The same report also claims an extraction of the leading one-swap term for k ≥ 2 in a narrow range of shifts (under RH, or RH and GRH, via additive twists and Dirichlet characters). We have not checked that part, and it is not used here.

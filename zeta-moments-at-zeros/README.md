@@ -10,7 +10,7 @@ The conjecture is a formula for sums of products of ζ evaluated near the zeros 
 
 It has a main term plus an error claimed to be O(T^{1/2+ε}) for every set of shifts with |Re α_j| < 1/4.
 
-**The main terms are right** (after two misprints are fixed). **The error claim is false** whenever some shifts point to the left of the critical line (Re α < 0).
+**The main terms are right** (after two misprints are fixed). The leading ones are now proved for every k when all shifts have positive real part (Theorem 5). **The error claim is false** whenever some shifts point to the left of the critical line (Re α < 0).
 
 - **One ζ (k = 1).** There is an extra oscillating term, built from the zeros themselves, of size T^{1/2−Re α}. For Re α < 0 this is larger than T^{1/2+ε}. Theorem 1 proves it, assuming RH, as the conjecture does; the proof is in [PROOF.md](PROOF.md). On the first 2 million zeros, the conjecture's error E(T) follows this extra term with correlation 0.999 (α = −0.2).
 - **Three or more ζ's.** A single zero already makes the sum jump by more than T^{1/2} when the negative real parts add up to more than 1/2, e.g. α = (−0.2, −0.2, −0.2) (Proposition 2).
@@ -22,7 +22,7 @@ Two possible fixes are consistent with everything here:
 - or keep T^{1/2+ε} and add the zero sum. At k = 1 that sum is P(T) = Σ_ρ ζ(ρ−α) x^{ρ−α}/(ρ−α), with x = T/2π.
 
 Status:
-- The proofs are short. Two pieces are by Gemini 4 Neon: the Laplace identity (Lemma 1) and the jump argument (Proposition 2). Claude checked them.
+- The proofs are short. Three pieces are by Gemini 4 Neon: the Laplace identity (Lemma 1), the jump argument (Proposition 2) and Theorem 5. Claude checked them. Two separate Gemini reports each found the k = 1 Ω result independently.
 - Nothing here has been checked by a person.
 - As far as we found, the failure of the square-root error term for fixed negative shifts has not been noted before. We checked the papers citing arXiv:2509.07792, and searched the literature on the ratios conjecture's error term.
 
@@ -111,12 +111,20 @@ The smoothed I − main also equals 2π times the partial sums Σ_{n≤x} B(n) (
 
 ### 5. Errata, and the main terms are right
 
+**Theorem 5** (PROOF.md; Theorem 1(a) of a second Gemini report, checked). Assume RH and 0 < min Re α_j ≤ 1. Then for every k,
+
+Σ_{0<γ≤T} Π_j ζ(ρ+α_j) = (T/2π)(log(T/2π) − 1) + C₀(α)·T/2π + O(T^{1−min Re α_j+ε}),
+
+where C₀(α) = Σ_j (ζ'/ζ)(1+α_j) + ∂_δ log A_α(0) is the conjecture's constant. This proves the zero-swap part of the conjecture, with A and with the corrected X(T). The error is the size of the one-swap terms, which this theorem does not reach for k ≥ 2.
+
+The two misprints:
+
 1. **The integrated main term for Σ ζ'(ρ)².** It should be
 
    (T/2π)[L³/6 − 0.53622 L² + 3.19755 L − 5.72630], with L = log(T/2π).
 
    The paper prints −0.52037, 2.95321, −4.65238. Its integrand, L³/6 − 0.036219 L² + 2.125115 L − 2.528746, is right: we recomputed it from the paper's definitions ([`scripts/mainterm.py`](scripts/mainterm.py)). The printed integrated form does not follow from that integrand.
-2. **The term X(T).** It should be (T/2π)(log(T/2π) − 1) = (1/2π)∫ log(t/2π) dt, not the printed (T/2π) log(T/2π). The printed version leaves E(T)/(T/2π) ≈ −1 for every shift set we tried; with the fix it is ≈ 0 ([`results/test_shift.log`](results/test_shift.log)). A quick sanity check: at k = 1 and α = 0 the sum is Σ ζ(ρ) = 0. The printed main term gives T/2π.
+2. **The term X(T).** It should be (T/2π)(log(T/2π) − 1) = (1/2π)∫ log(t/2π) dt, not the printed (T/2π) log(T/2π). The printed version adds T/2π to the main term. With it, E(T)/(T/2π) ≈ −1 at T = 1.13·10⁶ for every shift set with positive real parts; with the fix it is within 0.06 of 0 for k ≤ 3 ([`results/test_shift.log`](results/test_shift.log)). Sets with negative shifts have the large errors of §1–2. A quick sanity check: at k = 1 and α = 0 the sum is Σ ζ(ρ) = 0. The printed main term gives T/2π.
 
 With both fixes, the arithmetic factor A is also confirmed numerically. At k = 2, for example with shifts (0.1, 0.2):
 - with A, E(T)/(T/2π) = 0.0009 at T = 1.13·10⁶;
@@ -126,7 +134,7 @@ We also compared the derivative moments ζ', ζ'', ζ'², ζ'ζ'', ζ''², ζ'³
 
 ## Files
 
-- [`PROOF.md`](PROOF.md): Theorem 1, Proposition 2, Theorem 3 and Corollary 4, with the two Laplace identities (Lemmas 1 and 3).
+- [`PROOF.md`](PROOF.md): Theorem 1, Proposition 2, Theorem 3 and Corollary 4, with the two Laplace identities (Lemmas 1 and 3), and Theorem 5.
 - [`check_zeta.py`](check_zeta.py): the CI check. It is self-contained and takes about 40 s; zeros and ζ values come from python-flint. It checks erratum 1, both Laplace identities, and E_α ≈ P_α for α = −0.2 up to T = 6000 (correlation 0.92 at that height).
 - [`scripts/`](scripts/): the full computation.
   1. Get the zero table [zeros6.gz](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros6.gz) (Odlyzko's first 2,001,052 zeros).
@@ -144,7 +152,8 @@ We also compared the derivative moments ζ', ζ'', ζ'², ζ'ζ'', ζ''², ζ'³
 - the Laplace identity (Lemma 1);
 - the sharp Ω theorem;
 - the single-jump proposition;
-- the k = 2 heuristics.
+- the k = 2 heuristics;
+- in a second report, Theorem 5 and an independent proof of the k = 1 Ω result.
 
 **Claude.**
 - the numerics and the errata;
