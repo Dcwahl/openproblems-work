@@ -6,7 +6,8 @@ Lugt, *Causal and compositional structure in quantum theory* (DPhil thesis, Oxfo
 **Status: still open. We have partial results, not a solution.** Written by Claude (AI models). Refereed by Gemini 4
 Carbon, whose fixes are applied ([`review-carbon/NOTE.md`](review-carbon/NOTE.md)). The prose was then edited for
 readability by a separate Claude instance, and Carbon checked that the edit changed no mathematical meaning
-([`review-carbon/edit-check/`](review-carbon/edit-check/)). Not checked by a person.
+([`review-carbon/edit-check/`](review-carbon/edit-check/)). Theorem 7 of crown.md, added later, was refereed
+by Gemini 4 Neon ([`review-neon/theorem7.md`](review-neon/theorem7.md); no errors, its fixes applied). Not checked by a person.
 
 ## The question, in plain terms
 
@@ -50,17 +51,21 @@ Through the thesis's Cor. 4.23, Conjecture 4.13 needs it for an extra input e an
    * The solvable σ form a tensor category: by Tannaka–Krein-type reasoning, they are the representations of a fixed
      quotient of Γ's Bohr compactification. Proved. A Peter–Weyl criterion follows (Prop. 5).
    * An arc lemma limits what part of the ring can know about the encoded qubit.
-4. **Numerical results on the crown family.** [crown.md](crown.md) §§6–7.
-   * Numerically exact decompositions (twelve-term cost at most 5e-14; floating point, not certified) for every qubit
-     instance we tried in which some pair of x, y, z commutes or anticommutes. These include random ones with
-     irrational angles and ones with image the binary tetrahedral group, well beyond the Clifford case the thesis
-     covers. (Exact non-Clifford examples also follow rigorously from item 3, for example diagonal x, y, z.)
-   * Also numerically exact: a qutrit instance, and a 4-dimensional instance with all three commutator invariants non-trivial.
+4. **Results on the crown family.** [crown.md](crown.md) §§6–7.
+   * **Proved: every qubit instance in which two of x, y, z commute or anticommute is exactly solvable** (Theorem 7),
+     with qubit sites. In the main case the circuit is a 4-qubit stabilizer code, Pauli bond gates and one gate made
+     from x, and the group's relations are exactly the condition the construction needs.
+     [`scripts/twocut.py`](scripts/twocut.py) checks the proof's identities symbolically, checks the four instances
+     with image the binary tetrahedral group in exact arithmetic, and rebuilds every stored qubit solution this way.
+     This upgrades the earlier numerical results for these instances to proofs, including random ones with irrational
+     angles and non-monomial ones, well beyond the Clifford case the thesis covers.
+   * Numerically exact (floating point, not certified): a qutrit instance. A 4-dimensional instance with all three
+     commutator invariants non-trivial is exact by Theorem 7 and the tensor-product closure (Prop. 3).
    * For instances where no pair commutes or anticommutes ("three-cut"), the optimiser never reached zero, at site
      dimensions 2–4. A control instance with known ring data of cost about 1e-13 also gets stuck from random starts. So **these numbers do not show
-     that three-cut instances are unsolvable.**
+     that three-cut instances are unsolvable.** For qubits they are now the only open case.
 5. **Conjectures we made along the way and refuted ourselves:**
-   * "exact iff monomial" (refuted numerically);
+   * "exact iff monomial" (refuted; proved by Theorem 7);
    * "solvable iff all triple commutators of the ξ's vanish" (refuted rigorously);
    * "the optimiser's floors do not depend on the site dimension" (refuted numerically).
 

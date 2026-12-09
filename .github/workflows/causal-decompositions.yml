@@ -35,6 +35,8 @@ jobs:
           done
           python check_ring.py ../data/instances/qudit_k3_s3.npy ../data/solutions/ring8k_best_qudit_k3_s3_d3_n1.npy 3 1e-12
           python check_ring.py --tensor ../data/instances/twocut_k3_s1.npy ../data/solutions/ring8_best_twocut_k3_s1_d2_n1.npy ../data/instances/twocut_k1_s4.npy ../data/solutions/ring8_best_twocut_k1_s4_d2_n1.npy 2 1e-12
+      - name: Theorem 7, every qubit instance with a commuting or anticommuting pair (symbolic, exact 2T, all stored)
+        run: python twocut.py
       - name: Best (non-zero) ring data found for three-cut instances, re-evaluated
         run: |
           for p in fg_icosa_11 fg_icosa_5 fg_octa_1 pt0_xyz xi3fam_10; do

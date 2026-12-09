@@ -7,8 +7,9 @@ every U_σ has approximate crown decompositions, so one σ without them would re
 exact decomposition iff σ is a subrepresentation of a "staircase" representation. The σ solvable in this way exactly,
 and those solvable approximately, each form a tensor category: the continuous representations of a fixed quotient of
 the Bohr compactification of Γ. We
-find numerical solutions (not certified) well beyond the Clifford case; for "three-cut" instances the optimiser does not
-reach zero, which does not show that they are unsolvable.
+prove that every qubit instance in which two of the generators commute or anticommute has exact ring data, built from a
+4-qubit stabilizer code (Theorem 7). This leaves "three-cut" qubit instances, for which the optimiser does not reach
+zero; that does not show that they are unsolvable.
 
 ## Introduction
 
@@ -31,11 +32,13 @@ This G♯ is Lorenz–Barrett's Fig. 34, one of their six open 4 × 4 relations:
   conjugation (Prop. 3). Hence each consists of the representations that factor continuously through a fixed quotient of
   the Bohr compactification of Γ (Cor. 4), and σ ∈ R_ex iff σ factors continuously through the closure of some ρ_g(Γ)
   (Prop. 5). §5 adds an arc lemma (Lemma 6).
-* *Numerics* (§§6–7). The instances of §6, including non-Clifford and non-monomial ones, have ring data to
-  floating-point accuracy. (Clifford unitaries are covered by the thesis's Thm. 4.32, and exact non-Clifford
-  decompositions also follow from Prop. 3.) For three-cut qubit instances the optimiser never reached zero, but it
-  also gets stuck from random starts on a control instance for which ring data of cost 9.8e-14 are known, so this
-  does not show unsolvability.
+* *Two-cut qubit instances* (§6, Theorem 7, proved). If some pair of x, y, z commutes or anticommutes, σ ∈ R_ex
+  with qubit sites. The ring data are explicit: in the main case, a 4-qubit stabilizer code, Pauli bond gates, and
+  one gate made from x. The relations of Γ turn out to be exactly what the construction needs. This includes
+  non-Clifford and non-monomial instances (image 2T), checked in exact arithmetic.
+* *Numerics* (§7). For three-cut qubit instances the optimiser never reached zero. But it also gets stuck from
+  random starts on a control instance for which ring data of cost 9.8e-14 are known, so this does not show
+  unsolvability.
 
 **Open.** **We do not settle the crown case**; an arXiv search on 2026-12-02 found no paper that settles Conjecture 4.13
 or Lorenz–Barrett's Fig. 34. The question (§8) is whether three-cut qubit instances such as `fg_icosa_11` (image 2I) or
@@ -47,8 +50,9 @@ general.
 [`review-carbon/NOTE.md`](review-carbon/NOTE.md)); not checked by a person. As in Part I, our circuits use general
 gates, not Lorenz–Barrett's routed/extended form. The propositions, corollary and lemma of §§1–5 are proved; the
 necessity of the ring form is a sketch (§2), and the facts about particular instances in §§1, 4 and 5 are computed
-numerically, as marked. §§6–7 are numerical (floating point, not certified; §6 gives the residual bound) except where
-marked "(proved)". Notation follows Part I, §0, except that here σ is a representation and Γ a group (in Part I they
+numerically, as marked. Theorem 7 (§6) is proved, its identities are checked symbolically by `twocut.py`, and it was refereed
+separately by Gemini 4 Neon ([`review-neon/theorem7.md`](review-neon/theorem7.md)). The rest
+of §§6–7 is numerical (floating point, not certified; §6 gives the residual bound) except where marked "(proved)". Notation follows Part I, §0, except that here σ is a representation and Γ a group (in Part I they
 are a permutation and an isometry). Scripts are in [`scripts/`](scripts/), data in [`data/`](data/).
 
 ## 1. The pass-through family
@@ -101,7 +105,8 @@ not the crown case in general.
 Two kinds of instance are easy:
 * **Pauli point** x, y, z = iX, iY, iZ: U_σ is Clifford, and Clifford unitaries are covered by Thm. 4.32 of the thesis.
 * **Scalar ξ's:** we call σ *k-cut* if exactly k of ξ1, ξ2, ξ3 are not scalars. For qubits, ξ3 is a scalar iff x and y
-  commute or anticommute (likewise for the other pairs). The Pauli point is 0-cut.
+  commute or anticommute (likewise for the other pairs): each ξ is a commutator, so det ξ = 1, and a scalar ξ is ±1.
+  The Pauli point is 0-cut.
 
 `passthru.py` finds random qubit instances. `tangent8.py` checks numerically that at every point we sampled, the qubit
 instances have a 6-dimensional tangent space in SU(2)³ (3 dimensions modulo conjugation).
@@ -264,46 +269,105 @@ Three cuts can be satisfied exactly for special axis configurations: `hexweyl2.p
 Z_5 hexagon Weyl codes. The Z_5 configuration is exactly that of `fg_icosa_11`. So the arc constraints alone do not rule
 out `fg_icosa_11`; the obstruction, if there is one, is in the staircase factorisation.
 
-## 6. Exactly solvable instances (numerical, squared residual ≤ 1e-13)
+## 6. Exactly solvable instances
 
-Every instance below has ring data with twelve-term cost at most 1e-13 (at most 5e-14 except for the K = 4 tensor
-instance), recomputed by `check_ring.py`; the solutions are in `data/solutions/`. We read costs this small, against the
-floors of 1e-3 to 1e-1 in §7, as convergence to an exact solution to floating-point accuracy; the solutions are not
-certified (end of this section).
+**Theorem 7 (proved).** Every qubit instance (K = 2) in which some pair of x, y, z commutes or anticommutes, that is,
+every qubit instance with at most two non-scalar ξ's, is in R_ex, with qubit sites (d = 2). So U_σ has an exact crown
+decomposition for all of them.
 
-| Instance | K | ξ1, ξ2, ξ3 (SO(3) angle, degrees; 0 = scalar) | d | cost |
-|---|---|---|---|---|
-| `pauli_xyz` | 2 | 0, 0, 0 | 2 | 2.4e-16 |
-| `mono_0` (monomial) | 2 | 93.4, 0, 0 | 2 | 1.4e-15 |
-| `twocut_k1_s4` | 2 | 0, 162.0, 5.4 | 2 | 4.7e-14 |
-| `twocut_k2_s4` | 2 | 65.1, 0, 30.3 | 2 | 3.7e-15 |
-| `twocut_k3_s1` | 2 | 31.5, 176.8, 0 | 2 | 2.0e-15 |
-| `twocut_k3_s2` | 2 | 94.2, 175.4, 0 | 2 | 1.5e-15 |
-| `fg_octa_2` (image 2T) | 2 | 0, 180, 180 | 2 | 3.1e-16 |
-| `fg_octa_6` (image 2T) | 2 | 180, 0, 180 | 2 | 1.8e-16 |
-| `fg_icosa_2` (image 2T) | 2 | 0, 180, 180 | 2 | 2.2e-16 |
-| `fg_icosa_7` (image 2T) | 2 | 180, 0, 180 | 2 | 3.1e-16 |
-| `qudit_k3_s3` | 3 | non-scalar, non-scalar, scalar | 3 | 3.8e-15 |
-| `twocut_k3_s1 ⊗ twocut_k1_s4` (Prop. 3) | 4 | non-scalar, non-scalar, non-scalar | 4 | 9.8e-14 |
+*Proof.* Three reductions first.
+* *Rotation.* The site map s ↦ s + 4 (mod 6) maps the bonds τ1 → τ2 → τ3 → τ1 and φ2 → φ3 → φ1 → φ2, so it permutes
+  the three staircase conditions cyclically: ring data for (x, y, z) become ring data for (z, x, y). The relations are
+  also invariant under this cyclic shift. So we may assume that the special pair is (y, z).
+* *Phases.* Each relation word contains each generator with exponent sum 1. So multiplying a generator by a scalar
+  of modulus 1 keeps the relations, and ring data follow by multiplying the matching τ by the same scalar.
+* *Basis.* Ring data V for WσW† give ring data VW for σ.
 
-Every qubit instance in the table is 0-, 1- or 2-cut. What the table shows:
-* **Beyond Clifford.** Proved: R_ex contains every staircase representation ρ_g and every direct sum of
-  1-dimensional representations (Prop. 3), so exact crown decompositions exist for non-Clifford U_σ, for example
-  diagonal x, y, z with generic phases. Numerically, the table adds non-diagonal qubit instances, including random
-  ones with irrational angles.
-* **Not only monomial instances (numerical).** Call an instance *monomial* if it preserves a pair of lines. The four
+*Case A: y and z anticommute.* Then tr y = tr z = 0 (from y = −zyz⁻¹). Scaled into SU(2), y = i n·σ⃗ and z = i m·σ⃗
+with unit vectors n, m, and yz + zy = −2(n·m) forces n ⊥ m. A rotation (an element of SU(2)) takes (n, m) to the x- and
+z-axes. So after the reductions, y = iX, z = iZ and x = u = a + i(bX + cY + dZ), with a, b, c, d real and
+a² + b² + c² + d² = 1. A direct computation gives r1 = r3 identically and
+r1 − r2 = −4(ac − bd)u, so the relations hold iff **ac = bd**.
+
+Take the 4-qubit code on sites 1, 2, 4, 6 with stabilizers X1X2X4X6, Z1Z2Z4Z6, Z1Z2, Z3 and Z5. Its basis is
+V|0⟩ = (|000000⟩ + |110101⟩)/√2 and V|1⟩ = (|000101⟩ + |110000⟩)/√2 (sites 1–6), with logical X̄ = X4X6 and Z̄ = Z2Z4.
+* **y:** τ2 = iX ⊗ 1 on {4,5} and φ3 = 1 ⊗ X on {5,6}. Then φ3†τ2 = iX4X6 acts on the code as iX.
+* **z:** τ3 = iZ ⊗ 1 on {2,3} and φ1 = 1 ⊗ Z on {3,4}. Then φ1†τ3 = iZ2Z4 acts as iZ.
+* **x:** φ2 = (CNOT₁₂ (u ⊗ 1) CNOT₁₂)† on {1,2}, and τ1 = |0⟩⟨0| ⊗ 1 + |1⟩⟨1| ⊗ D on {6,1}, with
+  D = u†XuX.
+
+  Why this works for x:
+  * Decoding sites 1 and 2 with CNOT₁₂ leaves site 2 in |0⟩ and site 1 holding k ⊕ m, where k is the logical bit and
+    m is the common bit of sites 4 and 6. So u applied to site 1 acts on the logical qubit as u when m = 0, and as XuX
+    when m = 1.
+  * τ1 first applies the correction D in the m = 1 branch, read off site 6. Since D is diagonal (next point), it
+    commutes with CNOT₁₂, so site 1 receives D and then u. In the m = 1 branch site 1 holds k ⊕ 1, so this acts on the
+    logical qubit as X(uD)X = X(XuX)X = u. Both branches therefore act as u.
+  * D must act on the encoded site 1 without disturbing Z1Z2 = 1, so it must be diagonal. Now
+    XDX = Xu†Xu = (a² + b² − c² − d²) + 2i(ac − bd)Y + 2i(ad + bc)Z, which is diagonal exactly when ac = bd: the
+    relations are precisely what makes the construction work.
+
+*Case B: y and z commute.*
+* If y is a scalar, put the logical qubit on site 2 (other sites |0⟩). Use φ2 = (1 ⊗ x)† on {1,2}, τ3 = z ⊗ 1 on
+  {2,3}, τ2 = y (a scalar), and identities elsewhere.
+* If z is a scalar, put it on site 6 instead. Use τ1 = x ⊗ 1 on {6,1}, φ3 = (1 ⊗ y)† on {5,6}, τ3 = z (a scalar),
+  and identities elsewhere.
+* Otherwise y and z are diagonal and non-scalar in a common basis: y = diag(p, p⁻¹) and z = diag(q, q⁻¹), up to
+  phases, with p² ≠ 1 ≠ q². Write x = a + i(bX + cY + dZ) ∈ SU(2), up to a phase, with a, b, c, d real, as in case A. Then r1 = r3
+  identically, and
+  (r1 − r2)₁₁ = (a + id)(b² + c²)(1 − p²)(1 − q²)/(pq). So x is diagonal (b = c = 0) or anti-diagonal (a = d = 0).
+
+  Use the repetition code V|k⟩ = |k⟩₂|k⟩₆ (other sites |0⟩, identities for the gates not named) with φ3 = (1 ⊗ y)† on {5,6} and τ3 = z ⊗ 1 on {2,3}. For x, use either
+  τ1 = x ⊗ 1 on {6,1} (diagonal x), or τ1 = x ⊗ 1 and φ2 = 1 ⊗ X on {1,2} (anti-diagonal x). ∎
+
+[`twocut.py`](scripts/twocut.py) runs four checks in about a second:
+1. It checks the identities of the proof symbolically. These are the relations in both cases, and the staircase
+   conditions for all real (a, b, c, d) with a² + b² + c² + d² = 1 and ac = bd, by Gröbner reduction, and for case B
+   with generic entries.
+2. It builds ring data for the four finite 2T instances below and checks them in exact arithmetic over Q(i, √5),
+   starting from the exact triples that the stored arrays round.
+3. It applies the construction to every stored qubit instance with a commuting or anticommuting pair (cost ≤ 1e-28
+   with `check_ring.py`, gates unitary and V an isometry to 1e-12) and confirms that the other stored instances are
+   three-cut.
+4. It runs random instances of every case, rotated and conjugated at random.
+
+For qubits, then, exact solvability is open only for the three-cut instances of §7.
+
+**What the optimiser found.** Before the theorem, the optimiser had found the ring data below, recomputed by
+`check_ring.py` (solutions in `data/solutions/`). The status column says what is now proved.
+
+| Instance | K | ξ1, ξ2, ξ3 (SO(3) angle, degrees; 0 = scalar) | d | cost | status |
+|---|---|---|---|---|---|
+| `pauli_xyz` | 2 | 0, 0, 0 | 2 | 2.4e-16 | Thm. 7 |
+| `mono_0` (monomial) | 2 | 93.4, 0, 0 | 2 | 1.4e-15 | Thm. 7 |
+| `twocut_k1_s4` | 2 | 0, 162.0, 5.4 | 2 | 4.7e-14 | Thm. 7 |
+| `twocut_k2_s4` | 2 | 65.1, 0, 30.3 | 2 | 3.7e-15 | Thm. 7 |
+| `twocut_k3_s1` | 2 | 31.5, 176.8, 0 | 2 | 2.0e-15 | Thm. 7 |
+| `twocut_k3_s2` | 2 | 94.2, 175.4, 0 | 2 | 1.5e-15 | Thm. 7 |
+| `fg_octa_2` (image 2T) | 2 | 0, 180, 180 | 2 | 3.1e-16 | Thm. 7; exact data |
+| `fg_octa_6` (image 2T) | 2 | 180, 0, 180 | 2 | 1.8e-16 | Thm. 7; exact data |
+| `fg_icosa_2` (image 2T) | 2 | 0, 180, 180 | 2 | 2.2e-16 | Thm. 7; exact data |
+| `fg_icosa_7` (image 2T) | 2 | 180, 0, 180 | 2 | 3.1e-16 | Thm. 7; exact data |
+| `qudit_k3_s3` | 3 | non-scalar, non-scalar, scalar | 3 | 3.8e-15 | numerical |
+| `twocut_k3_s1 ⊗ twocut_k1_s4` (Prop. 3) | 4 | non-scalar, non-scalar, non-scalar | 4 | 9.8e-14 | Thm. 7 + Prop. 3 |
+
+What the table shows:
+* **Beyond Clifford (proved).** Prop. 3 already gives non-Clifford examples, such as diagonal x, y, z with generic
+  phases. Theorem 7 adds every qubit instance with a commuting or anticommuting pair, including random ones with
+  irrational angles.
+* **Not only monomial instances (proved).** Call an instance *monomial* if it preserves a pair of distinct lines. The four
   finite two-cut instances generate the binary tetrahedral group 2T (order 24, element orders ≤ 6). 2T acts
-  irreducibly on C², so it fixes no line, and it has no subgroup of index 2, so it swaps no pair of lines. Hence these
-  instances are not monomial. The `fg_*` names come from the search that produced them, not from their image
-  groups.
+  irreducibly on C², so it fixes no line. It has no subgroup of index 2, so it swaps no pair of lines. Hence these
+  instances are not monomial, and Theorem 7 makes them exactly solvable. The `fg_*` names come from the search that
+  produced them, not from their image groups.
 * **Not killed by triple commutators (proved).** ρ_g ∈ R_ex for every g, and `circrep.py` evaluates
-  ‖[[ξ1, ξ2], ξ3] − 1‖ ≈ 8 (Frobenius) for a random ρ_g, far above rounding error. The K = 4 tensor instance, with all three ξ's non-scalar, is a
-  numerical example of the same kind.
+  ‖[[ξ1, ξ2], ξ3] − 1‖ ≈ 8 (Frobenius) for a random ρ_g, far above rounding error.
+* **All three ξ's non-scalar (proved).** The K = 4 tensor instance has all three ξ's non-scalar and is in R_ex by
+  Theorem 7 and Prop. 3. (Its triple commutator is trivial, since each factor has a scalar ξ.)
 
-**These solutions are not certified.** A cost c bounds each staircase residual by √(24c) in Frobenius norm, so by about
-1.1e-6 here (1.6e-6 for the K = 4 tensor instance), and by Prop. 2 each circuit is within about 1.1e-5 (1.6e-5) of U_σ
-in diamond norm. Turning them into proofs of
-exact solvability would need a certification step (for example a Newton–Kantorovich argument), which we have not done.
+**What is still numerical.** Only the qutrit instance `qudit_k3_s3`. Its cost c bounds each staircase residual by
+√(24c) in Frobenius norm, about 3e-7 here, and by Prop. 2 its circuit is within about 3e-6 of U_σ in diamond norm. A
+proof would need a certification step (for example a Newton–Kantorovich argument), which we have not done.
 
 ## 7. Three-cut qubit instances: numerics only
 
@@ -343,7 +407,8 @@ only, since the family is very special.
 ### Remarks: refuted working conjectures
 
 We record three working conjectures that we refuted, so that nobody repeats them.
-1. *Only monomial instances are exactly solvable.* Contradicted numerically by the non-monomial 2T instances of §6.
+1. *Only monomial instances are exactly solvable.* Refuted (proved) by the non-monomial 2T instances of §6
+   (Theorem 7).
 2. *R_ex is the class of representations that kill triple commutators.* Refuted (proved) in §6: ρ_g ∈ R_ex for every
    g, and a random ρ_g has ‖[[ξ1, ξ2], ξ3] − 1‖ ≈ 8.
 3. *The optimiser's floors are identical for d = 2…6* (our working notes). This rested on too few restarts and is false
@@ -360,7 +425,10 @@ We record three working conjectures that we refuted, so that nobody repeats them
 * **If all are in R_ap**, the pass-through family is settled. The crown case in general would still be open.
 
 By Proposition 5, a proof of R_ex-membership amounts to exhibiting a staircase circuit whose closure group has the
-right quotient (2I for `fg_icosa_11`).
+right quotient (2I for `fg_icosa_11`). By Theorem 7, three-cut instances are the only qubit instances whose exact
+solvability is open. The construction of Theorem 7 does not extend directly: in its code the y and z conditions can
+only apply logical Paulis, and a three-cut instance needs a non-Pauli action on at least two of the three
+conditions.
 
 ## Appendix: the group behind the ring
 
