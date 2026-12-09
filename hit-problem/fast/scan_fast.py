@@ -2,12 +2,13 @@
 results/scan_K.jsonl (see rows.py) and the invariants in inv/K_N.json. Ext from ext.py's minimal resolution.
 Options after N2: noext (skip Ext), log (stage lines with times on stderr). Environment: HIT_THREADS=T runs the hit
 matrix on T threads, HIT_PROGRESS=S adds a progress line (rows done, rank, an estimate of the time left in the stage)
-at most every S seconds (see chit.py)."""
+at most every S seconds (see chit.py); HIT_CKPT=DIR writes a checkpoint of a long hit matrix to DIR every
+HIT_CKPT_EVERY seconds (default 3600) and a rerun of the same command resumes from it."""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fastspike import gl_invariants
-from chit import CSplitSpike as FastSplitSpike
+from chit import CSplitSpike as FastSplitSpike, CKPT
 from spike import min_spike
 import ext as EXT
 k, n1, n2 = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
@@ -33,6 +34,10 @@ for n in range(n1, n2 + 1):
         r["inv"] = len(inv)
         r["inv_terms"] = [len(p) for p in inv]
         with open(os.path.join(HERE, "inv", f"{k}_{n}.json"), "w") as fh: json.dump([sorted(map(list, p)) for p in inv], fh)
+        if CKPT:                                    # the invariants are written: this degree's checkpoints are done with
+            for s in range(1, k + 1):
+                fn = os.path.join(CKPT, f"hit_{s}_{n}.ckpt")
+                if os.path.exists(fn): os.remove(fn)
         del X
     r["t"] = round(time.time() - t0, 1)
     r["flag"] = "inv > ext: NOT INJECTIVE" if r["ext_mr"] is not None and r["inv"] > r["ext_mr"] else ""

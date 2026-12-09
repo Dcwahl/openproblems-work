@@ -204,6 +204,65 @@ void hs_dual(Hit *H, int32_t c, uint8_t *f) {
     }
 }
 
+/* checkpoints: the pivot rows (column order) and where a stage stands, so a long run can stop and resume. The file
+   holds k, N, the minimal weight, the number of columns, rank, nnz, the stage r, the prefix position lo and the rows
+   done in the stage, then len[] and the rows. It is written to PATH.tmp and renamed, so a crash mid-write keeps the
+   previous checkpoint. Pivots are canonical, so a resumed run ends with the same pivots and normal forms. */
+#include <stdio.h>
+#include <unistd.h>
+static const char CK_MAGIC[8] = "GF2HIT1";
+int hs_save(Hit *H, const char *path, int64_t r, int64_t lo, int64_t done) {
+    Space *S = H->S;
+    size_t pl = strlen(path);
+    char *tmp = malloc(pl + 5); memcpy(tmp, path, pl); memcpy(tmp + pl, ".tmp", 5);
+    FILE *f = fopen(tmp, "wb");
+    if (!f) { free(tmp); return 0; }
+    setvbuf(f, NULL, _IOFBF, 1 << 24);
+    int64_t hd[9] = {H->k, H->N, H->wmin, H->ncols, S->rank, S->nnz, r, lo, done};
+    int ok = fwrite(CK_MAGIC, 1, 8, f) == 8 && fwrite(hd, sizeof hd, 1, f) == 1
+          && fwrite(S->len, sizeof(int32_t), (size_t)S->ncols, f) == (size_t)S->ncols;
+    for (int64_t l = 0; ok && l < S->ncols; l++)
+        if (S->len[l]) ok = fwrite(arena_get(&S->A, S->where[l]), sizeof(int32_t), (size_t)S->len[l], f) == (size_t)S->len[l];
+    ok = ok && fflush(f) == 0 && fsync(fileno(f)) == 0;
+    ok = (fclose(f) == 0) && ok;
+    ok = ok && rename(tmp, path) == 0;
+    if (!ok) remove(tmp);
+    free(tmp);
+    return ok;
+}
+/* load a checkpoint into a fresh H (no rows inserted yet); meta gets r, lo, done. Returns 1, or 0 if the file does
+   not match H (other k, N, weight or columns) or is cut short. */
+int hs_load(Hit *H, const char *path, int64_t *meta) {
+    Space *S = H->S;
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    setvbuf(f, NULL, _IOFBF, 1 << 24);
+    char mg[8]; int64_t hd[9];
+    int ok = fread(mg, 1, 8, f) == 8 && !memcmp(mg, CK_MAGIC, 8) && fread(hd, sizeof hd, 1, f) == 1
+          && hd[0] == H->k && hd[1] == H->N && hd[2] == (int64_t)H->wmin && hd[3] == H->ncols && S->rank == 0
+          && fread(S->len, sizeof(int32_t), (size_t)S->ncols, f) == (size_t)S->ncols;
+    int64_t rank = 0, nnz = 0;
+    for (int64_t l = 0; ok && l < S->ncols; l++) {
+        if (!S->len[l]) continue;
+        ok = fread(S->buf, sizeof(int32_t), (size_t)S->len[l], f) == (size_t)S->len[l];
+        if (ok) { arena_put(&S->A, S->buf, S->len[l], &S->where[l]); rank++; nnz += S->len[l]; }
+    }
+    ok = ok && rank == hd[4] && nnz == hd[5] && fgetc(f) == EOF;
+    fclose(f);
+    if (!ok) {                                       /* leave H empty again */
+        for (int64_t i = 0; i < S->A.nchunks; i++) free(S->A.chunks[i]);
+        free(S->A.chunks); S->A.chunks = NULL; S->A.nchunks = S->A.used = 0;
+        memset(S->len, 0, (size_t)(S->ncols + 1) * sizeof(int32_t));
+        S->rank = S->nnz = 0;
+        return 0;
+    }
+    S->rank = rank; S->nnz = nnz;
+    meta[0] = hd[6]; meta[1] = hd[7]; meta[2] = hd[8];
+    return 1;
+}
+static double g_ck_age;                              /* seconds since the last checkpoint, when hs_gen_par2 returned */
+double hs_ckpt_age(void) { return g_ck_age; }
+
 /* rows Sq^r(x^z), z positive of degree N - r: terms x^(z+c), c_v a bitwise submask of z_v, sum c_v = r */
 static Hit *G; static int g_z[16], g_t[16], g_suf[17]; static int32_t *g_row; static int64_t g_rn, g_rcap; static int g_r;
 static void row_push(int32_t c) {
@@ -379,7 +438,8 @@ typedef struct {
     Work *W; int nth;
     int (*pre)[3]; int plen; int64_t npre, lo, hi;   /* this batch: prefixes lo..hi-1 of length plen */
     int64_t next; pthread_mutex_t mu;
-    Buf *outs;                          /* one per prefix of the batch, or one per chunk of pending remainders */
+    Buf *outs;                          /* where the workers write: bouts (mode 0) or routs (mode 1) */
+    Buf *bouts, *routs;                 /* one per prefix of the batch; one per chunk of pending remainders */
     int mode;                           /* 0: generate the rows of prefixes; 1: reduce pending remainders again */
     Buf pend; int64_t *poff, npend;     /* pending remainders: poff[i] indexes pend.a (length, then columns) */
     int64_t chunk;
@@ -412,21 +472,30 @@ static void run_pool(Pool *P, pthread_t *th) {
     for (int t = 0; t < P->nth; t++) pthread_create(&th[t], NULL, worker, &P->W[t]);
     for (int t = 0; t < P->nth; t++) pthread_join(th[t], NULL);
 }
-/* insert, in order, every remainder of outs[0..n) whose leading column (its first entry) is not yet a pivot; the others
-   still reduce against a pivot row inserted in this step and are appended to *next for another parallel round, or,
-   once *next holds `cap` entries, reduced here with sp_insert (so that waiting rows never take more than the budget) */
-static void settle(Space *S, Buf *outs, int64_t n, Buf *next, int64_t *nnext, double cap) {
-    for (int64_t i = 0; i < n; i++) {
+/* insert, in order, every remainder of outs[0..n) (from position *pi, *pj on) whose leading column (its first entry)
+   is not yet a pivot; the others still reduce against a pivot row inserted in this step and are appended to *next for
+   another parallel round. With stop > 0, return 0 (and the position reached) as soon as *next holds `stop` entries;
+   with stop = 0 go to the end, and reduce here with sp_insert any row that would take *next past `hard` entries.
+   Returns 1 when outs[0..n) is used up. */
+static int settle(Space *S, Buf *outs, int64_t n, int64_t *pi, int64_t *pj, Buf *next, int64_t *nnext, double stop, double hard) {
+    for (int64_t i = *pi; i < n; i++) {
         Buf *b = &outs[i];
-        for (int64_t j = 0; j < b->n; j += 1 + b->a[j]) {
+        for (int64_t j = (i == *pi ? *pj : 0); j < b->n; j += 1 + b->a[j]) {
             int32_t m = b->a[j], *x = b->a + j + 1;
-            if (S->len[x[0]] == 0 || next->n + m > cap) sp_insert(S, x, m);
-            else { buf_put(next, m); for (int32_t t = 0; t < m; t++) buf_put(next, x[t]); (*nnext)++; }
+            if (S->len[x[0]] == 0 || (stop == 0 && next->n + m > hard)) sp_insert(S, x, m);
+            else {
+                buf_put(next, m); for (int32_t t = 0; t < m; t++) buf_put(next, x[t]); (*nnext)++;
+                if (stop > 0 && next->n >= stop) { *pi = i; *pj = j + 1 + m; return 0; }
+            }
         }
         b->n = 0;
-        if (b->cap > (1 << 20)) { free(b->a); b->a = NULL; b->cap = 0; }
+        if (b->cap > (1 << 14)) { free(b->a); b->a = NULL; b->cap = 0; }
     }
+    *pi = n; *pj = 0;
+    return 1;
 }
+int64_t hs_gen_par2(Hit *H, int r, int nth, double progress, double budget, const char *ckpt, double every,
+                    double age, int64_t lo0, int64_t rows_done0);
 static int64_t binom(int64_t n, int64_t r) {
     if (r < 0 || n < r) return 0;
     int64_t b = 1;
@@ -434,7 +503,15 @@ static int64_t binom(int64_t n, int64_t r) {
     return b;
 }
 int64_t hs_gen_par(Hit *H, int r, int nth, double progress, double budget) {
+    return hs_gen_par2(H, r, nth, progress, budget, NULL, 0, 0, 0, 0);
+}
+/* hs_gen_par that starts at prefix `lo0` of the stage (rows_done0 rows already in) and, with ckpt != NULL, writes a
+   checkpoint (hs_save) after a batch whenever `every` seconds have passed since the last one (`age` seconds had
+   passed when the call began). */
+int64_t hs_gen_par2(Hit *H, int r, int nth, double progress, double budget, const char *ckpt, double every,
+                    double age, int64_t lo0, int64_t rows_done0) {
     int k = H->k, n = H->N - r;
+    g_ck_age = age;
     if (k < 3 || nth < 1) return hs_gen(H, r);
     H->ngen = 0;
     if (n < k) return 0;
@@ -460,17 +537,19 @@ int64_t hs_gen_par(Hit *H, int r, int nth, double progress, double budget) {
     }
     int64_t maxbatch = 64 * nth, batch = 4 * nth, nouts = maxbatch;
     double cap = (budget > 0 ? budget : 256) * 1e6 / sizeof(int32_t);   /* budget in int32 entries */
-    P.outs = calloc((size_t)nouts, sizeof(Buf));
+    P.bouts = calloc((size_t)nouts, sizeof(Buf));
+    P.routs = calloc((size_t)nouts, sizeof(Buf));
     pthread_t *th = malloc((size_t)nth * sizeof(pthread_t));
     double t0 = wall(), last = t0, tA = 0, tB = 0;
-    int64_t done = 0, rounds = 0;
+    int64_t done = rows_done0, rounds = 0;
+    double lastck = t0 - age;
     Buf next = {0};
     g_pool = &P;
     int64_t bhi = 0;
-    for (int64_t lo = 0; lo < P.npre; lo = bhi) {
+    for (int64_t lo = lo0; lo < P.npre; lo = bhi) {
         double ta = wall();
         bhi = lo + batch < P.npre ? lo + batch : P.npre;
-        P.mode = 0; P.lo = lo; P.hi = bhi;
+        P.mode = 0; P.lo = lo; P.hi = bhi; P.outs = P.bouts;
         for (int t = 0; t < nth; t++) P.W[t].nz = 0;
         run_pool(&P, th);
         for (int t = 0; t < nth; t++) done += P.W[t].nz;
@@ -479,42 +558,51 @@ int64_t hs_gen_par(Hit *H, int r, int nth, double progress, double budget) {
         for (int64_t i = 0; i < P.hi - P.lo; i++) held += P.outs[i].n;
         if (held > cap && batch > nth) batch = batch / 2 > nth ? batch / 2 : nth;
         else if (held < cap / 4 && batch < maxbatch) batch = 2 * batch < maxbatch ? 2 * batch : maxbatch;
-        int64_t npend = 0; next.n = 0;
-        settle(S, P.outs, P.hi - P.lo, &next, &npend, cap);
-        tB += wall() - tb;
-        while (npend) {                  /* rounds: reduce the pending remainders in parallel, then settle them */
-            rounds++;
-            Buf cur = next; next = (Buf){0};
-            P.pend = cur; P.npend = npend;
-            P.poff = malloc((size_t)npend * sizeof(int64_t));
-            for (int64_t j = 0, o = 0; j < npend; j++) { P.poff[j] = o; o += 1 + cur.a[o]; }
-            P.chunk = (npend + nouts - 1) / nouts;
-            int64_t nch = (npend + P.chunk - 1) / P.chunk;
-            ta = wall();
-            P.mode = 1; P.lo = 0; P.hi = nch;
-            run_pool(&P, th);
-            tb = wall(); tA += tb - ta;
-            npend = 0;
-            settle(S, P.outs, nch, &next, &npend, cap);
+        int64_t nb = bhi - lo, pi = 0, pj = 0;
+        for (int fin = 0; !fin; ) {     /* settle the batch; whenever the queue is full, empty it in parallel rounds */
+            int64_t npend = 0; next.n = 0;
+            tb = wall();
+            fin = settle(S, P.bouts, nb, &pi, &pj, &next, &npend, cap / 2, 0);
             tB += wall() - tb;
-            free(P.poff); free(cur.a);
-            for (int64_t i = 0; i < nch; i++) if (P.outs[i].cap > (1 << 20)) { free(P.outs[i].a); P.outs[i].a = NULL; P.outs[i].cap = 0; }
+            while (npend) {             /* a round: reduce the queued remainders in parallel, then settle them */
+                rounds++;
+                Buf cur = next; next = (Buf){0};
+                P.pend = cur; P.npend = npend;
+                P.poff = malloc((size_t)npend * sizeof(int64_t));
+                for (int64_t j = 0, o = 0; j < npend; j++) { P.poff[j] = o; o += 1 + cur.a[o]; }
+                P.chunk = (npend + nouts - 1) / nouts;
+                int64_t nch = (npend + P.chunk - 1) / P.chunk, ri = 0, rj = 0;
+                ta = wall();
+                P.mode = 1; P.lo = 0; P.hi = nch; P.outs = P.routs;
+                run_pool(&P, th);
+                free(P.poff); free(cur.a);
+                tb = wall(); tA += tb - ta;
+                npend = 0;
+                settle(S, P.routs, nch, &ri, &rj, &next, &npend, 0, cap / 2);
+                tB += wall() - tb;
+            }
         }
         double now = wall();
+        if (ckpt && bhi < P.npre && now - lastck >= every) {
+            if (!hs_save(H, ckpt, r, bhi, done)) fprintf(stderr, "  checkpoint to %s FAILED\n", ckpt);
+            else if (progress > 0) fprintf(stderr, "  [Sq^%d] checkpoint: %.0f s to write %lld entries\n", r, wall() - now, (long long)S->nnz);
+            now = lastck = wall();
+        }
         if (progress > 0 && (now - last >= progress || bhi == P.npre)) {
-            double el = now - t0, f = rows_total ? (double)done / rows_total : 1;
+            double el = now - t0, f = rows_total ? (double)(done - rows_done0) / (rows_total - rows_done0 > 0 ? rows_total - rows_done0 : 1) : 1;
             fprintf(stderr, "  [Sq^%d, %d threads] rows %lld of %lld (%.1f%%), rank %lld, stored entries %lld, %.0f s in this stage, about %.0f s left in it\n",
-                    r, nth, (long long)done, (long long)rows_total, 100 * f, (long long)S->rank, (long long)S->nnz, el,
+                    r, nth, (long long)done, (long long)rows_total, rows_total ? 100.0 * done / rows_total : 100.0, (long long)S->rank, (long long)S->nnz, el,
                     f > 0 ? el * (1 - f) / f : -1.0);
             fflush(stderr);
             last = now;
         }
     }
     H->ngen = done;
+    g_ck_age = wall() - lastck;
     if (progress > 0) fprintf(stderr, "  [Sq^%d] parallel %.1f s, serial %.1f s, %lld extra rounds\n", r, tA, tB, (long long)rounds);
     for (int t = 0; t < nth; t++) { Work *W = &P.W[t]; free(W->ws); free(W->inheap); free(W->heap); free(W->rem); free(W->row.a); }
-    for (int64_t i = 0; i < nouts; i++) free(P.outs[i].a);
-    free(next.a); free(P.outs); free(P.W); free(P.pre); free(th);
+    for (int64_t i = 0; i < nouts; i++) { free(P.bouts[i].a); free(P.routs[i].a); }
+    free(next.a); free(P.bouts); free(P.routs); free(P.W); free(P.pre); free(th);
     pthread_mutex_destroy(&P.mu);
     return H->ngen;
 }

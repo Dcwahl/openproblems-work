@@ -14,6 +14,8 @@ lib = load("gf2hit")
 THREADS = int(os.environ.get("HIT_THREADS", "1"))          # > 1: hs_gen_par (same pivots and normal forms as hs_gen)
 PROGRESS = float(os.environ.get("HIT_PROGRESS", "0"))      # > 0: a progress line on stderr at most every this many seconds
 BUDGET = float(os.environ.get("HIT_BUDGET_MB", "256"))      # memory for rows waiting between the parallel and serial steps
+CKPT = os.environ.get("HIT_CKPT", "")                       # a directory: checkpoint long hit matrices there and resume
+CKPT_EVERY = float(os.environ.get("HIT_CKPT_EVERY", "3600"))  # seconds between checkpoints
 V, I32, I64, U32 = ctypes.c_void_p, ctypes.c_int32, ctypes.c_int64, ctypes.c_uint32
 for name, res, args in [("hs_new", V, [ctypes.c_int, ctypes.c_int, U32]), ("hs_free", None, [V]),
                         ("hs_ncols", I64, [V]), ("hs_rank", I64, [V]), ("hs_nnz", I64, [V]),
@@ -21,7 +23,11 @@ for name, res, args in [("hs_new", V, [ctypes.c_int, ctypes.c_int, U32]), ("hs_f
                         ("hs_pivot_mask", None, [V, V]), ("hs_nf", I32, [V, V, I32, V]),
                         ("hs_insert", ctypes.c_int, [V, V, I32]), ("hs_dual", None, [V, I32, V]),
                         ("hs_gen", I64, [V, ctypes.c_int]),
-                        ("hs_gen_par", I64, [V, ctypes.c_int, ctypes.c_int, ctypes.c_double, ctypes.c_double])]:
+                        ("hs_gen_par", I64, [V, ctypes.c_int, ctypes.c_int, ctypes.c_double, ctypes.c_double]),
+                        ("hs_gen_par2", I64, [V, ctypes.c_int, ctypes.c_int, ctypes.c_double, ctypes.c_double,
+                                              ctypes.c_char_p, ctypes.c_double, ctypes.c_double, I64, I64]),
+                        ("hs_save", ctypes.c_int, [V, ctypes.c_char_p, I64, I64, I64]),
+                        ("hs_load", ctypes.c_int, [V, ctypes.c_char_p, V]), ("hs_ckpt_age", ctypes.c_double, [])]:
     f = getattr(lib, name); f.restype = res; f.argtypes = args
 
 def wkey(w):
@@ -51,12 +57,28 @@ class CHitSpace:
         if self.ncols: lib.hs_codes(self.h, addr(self.codes))
         self.out = array.array('i', bytes(4 * max(self.ncols, 1)))
         self.nrows = 0
-        r = 1
+        r, lo, done = 1, 0, 0
+        ck = os.path.join(CKPT, f"hit_{k}_{N}.ckpt").encode() if CKPT else None
+        if ck and os.path.exists(ck):
+            meta = (I64 * 3)()
+            if not lib.hs_load(self.h, ck, meta): raise RuntimeError(f"checkpoint {ck.decode()} does not match P_{k}^+ in degree {N}")
+            r, lo, done = meta
+            log(f"  resumed from {ck.decode()}: Sq^{r} at prefix {lo} ({done} rows of the stage done), rank {lib.hs_rank(self.h)}, "
+                f"stored entries {lib.hs_nnz(self.h)}")
+        age = 0.0
         while 2 * r <= N:
-            g = lib.hs_gen_par(self.h, r, THREADS, PROGRESS, BUDGET) if THREADS > 1 or PROGRESS > 0 else lib.hs_gen(self.h, r)
+            if ck: g = lib.hs_gen_par2(self.h, r, max(THREADS, 1), PROGRESS, BUDGET, ck, CKPT_EVERY, age, lo, done)
+            elif THREADS > 1 or PROGRESS > 0: g = lib.hs_gen_par(self.h, r, THREADS, PROGRESS, BUDGET)
+            else: g = lib.hs_gen(self.h, r)
             self.nrows += g
             log(f"  Sq^{r}: {g} generators, rank so far {lib.hs_rank(self.h)}, stored entries {lib.hs_nnz(self.h)}")
-            r *= 2
+            r, lo, done = 2 * r, 0, 0
+            if ck:                                  # between stages, and after the last one: the next stage starts at 0
+                age = lib.hs_ckpt_age()
+                if age >= CKPT_EVERY:
+                    t = time.time()
+                    if not lib.hs_save(self.h, ck, r, 0, 0): raise RuntimeError(f"could not write {ck.decode()}")
+                    log(f"  checkpoint before Sq^{r}: {time.time() - t:.0f}s"); age = 0.0
         m = array.array('B', bytes(max(self.ncols, 1)))
         if self.ncols: lib.hs_pivot_mask(self.h, addr(m))
         self.nonpiv = [i for i in range(self.ncols) if not m[i]]

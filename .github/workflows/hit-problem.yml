@@ -100,6 +100,15 @@ jobs:
           HIT_THREADS=2 python fast/scan_fast.py 7 26 29 noext | tee par7 && test "$(grep -c 'agree with the line' par7)" = 4
           HIT_THREADS=2 python fast/scan_fast.py 5 74 76 noext | tee par5 && test "$(grep -c 'agree with the line' par5)" = 3
           rm -f fast/inv/*
+      - name: Checkpoints (HIT_CKPT) - a scan killed mid-run, or checkpointed after every batch, reproduces the recorded scan
+        run: |
+          mkdir -p ck
+          HIT_THREADS=2 HIT_CKPT=ck HIT_CKPT_EVERY=0 python fast/scan_fast.py 6 40 41 noext | tee ck6 && test "$(grep -c 'agree with the line' ck6)" = 2
+          HIT_THREADS=2 HIT_CKPT=ck HIT_CKPT_EVERY=3 timeout -s KILL 25 python fast/scan_fast.py 6 54 54 noext log || true
+          ls -l ck
+          HIT_THREADS=2 HIT_CKPT=ck HIT_CKPT_EVERY=3 python fast/scan_fast.py 6 54 54 noext log | tee ck54 && grep -q 'agree with the line' ck54
+          test -z "$(ls ck)"
+          rm -f fast/inv/*
       - name: Certificates for six variables (degrees 39, 41) and seven variables (degrees 32, 33, 36, 37, 38), checked stand-alone
         run: for kn in "6 39" "6 41" "7 32" "7 33" "7 36" "7 37" "7 38"; do python verify_invariants.py $kn; done
       - name: Ext^{7,7+n} for n = 32, 33, 36, 37, 38 (minimal resolution)
