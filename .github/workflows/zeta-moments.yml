@@ -1,0 +1,17 @@
+name: Zeta moments at zeros check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install numpy, mpmath, python-flint
+        run: pip install numpy==2.5.5 mpmath==1.4.1 python-flint==0.9.0
+      - name: Errata, both Laplace identities, and the k = 1 zero term (zeta-moments-at-zeros/README.md)
+        run: python zeta-moments-at-zeros/check_zeta.py

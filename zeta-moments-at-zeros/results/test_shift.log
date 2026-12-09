@@ -1,0 +1,161 @@
+
+shifts [0.2]:  C0 = -4.45834+0.00000j   K = [(-4.43754+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.99993+0.00001j   |E|/sqrt(T) at end   169.36;  RMS|E| over blocks ['1.2e+03', '3.71e+03', '1.18e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.00007+0.00001j   |E|/sqrt(T) at end     0.01;  RMS|E| over blocks ['1.47', '1.92', '2.83', '3.85', '5.6']
+   corrected, A=1 : E(T_end)/(T/2pi) = +0.00007+0.00001j   |E|/sqrt(T) at end     0.01;  RMS|E| over blocks ['1.47', '1.92', '2.83', '3.85', '5.6']
+   free fit of leftover (corrected): dC0 = +0.0002-0.0001j +- 0.0229, dK1 = +0.0014-0.0005j +- 0.1877   chi2/dof 0.00
+   for scale: A-factor effect on C0 = 0.0000, on K = ['0.0000']
+
+shifts [-0.2]:  C0 = +5.61692+0.00000j   K = [(5.59158+0j)]
+   printed        : E(T_end)/(T/2pi) = -1.00411-0.00053j   |E|/sqrt(T) at end   170.07;  RMS|E| over blocks ['1.2e+03', '3.71e+03', '1.18e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = -0.00411-0.00053j   |E|/sqrt(T) at end     0.70;  RMS|E| over blocks ['10.9', '20.9', '53.7', '107', '262']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.00411-0.00053j   |E|/sqrt(T) at end     0.70;  RMS|E| over blocks ['10.9', '20.9', '53.7', '107', '262']
+   free fit of leftover (corrected): dC0 = +0.0084-0.0007j +- 0.2266, dK1 = +0.0013-0.0000j +- 0.0277   chi2/dof 0.02
+   for scale: A-factor effect on C0 = 0.0000, on K = ['0.0000']
+
+shifts [(0.1+0.3j)]:  C0 = -0.44528+2.94706j   K = [(-0.42969+2.97786j)]
+   printed        : E(T_end)/(T/2pi) = -1.00002-0.00032j   |E|/sqrt(T) at end   169.37;  RMS|E| over blocks ['1.2e+03', '3.71e+03', '1.18e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = -0.00002-0.00032j   |E|/sqrt(T) at end     0.05;  RMS|E| over blocks ['3.28', '4.81', '8.19', '12.4', '20.4']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.00002-0.00032j   |E|/sqrt(T) at end     0.05;  RMS|E| over blocks ['3.28', '4.81', '8.19', '12.4', '20.4']
+   free fit of leftover (corrected): dC0 = -0.0008-0.0003j +- 0.0341, dK1 = +0.0023+0.0002j +- 0.0994   chi2/dof 0.01
+   for scale: A-factor effect on C0 = 0.0000, on K = ['0.0000']
+
+shifts [-0.15]:  C0 = +7.27323+0.00000j   K = [(7.25469+0j)]
+   printed        : E(T_end)/(T/2pi) = -1.00185-0.00023j   |E|/sqrt(T) at end   169.68;  RMS|E| over blocks ['1.2e+03', '3.71e+03', '1.18e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = -0.00185-0.00023j   |E|/sqrt(T) at end     0.32;  RMS|E| over blocks ['6.09', '11.2', '27', '51.4', '118']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.00185-0.00023j   |E|/sqrt(T) at end     0.32;  RMS|E| over blocks ['6.09', '11.2', '27', '51.4', '118']
+   free fit of leftover (corrected): dC0 = +0.0056-0.0005j +- 0.1629, dK1 = +0.0014-0.0001j +- 0.0334   chi2/dof 0.02
+   for scale: A-factor effect on C0 = 0.0000, on K = ['0.0000']
+
+shifts [0.25]:  C0 = -3.46665+0.00000j   K = [(-3.44129+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.99994+0.00001j   |E|/sqrt(T) at end   169.36;  RMS|E| over blocks ['1.2e+03', '3.71e+03', '1.18e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.00006+0.00001j   |E|/sqrt(T) at end     0.01;  RMS|E| over blocks ['1.47', '1.87', '2.6', '3.38', '4.64']
+   corrected, A=1 : E(T_end)/(T/2pi) = +0.00006+0.00001j   |E|/sqrt(T) at end     0.01;  RMS|E| over blocks ['1.47', '1.87', '2.6', '3.38', '4.64']
+   free fit of leftover (corrected): dC0 = +0.0001-0.0000j +- 0.0184, dK1 = +0.0012-0.0007j +- 0.2514   chi2/dof 0.00
+   for scale: A-factor effect on C0 = 0.0000, on K = ['0.0000']
+
+shifts [0.1, 0.2]:  C0 = -14.66090+0.00000j   K = [(-19.57883+0j), (4.94642+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.99911+0.00050j   |E|/sqrt(T) at end   169.22;  RMS|E| over blocks ['1.19e+03', '3.71e+03', '1.18e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.00089+0.00050j   |E|/sqrt(T) at end     0.17;  RMS|E| over blocks ['5.75', '13', '27.2', '58.9', '121']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.29842+0.00050j   |E|/sqrt(T) at end    50.54;  RMS|E| over blocks ['142', '594', '2.39e+03', '9.35e+03', '3.58e+04']
+   free fit of leftover (corrected): dC0 = +0.0633+0.0108j +- 0.4881, dK1 = +0.3304+0.0517j +- 2.5481, dK2 = -0.4246-0.0612j +- 3.2490   chi2/dof 0.07
+   for scale: A-factor effect on C0 = 0.7615, on K = ['1.7283', '0.9928']
+
+shifts [0.15, 0.25]:  C0 = -10.24025+0.00000j   K = [(-16.0218+0j), (5.82602+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.99919+0.00043j   |E|/sqrt(T) at end   169.23;  RMS|E| over blocks ['1.19e+03', '3.71e+03', '1.18e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.00081+0.00043j   |E|/sqrt(T) at end     0.16;  RMS|E| over blocks ['6.96', '14.6', '28.2', '57.5', '109']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.36660+0.00043j   |E|/sqrt(T) at end    62.09;  RMS|E| over blocks ['198', '802', '3.13e+03', '1.19e+04', '4.42e+04']
+   free fit of leftover (corrected): dC0 = +0.0360+0.0066j +- 0.3319, dK1 = +0.3821+0.0636j +- 3.5084, dK2 = -0.5896-0.0926j +- 5.3460   chi2/dof 0.05
+   for scale: A-factor effect on C0 = 0.6571, on K = ['1.9699', '1.3528']
+
+shifts [-0.1, -0.2]:  C0 = +14.06728+0.00000j   K = [(18.92903+0j), (-4.75981-0j)]
+   printed        : E(T_end)/(T/2pi) = -0.86236+0.08644j   |E|/sqrt(T) at end   146.79;  RMS|E| over blocks ['1.17e+03', '3.7e+03', '1.23e+04', '3.88e+04', '1.12e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.13764+0.08644j   |E|/sqrt(T) at end    27.53;  RMS|E| over blocks ['96.6', '373', '1.38e+03', '4.15e+03', '1.65e+04']
+   corrected, A=1 : E(T_end)/(T/2pi) = -5.35702+0.08644j   |E|/sqrt(T) at end   907.44;  RMS|E| over blocks ['950', '5.06e+03', '2.63e+04', '1.29e+05', '6.11e+05']
+   free fit of leftover (corrected): dC0 = +3.2606+0.5245j +- 8.1021, dK1 = +2.6503+0.4844j +- 6.4947, dK2 = -0.5304-0.1101j +- 1.2699   chi2/dof 0.35
+   for scale: A-factor effect on C0 = 2.1461, on K = ['3.5637', '1.5162']
+
+shifts [-0.15, -0.2]:  C0 = +10.51523+0.00000j   K = [(24.60086+0j), (-13.91424-0j)]
+   printed        : E(T_end)/(T/2pi) = -0.67428+0.20499j   |E|/sqrt(T) at end   119.36;  RMS|E| over blocks ['1.15e+03', '3.72e+03', '1.3e+04', '4.02e+04', '9.72e+04']
+   corrected      : E(T_end)/(T/2pi) = +0.32572+0.20499j   |E|/sqrt(T) at end    65.18;  RMS|E| over blocks ['186', '749', '2.92e+03', '9.01e+03', '3.83e+04']
+   corrected, A=1 : E(T_end)/(T/2pi) = -10.21717+0.20499j   |E|/sqrt(T) at end  1730.83;  RMS|E| over blocks ['1.67e+03', '9.11e+03', '4.85e+04', '2.41e+05', '1.16e+06']
+   free fit of leftover (corrected): dC0 = +4.6595+0.7684j +- 10.4927, dK1 = +4.8529+0.9623j +- 10.6666, dK2 = -2.3063-0.4863j +- 5.0053   chi2/dof 0.38
+   for scale: A-factor effect on C0 = 2.3749, on K = ['7.1584', '4.9498']
+
+shifts [0.2, -0.15]:  C0 = +1.65705+0.00000j   K = [(-2.37554+0j), (3.95069+0j)]
+   printed        : E(T_end)/(T/2pi) = -1.01122-0.00733j   |E|/sqrt(T) at end   171.27;  RMS|E| over blocks ['1.2e+03', '3.72e+03', '1.17e+04', '3.78e+04', '1.25e+05']
+   corrected      : E(T_end)/(T/2pi) = -0.01122-0.00733j   |E|/sqrt(T) at end     2.27;  RMS|E| over blocks ['28.5', '80.9', '219', '565', '1.47e+03']
+   corrected, A=1 : E(T_end)/(T/2pi) = +1.77932-0.00733j   |E|/sqrt(T) at end   301.37;  RMS|E| over blocks ['498', '2.35e+03', '1.07e+04', '4.76e+04', '2.07e+05']
+   free fit of leftover (corrected): dC0 = +0.3471+0.0648j +- 1.7013, dK1 = +0.9395+0.1427j +- 4.5656, dK2 = +0.0477+0.0105j +- 0.2304   chi2/dof 0.14
+   for scale: A-factor effect on C0 = 1.1578, on K = ['0.6981', '0.5374']
+
+shifts [0.1, -0.1]:  C0 = -0.08247+0.00000j   K = [(-5.16483+0j), (5.05547+0j)]
+   printed        : E(T_end)/(T/2pi) = -1.00501-0.00314j   |E|/sqrt(T) at end   170.22;  RMS|E| over blocks ['1.2e+03', '3.71e+03', '1.17e+04', '3.79e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = -0.00501-0.00314j   |E|/sqrt(T) at end     1.00;  RMS|E| over blocks ['11.3', '33.8', '93.5', '240', '657']
+   corrected, A=1 : E(T_end)/(T/2pi) = +0.63270-0.00314j   |E|/sqrt(T) at end   107.16;  RMS|E| over blocks ['184', '863', '3.93e+03', '1.72e+04', '7.39e+04']
+   free fit of leftover (corrected): dC0 = +0.4229+0.0677j +- 1.8822, dK1 = +0.5337+0.0752j +- 2.3813, dK2 = +0.0825+0.0150j +- 0.3631   chi2/dof 0.16
+   for scale: A-factor effect on C0 = 1.2379, on K = ['0.7273', '0.5361']
+
+shifts [(0.1+0.3j), (0.1-0.3j)]:  C0 = -1.72235+0.00000j   K = [(-0.80507+1.17172j), (-0.80507-1.17172j)]
+   printed        : E(T_end)/(T/2pi) = -0.99521+0.00176j   |E|/sqrt(T) at end   168.56;  RMS|E| over blocks ['1.19e+03', '3.71e+03', '1.18e+04', '3.8e+04', '1.23e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.00479+0.00176j   |E|/sqrt(T) at end     0.86;  RMS|E| over blocks ['33.8', '87', '174', '344', '775']
+   corrected, A=1 : E(T_end)/(T/2pi) = -1.08544+0.00176j   |E|/sqrt(T) at end   183.84;  RMS|E| over blocks ['744', '2.93e+03', '1.1e+04', '3.91e+04', '1.34e+05']
+   free fit of leftover (corrected): dC0 = +0.0581-0.0003j +- 0.4127, dK1 = -0.0876-0.0022j +- 0.6665, dK2 = -0.0814+0.0078j +- 0.6665   chi2/dof 0.10
+   for scale: A-factor effect on C0 = 0.8318, on K = ['0.4740', '0.4740']
+
+shifts [(0.2+0.5j), (0.2-0.5j)]:  C0 = -0.88860+0.00000j   K = [(-0.37748+0.59374j), (-0.37748-0.59374j)]
+   printed        : E(T_end)/(T/2pi) = -0.99985-0.00092j   |E|/sqrt(T) at end   169.34;  RMS|E| over blocks ['1.19e+03', '3.71e+03', '1.18e+04', '3.8e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.00015-0.00092j   |E|/sqrt(T) at end     0.16;  RMS|E| over blocks ['24.4', '56.8', '73.8', '116', '229']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.57560-0.00092j   |E|/sqrt(T) at end    97.49;  RMS|E| over blocks ['799', '2.6e+03', '8.05e+03', '2.42e+04', '7.26e+04']
+   free fit of leftover (corrected): dC0 = +0.0047-0.0046j +- 0.0890, dK1 = -0.0039-0.0234j +- 0.4985, dK2 = +0.0369+0.0094j +- 0.4985   chi2/dof 0.05
+   for scale: A-factor effect on C0 = 0.5711, on K = ['0.3566', '0.3566']
+
+shifts [(-0.1+0.4j), (-0.1-0.4j)]:  C0 = +0.84868+0.00000j   K = [(0.58295+0.73765j), (0.58295-0.73765j)]
+   printed        : E(T_end)/(T/2pi) = -0.73749+0.11139j   |E|/sqrt(T) at end   126.33;  RMS|E| over blocks ['1.16e+03', '3.83e+03', '1.36e+04', '3.99e+04', '9.74e+04']
+   corrected      : E(T_end)/(T/2pi) = +0.26251+0.11139j   |E|/sqrt(T) at end    48.30;  RMS|E| over blocks ['337', '1.25e+03', '3.62e+03', '7.93e+03', '3.22e+04']
+   corrected, A=1 : E(T_end)/(T/2pi) = -2.85102+0.11139j   |E|/sqrt(T) at end   483.25;  RMS|E| over blocks ['3.41e+03', '1.38e+04', '5.14e+04', '1.6e+05', '3.95e+05']
+   free fit of leftover (corrected): dC0 = +0.6802+0.1042j +- 1.8759, dK1 = -0.1538-0.0678j +- 0.4653, dK2 = -0.1411+0.0112j +- 0.4653   chi2/dof 0.44
+   for scale: A-factor effect on C0 = 1.5030, on K = ['0.6250', '0.6250']
+
+shifts [(0.15+1j), 0.1]:  C0 = -9.22325+1.38221j   K = [(-0.08651-0.00068j), (-9.09059+1.37762j)]
+   printed        : E(T_end)/(T/2pi) = -0.99958-0.00356j   |E|/sqrt(T) at end   169.30;  RMS|E| over blocks ['1.19e+03', '3.69e+03', '1.18e+04', '3.8e+04', '1.24e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.00042-0.00356j   |E|/sqrt(T) at end     0.61;  RMS|E| over blocks ['13.7', '36', '61.5', '105', '343']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.12704+0.35838j   |E|/sqrt(T) at end    64.40;  RMS|E| over blocks ['315', '1.03e+03', '3.53e+03', '1.27e+04', '4.62e+04']
+   free fit of leftover (corrected): dC0 = +0.0075-0.0218j +- 0.1465, dK1 = -0.0041+0.0038j +- 0.1007, dK2 = +0.0232-0.0540j +- 0.4111   chi2/dof 0.11
+   for scale: A-factor effect on C0 = 0.5837, on K = ['0.0877', '0.6379']
+
+shifts [0.1, 0.15, 0.2]:  C0 = -22.76987+0.00000j   K = [(-68.41205+0j), (65.90593+0j), (-20.27119+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.98866+0.00172j   |E|/sqrt(T) at end   167.45;  RMS|E| over blocks ['1.19e+03', '3.69e+03', '1.18e+04', '3.83e+04', '1.23e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.01134+0.00172j   |E|/sqrt(T) at end     1.94;  RMS|E| over blocks ['19.2', '63.4', '194', '513', '1.68e+03']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.50889+0.00172j   |E|/sqrt(T) at end    86.19;  RMS|E| over blocks ['159', '755', '3.5e+03', '1.5e+04', '5.98e+04']
+   free fit of leftover (corrected): dC0 = -2.8221-1.4023j +- 13.2628, dK1 = -48.2993-23.0141j +- 200.5720, dK2 = +107.4578+50.2261j +- 422.1734, dK3 = -66.7325-30.5958j +- 248.9871   chi2/dof 0.41
+   for scale: A-factor effect on C0 = 2.7540, on K = ['17.7720', '24.6945', '9.6844']
+
+shifts [0.15, 0.2, 0.25]:  C0 = -16.39855+0.00000j   K = [(-77.65124+0j), (93.57746+0j), (-32.33497+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.98972+0.00163j   |E|/sqrt(T) at end   167.63;  RMS|E| over blocks ['1.19e+03', '3.69e+03', '1.18e+04', '3.83e+04', '1.23e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.01028+0.00163j   |E|/sqrt(T) at end     1.76;  RMS|E| over blocks ['27.2', '81.9', '229', '582', '1.61e+03']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.77784+0.00163j   |E|/sqrt(T) at end   131.74;  RMS|E| over blocks ['285', '1.29e+03', '5.71e+03', '2.36e+04', '9.22e+04']
+   free fit of leftover (corrected): dC0 = -1.5127-0.7012j +- 7.4922, dK1 = -71.1568-31.3851j +- 301.5798, dK2 = +176.4726+76.5878j +- 714.1934, dK3 = -115.9633-49.4789j +- 449.3360   chi2/dof 0.32
+   for scale: A-factor effect on C0 = 2.3571, on K = ['25.9305', '40.3564', '16.7940']
+
+shifts [-0.1, -0.15, -0.2]:  C0 = +15.26913+0.00000j   K = [(31.34867+0j), (-19.6966+0j), (3.76904+0j)]
+   printed        : E(T_end)/(T/2pi) = -8.75131-1.83137j   |E|/sqrt(T) at end  1514.32;  RMS|E| over blocks ['1.72e+03', '6.55e+03', '2.14e+04', '6.41e+04', '1e+06']
+   corrected      : E(T_end)/(T/2pi) = -7.75131-1.83137j   |E|/sqrt(T) at end  1348.99;  RMS|E| over blocks ['767', '4.31e+03', '2.51e+04', '7.48e+04', '8.85e+05']
+   corrected, A=1 : E(T_end)/(T/2pi) = +4.97981-1.83137j   |E|/sqrt(T) at end   898.66;  RMS|E| over blocks ['1.18e+03', '7.76e+03', '6.44e+04', '3.05e+05', '6.43e+05']
+   free fit of leftover (corrected): dC0 = +150.8744-4.5384j +- 800.8301, dK1 = +519.2697+47.5984j +- 2004.0906, dK2 = -508.2444-66.7157j +- 1716.7035, dK3 = +137.6596+22.2093j +- 412.0743   chi2/dof 0.88
+   for scale: A-factor effect on C0 = 8.2175, on K = ['40.2776', '49.6167', '17.4041']
+
+shifts [(0.1+0.3j), (0.1-0.3j), 0.2]:  C0 = -7.96047-0.00000j   K = [(-0.75294-0.68941j), (-0.75294+0.68941j), (-6.46288+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.94038-0.00668j   |E|/sqrt(T) at end   159.28;  RMS|E| over blocks ['1.15e+03', '3.62e+03', '1.22e+04', '3.98e+04', '1.17e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.05962-0.00668j   |E|/sqrt(T) at end    10.16;  RMS|E| over blocks ['118', '371', '1.14e+03', '2.71e+03', '8.98e+03']
+   corrected, A=1 : E(T_end)/(T/2pi) = -2.22074-0.00668j   |E|/sqrt(T) at end   376.13;  RMS|E| over blocks ['948', '4.24e+03', '1.85e+04', '7.36e+04', '2.67e+05']
+   free fit of leftover (corrected): dC0 = -2.7935-1.3415j +- 9.9536, dK1 = -0.9944+3.2166j +- 9.2297, dK2 = +1.5790-2.6437j +- 9.2297, dK3 = -21.3286-9.2131j +- 63.3283   chi2/dof 0.42
+   for scale: A-factor effect on C0 = 2.6116, on K = ['0.8868', '0.8868', '2.9340']
+
+shifts [0.25, 0.1, -0.1]:  C0 = -5.86466+0.00000j   K = [(1.39996+0j), (-10.28782+0j), (3.0418+0j)]
+   printed        : E(T_end)/(T/2pi) = -1.04546-0.00985j   |E|/sqrt(T) at end   177.08;  RMS|E| over blocks ['1.21e+03', '3.75e+03', '1.16e+04', '3.7e+04', '1.29e+05']
+   corrected      : E(T_end)/(T/2pi) = -0.04546-0.00985j   |E|/sqrt(T) at end     7.88;  RMS|E| over blocks ['37.4', '145', '511', '1.46e+03', '6.19e+03']
+   corrected, A=1 : E(T_end)/(T/2pi) = +0.98931-0.00985j   |E|/sqrt(T) at end   167.57;  RMS|E| over blocks ['225', '1.15e+03', '5.92e+03', '2.73e+04', '1.14e+05']
+   free fit of leftover (corrected): dC0 = -6.3803-3.8349j +- 34.7010, dK1 = +16.9837+8.7890j +- 62.4186, dK2 = -15.8190-8.8937j +- 71.7810, dK3 = -0.7187-0.4750j +- 4.9172   chi2/dof 0.54
+   for scale: A-factor effect on C0 = 3.5535, on K = ['0.9149', '3.2819', '1.1676']
+
+shifts [0.1, 0.15, 0.2, 0.25]:  C0 = -29.74542+0.00000j   K = [(-146.98746+0j), (234.76009+0j), (-157.38908+0j), (39.87662+0j)]
+   printed        : E(T_end)/(T/2pi) = -0.89945-0.02262j   |E|/sqrt(T) at end   152.39;  RMS|E| over blocks ['1.17e+03', '3.58e+03', '1.22e+04', '3.98e+04', '1.12e+05']
+   corrected      : E(T_end)/(T/2pi) = +0.10055-0.02262j   |E|/sqrt(T) at end    17.45;  RMS|E| over blocks ['53.6', '253', '1.19e+03', '2.55e+03', '1.39e+04']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.51767-0.02262j   |E|/sqrt(T) at end    87.76;  RMS|E| over blocks ['116', '604', '3.97e+03', '1.79e+04', '6e+04']
+   free fit of leftover (corrected): dC0 = -53.8674-144.6374j +- 376.2500, dK1 = -1424.3835-3587.2104j +- 9343.2184, dK2 = +4559.6146+11229.6132j +- 29324.9288, dK3 = -5421.0083-13128.0828j +- 34421.2434, dK4 = +2270.8974+5434.5774j +- 14327.1267   chi2/dof 0.84
+   for scale: A-factor effect on C0 = 6.2629, on K = ['67.0376', '139.8331', '109.9723', '30.9194']
+
+shifts [(0.1+0.3j), (0.1-0.3j), (0.2+0.5j), (0.2-0.5j)]:  C0 = -6.11619+0.00000j   K = [(-3.80208-0.45835j), (-3.80208+0.45835j), (0.71581+0.86674j), (0.71581-0.86674j)]
+   printed        : E(T_end)/(T/2pi) = -0.42484-0.46895j   |E|/sqrt(T) at end   107.17;  RMS|E| over blocks ['966', '3.17e+03', '2.19e+04', '5.99e+04', '8.68e+04']
+   corrected      : E(T_end)/(T/2pi) = +0.57516-0.46895j   |E|/sqrt(T) at end   125.69;  RMS|E| over blocks ['1.07e+03', '4.05e+03', '1.7e+04', '2.88e+04', '1.02e+05']
+   corrected, A=1 : E(T_end)/(T/2pi) = -6.46468-0.46895j   |E|/sqrt(T) at end  1097.80;  RMS|E| over blocks ['2.87e+03', '1.28e+04', '6.67e+04', '2.56e+05', '7.89e+05']
+   free fit of leftover (corrected): dC0 = -55.7387-23.8902j +- 108.5823, dK1 = +119.6041+82.9885j +- 248.4349, dK2 = +129.7428+21.2248j +- 248.4349, dK3 = +130.8808-76.2538j +- 246.2410, dK4 = +35.1881+121.5340j +- 246.2410   chi2/dof 0.78
+   for scale: A-factor effect on C0 = 4.9081, on K = ['4.0780', '4.0780', '1.4224', '1.4224']
+
+shifts [-0.1, -0.15, 0.2, 0.25]:  C0 = -0.50750+0.00000j   K = [(4.94625+0j), (-0.52381-0j), (-13.84026+0j), (9.00345+0j)]
+   printed        : E(T_end)/(T/2pi) = +1.84160-0.39734j   |E|/sqrt(T) at end   319.09;  RMS|E| over blocks ['997', '3.02e+03', '2.15e+04', '6.34e+04', '2.41e+05']
+   corrected      : E(T_end)/(T/2pi) = +2.84160-0.39734j   |E|/sqrt(T) at end   485.96;  RMS|E| over blocks ['379', '2.3e+03', '1.45e+04', '3.21e+04', '3.47e+05']
+   corrected, A=1 : E(T_end)/(T/2pi) = -0.08081-0.39734j   |E|/sqrt(T) at end    68.68;  RMS|E| over blocks ['313', '1.95e+03', '2.17e+04', '8.62e+04', '1.47e+05']
+   free fit of leftover (corrected): dC0 = +530.9448-2422.2058j +- 3794.9642, dK1 = +375.2909-1386.2836j +- 2218.2848, dK2 = -131.4285+436.3101j +- 706.5350, dK3 = +1535.7881-10289.1679j +- 15682.8962, dK4 = -1313.8755+9550.6319j +- 14502.2181   chi2/dof 0.98
+   for scale: A-factor effect on C0 = 10.4522, on K = ['12.8962', '6.0961', '11.6268', '8.0677']
