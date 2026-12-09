@@ -9,7 +9,8 @@ and those solvable approximately, each form a tensor category: the continuous re
 the Bohr compactification of Γ. We
 prove that every qubit instance in which two of the generators commute or anticommute has exact ring data, built from a
 4-qubit stabilizer code (Theorem 7). This leaves "three-cut" qubit instances, for which the optimiser does not reach
-zero; that does not show that they are unsolvable.
+zero; that does not show that they are unsolvable. We also prove that no linear or Clifford staircase (for example
+a stabilizer code with Clifford gates) can produce a three-cut instance on a 2-dimensional piece (Proposition 8).
 
 ## Introduction
 
@@ -36,6 +37,9 @@ This G♯ is Lorenz–Barrett's Fig. 34, one of their six open 4 × 4 relations:
   with qubit sites. The ring data are explicit: in the main case, a 4-qubit stabilizer code, Pauli bond gates, and
   one gate made from x. The relations of Γ turn out to be exactly what the construction needs. This includes
   non-Clifford and non-monomial instances (image 2T), checked in exact arithmetic.
+* *Three-cut qubit instances* (§7). Linear staircases have no three-cut 2-dimensional subquotient (Proposition 8,
+  proved). Linear staircases include the one-excitation sectors of staircases and the Pauli action of Clifford
+  staircases. So the stabilizer-code route of Theorem 7 cannot be pushed to three-cut instances.
 * *Numerics* (§7). For three-cut qubit instances the optimiser never reached zero. But it also gets stuck from
   random starts on a control instance for which ring data of cost 9.8e-14 are known, so this does not show
   unsolvability.
@@ -51,7 +55,8 @@ general.
 gates, not Lorenz–Barrett's routed/extended form. The propositions, corollary and lemma of §§1–5 are proved; the
 necessity of the ring form is a sketch (§2), and the facts about particular instances in §§1, 4 and 5 are computed
 numerically, as marked. Theorem 7 (§6) is proved, its identities are checked symbolically by `twocut.py`, and it was refereed
-separately by Gemini 4 Neon ([`review-neon/theorem7.md`](review-neon/theorem7.md)). The rest
+separately by Gemini 4 Neon ([`review-neon/theorem7.md`](review-neon/theorem7.md)). Proposition 8 (§7) was proved by
+Gemini 4 Neon and checked by Claude and by `linstair.py`. The rest
 of §§6–7 is numerical (floating point, not certified; §6 gives the residual bound) except where marked "(proved)". Notation follows Part I, §0, except that here σ is a representation and Γ a group (in Part I they
 are a permutation and an isometry). Scripts are in [`scripts/`](scripts/), data in [`data/`](data/).
 
@@ -369,7 +374,7 @@ What the table shows:
 √(24c) in Frobenius norm, about 3e-7 here, and by Prop. 2 its circuit is within about 3e-6 of U_σ in diamond norm. A
 proof would need a certification step (for example a Newton–Kantorovich argument), which we have not done.
 
-## 7. Three-cut qubit instances: numerics only
+## 7. Three-cut qubit instances
 
 For qubit instances where no pair of x, y, z commutes or anticommutes, the optimiser never reached zero:
 
@@ -404,15 +409,70 @@ For qubit instances where no pair of x, y, z commutes or anticommutes, the optim
 commutators first appear in dimension 4. So this family contains no three-cut qubit instance. This is weak evidence
 only, since the family is very special.
 
+### Linear and Clifford staircases cannot be three-cut (Proposition 8, proved)
+
+A *linear staircase* replaces the tensor product of sites by a direct sum. Take W = W_1 ⊕ … ⊕ W_6 over a field F,
+invertible gates on W_a ⊕ W_b with the bonds of §2, and L(x) = φ2⁻¹τ1, L(y) = φ3⁻¹τ2, L(z) = φ1⁻¹τ3. The relations
+of Γ hold for the same reason as in §3. Linear staircases arise in two ways.
+* *Over C, with unitary gates:* the one-excitation sector of an ordinary staircase. Give site s the space C ⊕ W_s and
+  let each gate fix the vacuum, act on the one-excitation space W_a ⊕ W_b, and act as the identity on the rest. The
+  one-excitation subspace ⊕ W_s is invariant, so these representations lie in R_ex.
+* *Over a finite field F_q:* the linear gates permute the basis of C[W_1] ⊗ … ⊗ C[W_6]. So they are staircase
+  representations with finite image L(Γ), and by Prop. 5 every representation of L(Γ), pulled back to Γ, is in R_ex.
+  The action of a staircase of Clifford gates on Pauli operators modulo phases is a linear staircase over F_p. The
+  logical action of a stabilizer or subsystem code on one logical qudit is a 2-dimensional subquotient of it.
+
+**Proposition 8.** In every 2-dimensional subquotient of a linear staircase, over any field and with any sites, two of
+x, y, z act by commuting matrices. In particular no such subquotient is three-cut.
+
+*Proof* (found by Gemini 4 Neon; checked by us and by `linstair.py`). Put A = L(x) − 1, B = L(y) − 1, C = L(z) − 1
+and A′ = L(x)⁻¹ − 1, B′, C′ likewise.
+* *Supports.* A and A′ vanish on W_3 ⊕ W_4 ⊕ W_5 and map into W_6 ⊕ W_1 ⊕ W_2. Moreover A(W_2) ⊆ W_1 ⊕ W_2, since τ1
+  fixes W_2, and A′(W_6) ⊆ W_6 ⊕ W_1, since φ2 fixes W_6. The same holds for B and C after shifting sites.
+* *Identities.* Chasing subspaces, e.g. BAC(W) ⊆ BA(W_2) ⊆ B(W_1 ⊕ W_2) = 0, gives
+
+    BAC = ACB = CBA = 0 and CA′B = BC′A = AB′C = 0
+
+  on W, hence on every subquotient. Let a, b, c, a′, b′, c′ be the induced 2 × 2 matrices.
+* *Rank cases.* The set of identities is invariant under x → z → y → x.
+  * If one of a, b, c is 0, that generator acts trivially.
+  * If two are invertible, one of the first three identities forces the third to be 0.
+  * Suppose a is invertible and b, c have rank 1. Then acb = 0 gives cb = 0, and bc′a = 0 gives bc′ = 0. For a 2 × 2
+    matrix M with rank(M − 1) = 1, Cayley–Hamilton gives M⁻¹ − 1 = −(det M)⁻¹(M − 1). So c′ is a multiple of c,
+    hence bc = cb = 0, and y, z commute.
+  * Suppose a, b, c all have rank 1. Then a′, b′, c′ are multiples of a, b, c, so all six products of a, b, c in
+    distinct orders vanish. Write a = u_x α_xᵀ, and so on, and put p_ij = α_iᵀu_j. Every ordering (i, j, l) gives
+    p_ij p_jl = 0. So two of p_yx, p_xz, p_zy vanish, and two of p_xy, p_yz, p_zx. Some pair then has
+    p_ij = p_ji = 0, and those two generators commute. ∎
+
+`linstair.py` checks the six identities exactly over F_7 for random gates with 1, 2 and 3 dimensions per site. It
+checks the 2 × 2 step exhaustively over GL(2,3) and SL(2,5), and with `--full` over GL(2,5) (480³ triples).
+
+So the natural generalisations of Theorem 7 cannot reach three-cut instances:
+* no Clifford staircase acts three-cut on a logical qudit;
+* the one-excitation sector of a staircase has no three-cut 2-dimensional piece.
+
+A construction must use several excitations, that is, genuine tensor-product structure. Proposition 8 does not rule
+out a finite L(Γ) mapping onto 2I in some other way, through a larger subquotient. Every subquotient satisfies the six
+identities, though, and numerically no symmetric power Sym^j σ (j ≤ 5) of `fg_icosa_11`, `fg_icosa_5` or `fg_octa_1`
+satisfies them under any character twist.
+
 ### Remarks: refuted working conjectures
 
-We record three working conjectures that we refuted, so that nobody repeats them.
+We record four working conjectures that we refuted, so that nobody repeats them.
 1. *Only monomial instances are exactly solvable.* Refuted (proved) by the non-monomial 2T instances of §6
    (Theorem 7).
 2. *R_ex is the class of representations that kill triple commutators.* Refuted (proved) in §6: ρ_g ∈ R_ex for every
    g, and a random ρ_g has ‖[[ξ1, ξ2], ξ3] − 1‖ ≈ 8.
 3. *The optimiser's floors are identical for d = 2…6* (our working notes). This rested on too few restarts and is false
    for pt0 (above).
+4. *With qubit sites, the arc constraints of §5 force the axes to be pairwise orthogonal or parallel* (our working
+   notes). The numerics pointed this way at 30°, 80° and 89°, but the claim is false.
+   * Gemini 4 Neon found exact qubit data meeting all six arc constraints with axes at 90°, 90° and 60°: a Bell pair
+     on sites 1, 3 times the 2-dimensional space of 4-qubit singlets on sites 2, 4, 5, 6.
+   * `arc60.py` checks it.
+   * So at d = 2 too, any obstruction for three-cut instances lies in the staircase factorisation and not in the arc
+     constraints alone.
 
 ## 8. The open question
 
@@ -428,7 +488,8 @@ By Proposition 5, a proof of R_ex-membership amounts to exhibiting a staircase c
 right quotient (2I for `fg_icosa_11`). By Theorem 7, three-cut instances are the only qubit instances whose exact
 solvability is open. The construction of Theorem 7 does not extend directly: in its code the y and z conditions can
 only apply logical Paulis, and a three-cut instance needs a non-Pauli action on at least two of the three
-conditions.
+conditions. By Proposition 8, swapping in other stabilizer codes or Clifford gates does not help either: a logical
+qudit of a Clifford staircase is never three-cut.
 
 ## Appendix: the group behind the ring
 

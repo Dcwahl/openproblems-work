@@ -64,10 +64,18 @@ Through the thesis's Cor. 4.23, Conjecture 4.13 needs it for an extra input e an
    * For instances where no pair commutes or anticommutes ("three-cut"), the optimiser never reached zero, at site
      dimensions 2–4. A control instance with known ring data of cost about 1e-13 also gets stuck from random starts. So **these numbers do not show
      that three-cut instances are unsolvable.** For qubits they are now the only open case.
+   * **Proved: linear and Clifford staircases never give a three-cut 2-dimensional piece** (Proposition 8, found by
+     Gemini 4 Neon). In a "linear" staircase the sites are combined by a direct sum. Examples are the one-excitation
+     sector of a staircase and the action of a Clifford staircase on Pauli operators. In every 2-dimensional
+     subquotient of a linear staircase, two of x, y, z commute. So stabilizer codes with Clifford gates, the natural
+     extension of Theorem 7, cannot reach three-cut instances. [`scripts/linstair.py`](scripts/linstair.py) checks the
+     key identities exactly and the 2 × 2 step exhaustively over GL(2,3), SL(2,5) and GL(2,5).
 5. **Conjectures we made along the way and refuted ourselves:**
    * "exact iff monomial" (refuted; proved by Theorem 7);
    * "solvable iff all triple commutators of the ξ's vanish" (refuted rigorously);
-   * "the optimiser's floors do not depend on the site dimension" (refuted numerically).
+   * "the optimiser's floors do not depend on the site dimension" (refuted numerically);
+   * "with qubit sites the arc constraints force orthogonal or parallel axes" (refuted by an exact example at 60°,
+     [`scripts/arc60.py`](scripts/arc60.py)).
 
    They are recorded in crown.md §7 (Remarks) so that nobody repeats them.
 
@@ -95,6 +103,9 @@ its result and fails loudly otherwise. Dependencies: numpy, scipy, sympy; the op
 | Exact ring solutions | `python check_ring.py ../data/instances/X.npy ../data/solutions/ring8_best_X_d2_n1.npy 2 1e-12` | cost ≤ 5e-14 |
 | Tensor-product solution (K = 4) | `python check_ring.py --tensor …` (see the workflow) | cost ~1e-13 |
 | Staircase representations with non-trivial triple commutators | `python circrep.py 2 0` | ‖[[ξ1, ξ2], ξ3] − 1‖ ≈ 8 |
+| Theorem 7 (two-cut qubit instances) | `python twocut.py` | `all checks passed` (~1 s) |
+| Proposition 8 (linear and Clifford staircases) | `python linstair.py` (`--full` adds GL(2,5), ~2 min) | `all checks passed` (~6 s) |
+| Arc constraints met at a 60° axis angle (qubit sites) | `python arc60.py` | `all checks passed` |
 | Three-cut configuration from a Weyl code | `python hexweyl2.py 3` (or `5`, ~45 s) | one exact configuration |
 | Optimiser (not in CI) | `python ring8.py ../data/instances/X.npy d 1 restarts seed none maxiter` | see crown.md §7 |
 
