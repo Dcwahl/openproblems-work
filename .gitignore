@@ -10,3 +10,5 @@ hit-problem/scan/f*/
 hit-problem/fast/build/
 hit-problem/fast/inv/
 hit-problem/cloud-results/
+causal-decompositions/scripts/Ut.npy
+causal-decompositions/scripts/hexweyl2_n3_*.npy
