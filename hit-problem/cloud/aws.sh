@@ -4,6 +4,7 @@
 #   quota                 the account's vCPU limits for R-type (memory) instances, on-demand and spot
 #   price [TYPE]          current spot prices of TYPE (default r7i.8xlarge) in each zone, and the on-demand price
 #   launch                start the instance; it sets itself up and runs the queue (see the settings below)
+#   userdata              print the first-boot script (to paste into the console's "User data" box instead of launch)
 #   status                one screen from the instance: memory, each degree's stage and progress, results
 #   log N                 the last lines of degree N's log
 #   ssh                   a shell on the instance
@@ -31,8 +32,17 @@ ip() { state IP; }
 SSH() { ssh -i "$KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 "ubuntu@$(ip)" "$@"; }
 need_instance() { [ -n "$(state ID)" ] || { echo "no instance (run: cloud/aws.sh launch)"; exit 1; }; }
 
+userdata() {   # the first-boot script: settings, then user-data.sh
+  local commit=${COMMIT:-$(git ls-remote https://github.com/Dcwahl/openproblems-work.git refs/heads/main | cut -f1)}
+  echo '#!/bin/bash'; echo "cat > /etc/hitscan.env <<'ENV'"
+  printf 'QUEUE="%s"\nJOBS=%s\nTHREADS=%s\nBUDGET_MB=%s\nCKPT_EVERY=%s\nPROGRESS=600\nAUTO_STOP=%s\nCOMMIT=%s\n' \
+    "$QUEUE" "$JOBS" "${THREADS:-auto}" "$BUDGET_MB" "$CKPT_EVERY" "$AUTO_STOP" "$commit"
+  echo ENV; cat "$HERE/user-data.sh"
+}
+
 cmd=${1:-help}; shift || true
 case $cmd in
+userdata) userdata ;;
 login) command aws sso login --profile "$PROFILE" ;;
 quota)
   for q in L-1216C47A:on-demand L-34B43A08:spot; do
@@ -61,13 +71,7 @@ launch)
   fi
   AMI=$(aws ssm get-parameter --name /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id --query Parameter.Value --output text)
   NCPU=$(aws ec2 describe-instance-types --instance-types "$TYPE" --query 'InstanceTypes[0].VCpuInfo.DefaultVCpus' --output text)
-  THREADS=${THREADS:-auto}
-  COMMIT=${COMMIT:-$(git -C "$HERE" ls-remote https://github.com/Dcwahl/openproblems-work.git refs/heads/main | cut -f1)}
-  UD=$CONF/user-data.sh
-  { echo '#!/bin/bash'; echo "cat > /etc/hitscan.env <<'ENV'"
-    printf 'QUEUE="%s"\nJOBS=%s\nTHREADS=%s\nBUDGET_MB=%s\nCKPT_EVERY=%s\nPROGRESS=600\nAUTO_STOP=%s\nCOMMIT=%s\n' \
-      "$QUEUE" "$JOBS" "$THREADS" "$BUDGET_MB" "$CKPT_EVERY" "$AUTO_STOP" "$COMMIT"
-    echo ENV; cat "$HERE/user-data.sh"; } > "$UD"
+  UD=$CONF/user-data.sh; userdata > "$UD"
   MKT=(); [ "$MARKET" = spot ] && MKT=(--instance-market-options 'MarketType=spot,SpotOptions={SpotInstanceType=persistent,InstanceInterruptionBehavior=stop}')
   echo "launching $TYPE ($NCPU vCPU, $MARKET), disk $DISK_GB GB, queue [$QUEUE], $JOBS jobs x $THREADS threads, commit ${COMMIT:0:7}"
   ID=$(aws ec2 run-instances --image-id "$AMI" --instance-type "$TYPE" --key-name $NAME --security-group-ids "$SG" \
@@ -134,5 +138,5 @@ terminate)
   aws ec2 terminate-instances --instance-ids "$ID" >/dev/null; aws ec2 wait instance-terminated --instance-ids "$ID"
   [ -n "$ALLOC" ] && aws ec2 release-address --allocation-id "$ALLOC"
   mv "$CONF/state" "$CONF/state.terminated.$(date +%s)"; echo "terminated" ;;
-*) sed -n '2,22p' "$0" ;;
+*) sed -n '2,23p' "$0" ;;
 esac
