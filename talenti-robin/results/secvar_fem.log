@@ -1,0 +1,18 @@
+N=3 beta=1 eps=0.02 r=0.30  FEM -1.02860  formula E(r) -1.03556
+N=3 beta=1 eps=0.02 r=0.60  FEM -0.96865  formula E(r) -0.97556
+N=3 beta=1 eps=0.02 r=0.85  FEM -0.88817  formula E(r) -0.89500
+N=3 beta=1 eps=0.02 max psi   FEM -1.04873  formula c0   -1.05556
+N=3 beta=1 eps=0.04 r=0.30  FEM -1.02093  formula E(r) -1.03556
+N=3 beta=1 eps=0.04 r=0.60  FEM -0.96063  formula E(r) -0.97556
+N=3 beta=1 eps=0.04 r=0.85  FEM -0.87994  formula E(r) -0.89500
+N=3 beta=1 eps=0.04 max psi   FEM -1.04112  formula c0   -1.05556
+largest relative deviation 0.017
+N=5 beta=0.5 eps=0.02 r=0.30  FEM -1.40208  formula E(r) -1.40380
+N=5 beta=0.5 eps=0.02 r=0.60  FEM -1.35278  formula E(r) -1.35520
+N=5 beta=0.5 eps=0.02 r=0.85  FEM -1.28668  formula E(r) -1.28995
+N=5 beta=0.5 eps=0.02 max psi   FEM -1.41866  formula c0   -1.42000
+N=5 beta=0.5 eps=0.04 r=0.30  FEM -1.39277  formula E(r) -1.40380
+N=5 beta=0.5 eps=0.04 r=0.60  FEM -1.34208  formula E(r) -1.35520
+N=5 beta=0.5 eps=0.04 r=0.85  FEM -1.27438  formula E(r) -1.28995
+N=5 beta=0.5 eps=0.04 max psi   FEM -1.40976  formula c0   -1.42000
+largest relative deviation 0.012

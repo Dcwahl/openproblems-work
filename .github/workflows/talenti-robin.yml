@@ -1,0 +1,20 @@
+name: Talenti-Robin checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: talenti-robin/scripts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install numpy, scipy, scikit-fem, sympy
+        run: pip install numpy==2.5.5 scipy==1.18.1 scikit-fem==12.0.2 sympy==1.14.0
+      - name: Duality, second variation (symbolic and FEM), relaxed profiles, exact cases, search slice
+        run: python verify.py

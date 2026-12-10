@@ -1,0 +1,6 @@
+N= 2 shells: max(mu_O/mu_B - 1) = -1.13e-03, max(H_O/H_B - 1) = -7.03e-02 | two balls: +2.22e-16, -1.39e-02
+N= 3 shells: max(mu_O/mu_B - 1) = -1.30e-04, max(H_O/H_B - 1) = -9.91e-04 | two balls: +2.22e-16, -1.24e-03
+N= 4 shells: max(mu_O/mu_B - 1) = -1.95e-06, max(H_O/H_B - 1) = -1.21e-05 | two balls: +2.22e-16, -1.16e-04
+N= 6 shells: max(mu_O/mu_B - 1) = -3.14e-10, max(H_O/H_B - 1) = -1.62e-09 | two balls: +2.22e-16, -1.07e-06
+N=10 shells: max(mu_O/mu_B - 1) = +1.33e-11, max(H_O/H_B - 1) = +3.37e-13 | two balls: +4.44e-16, -1.00e-10
+ok: pointwise comparison and Proposition 1 condition hold in all exact cases tested

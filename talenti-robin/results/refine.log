@@ -1,0 +1,46 @@
+flagged at n = 40: 15 of 1456 runs: [(4, 'spheroid0.8', 30.0), (4, 'spheroid1.25', 30.0), (6, 'spheroid0.8', 16.87023975571047), (6, 'spheroid0.8', 30.0), (6, 'spheroid1.25', 16.87023975571047), (6, 'spheroid1.25', 30.0), (10, 'pear0.3', 16.87023975571047), (10, 'pear0.3', 30.0), (10, 'spheroid0.8', 9.486832980505136), (10, 'spheroid0.8', 16.87023975571047), (10, 'spheroid0.8', 30.0), (10, 'spheroid1.25', 9.486832980505136), (10, 'spheroid1.25', 16.87023975571047), (10, 'spheroid1.25', 30.0), (10, 'spheroid1.7', 30.0)]
+N= 4 spheroid0.8 beta=30 n= 40  shape point +1.73e-03 (sigma/V 0.985)  | exact ball on same mesh: point +4.82e-02
+N= 4 spheroid0.8 beta=30 n= 80  shape point -6.98e-03 (sigma/V 0.978)  | exact ball on same mesh: point +2.00e-02
+N= 4 spheroid0.8 beta=30 n=140  shape point -1.11e-02 (sigma/V 0.973)  | exact ball on same mesh: point +1.52e-02
+N= 4 spheroid1.25 beta=30 n= 40  shape point +6.93e-03 (sigma/V 0.978)  | exact ball on same mesh: point +4.82e-02
+N= 4 spheroid1.25 beta=30 n= 80  shape point -3.80e-03 (sigma/V 0.985)  | exact ball on same mesh: point +2.00e-02
+N= 4 spheroid1.25 beta=30 n=140  shape point -8.10e-03 (sigma/V 0.978)  | exact ball on same mesh: point +1.52e-02
+N= 6 spheroid0.8 beta=16.9 n= 40  shape point +7.55e-04 (sigma/V 0.980)  | exact ball on same mesh: point +3.17e-02
+N= 6 spheroid0.8 beta=16.9 n= 80  shape point -5.85e-03 (sigma/V 0.968)  | exact ball on same mesh: point +1.66e-02
+N= 6 spheroid0.8 beta=16.9 n=140  shape point -7.77e-03 (sigma/V 0.945)  | exact ball on same mesh: point +8.69e-03
+N= 6 spheroid0.8 beta=30 n= 40  shape point +1.90e-02 (sigma/V 0.978)  | exact ball on same mesh: point +5.35e-02
+N= 6 spheroid0.8 beta=30 n= 80  shape point -3.04e-03 (sigma/V 0.963)  | exact ball on same mesh: point +2.88e-02
+N= 6 spheroid0.8 beta=30 n=140  shape point -7.47e-03 (sigma/V 0.940)  | exact ball on same mesh: point +1.52e-02
+N= 6 spheroid1.25 beta=16.9 n= 40  shape point +3.08e-03 (sigma/V 0.965)  | exact ball on same mesh: point +3.17e-02
+N= 6 spheroid1.25 beta=16.9 n= 80  shape point -3.51e-03 (sigma/V 0.975)  | exact ball on same mesh: point +1.66e-02
+N= 6 spheroid1.25 beta=16.9 n=140  shape point -5.19e-03 (sigma/V 0.982)  | exact ball on same mesh: point +8.69e-03
+N= 6 spheroid1.25 beta=30 n= 40  shape point +1.63e-02 (sigma/V 0.970)  | exact ball on same mesh: point +5.35e-02
+N= 6 spheroid1.25 beta=30 n= 80  shape point +1.10e-03 (sigma/V 0.980)  | exact ball on same mesh: point +2.88e-02
+N= 6 spheroid1.25 beta=30 n=140  shape point -4.07e-03 (sigma/V 0.985)  | exact ball on same mesh: point +1.52e-02
+N=10 pear0.3 beta=16.9 n= 40  shape point +2.43e-03 (sigma/V 0.965)  | exact ball on same mesh: point +3.39e-02
+N=10 pear0.3 beta=16.9 n= 80  shape point -8.83e-03 (sigma/V 0.873)  | exact ball on same mesh: point +1.79e-02
+N=10 pear0.3 beta=16.9 n=140  shape point -1.14e-02 (sigma/V 0.905)  | exact ball on same mesh: point +9.10e-03
+N=10 pear0.3 beta=30 n= 40  shape point +1.85e-02 (sigma/V 0.960)  | exact ball on same mesh: point +5.74e-02
+N=10 pear0.3 beta=30 n= 80  shape point -4.56e-03 (sigma/V 0.983)  | exact ball on same mesh: point +3.10e-02
+N=10 pear0.3 beta=30 n=140  shape point -9.29e-03 (sigma/V 0.925)  | exact ball on same mesh: point +1.51e-02
+N=10 spheroid0.8 beta=9.49 n= 40  shape point +1.32e-03 (sigma/V 0.968)  | exact ball on same mesh: point +1.96e-02
+N=10 spheroid0.8 beta=9.49 n= 80  shape point -3.64e-03 (sigma/V 0.877)  | exact ball on same mesh: point +1.02e-02
+N=10 spheroid0.8 beta=9.49 n=140  shape point -4.41e-03 (sigma/V 0.910)  | exact ball on same mesh: point +5.41e-03
+N=10 spheroid0.8 beta=16.9 n= 40  shape point +1.05e-02 (sigma/V 0.963)  | exact ball on same mesh: point +3.39e-02
+N=10 spheroid0.8 beta=16.9 n= 80  shape point -2.97e-04 (sigma/V 0.870)  | exact ball on same mesh: point +1.79e-02
+N=10 spheroid0.8 beta=16.9 n=140  shape point -4.07e-03 (sigma/V 0.902)  | exact ball on same mesh: point +9.10e-03
+N=10 spheroid0.8 beta=30 n= 40  shape point +2.88e-02 (sigma/V 0.960)  | exact ball on same mesh: point +5.74e-02
+N=10 spheroid0.8 beta=30 n= 80  shape point +5.57e-03 (sigma/V 0.983)  | exact ball on same mesh: point +3.10e-02
+N=10 spheroid0.8 beta=30 n=140  shape point -1.41e-03 (sigma/V 0.965)  | exact ball on same mesh: point +1.51e-02
+N=10 spheroid1.25 beta=9.49 n= 40  shape point +2.26e-03 (sigma/V 0.940)  | exact ball on same mesh: point +1.96e-02
+N=10 spheroid1.25 beta=9.49 n= 80  shape point -1.86e-03 (sigma/V 0.963)  | exact ball on same mesh: point +1.02e-02
+N=10 spheroid1.25 beta=9.49 n=140  shape point -2.97e-03 (sigma/V 0.970)  | exact ball on same mesh: point +5.41e-03
+N=10 spheroid1.25 beta=16.9 n= 40  shape point +9.98e-03 (sigma/V 0.950)  | exact ball on same mesh: point +3.39e-02
+N=10 spheroid1.25 beta=16.9 n= 80  shape point +1.03e-03 (sigma/V 0.968)  | exact ball on same mesh: point +1.79e-02
+N=10 spheroid1.25 beta=16.9 n=140  shape point -1.87e-03 (sigma/V 0.978)  | exact ball on same mesh: point +9.10e-03
+N=10 spheroid1.25 beta=30 n= 40  shape point +2.67e-02 (sigma/V 0.955)  | exact ball on same mesh: point +5.74e-02
+N=10 spheroid1.25 beta=30 n= 80  shape point +7.63e-03 (sigma/V 0.973)  | exact ball on same mesh: point +3.10e-02
+N=10 spheroid1.25 beta=30 n=140  shape point +6.02e-04 (sigma/V 0.983)  | exact ball on same mesh: point +1.51e-02
+N=10 spheroid1.7 beta=30 n= 40  shape point +1.33e-03 (sigma/V 0.948)  | exact ball on same mesh: point +5.74e-02
+N=10 spheroid1.7 beta=30 n= 80  shape point -1.24e-02 (sigma/V 0.968)  | exact ball on same mesh: point +3.10e-02
+N=10 spheroid1.7 beta=30 n=140  shape point -1.73e-02 (sigma/V 0.975)  | exact ball on same mesh: point +1.51e-02

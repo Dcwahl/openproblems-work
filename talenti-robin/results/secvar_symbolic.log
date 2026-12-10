@@ -1,0 +1,5 @@
+E(1) = -(k - 1)*(N*b**2 + N*b*k + N*b + N*k**2 + 2*b**3 + 3*b**2*k + b**2 + 2*b*k**2 + k**3 - k**2) / 2*N*b*(b + k)**2
+   E(1) < 0 for all N >= 2, k >= 2, beta > 0  (all 16 coefficients positive)
+P(1) = -(k - 1)*(N*b**2 + N*b*k + N*b + N*k**2 + 3*b**2*k - 3*b**2 + 2*b*k**2 - 2*b + k**3 - k**2) / 2*N*b*(b + k)**2
+   P(1) < 0 for all N >= 2, k >= 2, beta > 0  (all 15 coefficients positive)
+   k = 1 (translation): E = 0 identically
