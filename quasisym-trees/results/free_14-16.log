@@ -1,0 +1,15 @@
+n=14: 3159 free trees (GF 3159), oriented trees (GF) 10598452
+free n=14: classes 10598452; records 10598452
+  full: distinct 10598452  (all)
+  ps_n-1: distinct 10598452  (all)
+  ps_n: distinct 10598452  (all)
+n=15: 7741 free trees (GF 7741), oriented trees (GF) 50235931
+free n=15: classes 50235931; records 50235931
+  full: distinct 50235931  (all)
+  ps_n-1: distinct 50235931  (all)
+  ps_n: distinct 50235931  (all)
+n=16: 19320 free trees (GF 19320), oriented trees (GF) 240872654
+free n=16: classes 240872654; records 240872654
+  full: distinct 240872654  (all)
+  ps_n-1: distinct 240872654  (all)
+  ps_n: distinct 240872654  (all)

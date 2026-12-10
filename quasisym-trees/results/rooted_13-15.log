@@ -1,0 +1,12 @@
+n=13: 12486 rooted trees; strict/weak-labelled rooted trees (GF) 26297238
+rooted n=13: classes 26297238; records 26297238
+  full: distinct 26297238  (all)
+n=14: 32973 rooted trees; strict/weak-labelled rooted trees (GF) 132856766
+rooted n=14: classes 132856766; records 132856766
+  full: distinct 132856766  (all)
+# n = 15: same kp2.c, rootedtrees.py and mergeB.py (byte-identical), run as in run_big.sh:
+n=15: 87811 rooted trees; strict/weak-labelled rooted trees (GF) 676398395
+kp2 186 s
+rooted n=15: classes 676398395; records 676398395
+  full: distinct 676398395  (all)
+

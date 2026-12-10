@@ -1,0 +1,29 @@
+1. dynamic programme = brute force (both modes, n = 3..6)
+2. n =  3:         3 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 3 distinct values
+2. n =  4:         8 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 8 distinct values
+2. n =  5:        27 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 27 distinct values
+2. n =  6:        91 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 91 distinct values
+2. n =  7:       350 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 350 distinct values
+2. n =  8:      1376 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 1376 distinct values
+2. n =  9:      5743 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 5743 distinct values
+2. n = 10:     24635 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 24635 distinct values
+2. n = 11:    108968 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 108968 distinct values
+2. n = 12:    492180 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 492180 distinct values
+2. n = 13:   2266502 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 2266502 distinct values
+3. n =  3:         7 strict/weak-labelled rooted trees; K_(P,w) takes 7 distinct values
+3. n =  4:        26 strict/weak-labelled rooted trees; K_(P,w) takes 26 distinct values
+3. n =  5:       107 strict/weak-labelled rooted trees; K_(P,w) takes 107 distinct values
+3. n =  6:       458 strict/weak-labelled rooted trees; K_(P,w) takes 458 distinct values
+3. n =  7:      2058 strict/weak-labelled rooted trees; K_(P,w) takes 2058 distinct values
+3. n =  8:      9498 strict/weak-labelled rooted trees; K_(P,w) takes 9498 distinct values
+3. n =  9:     44947 strict/weak-labelled rooted trees; K_(P,w) takes 44947 distinct values
+3. n = 10:    216598 strict/weak-labelled rooted trees; K_(P,w) takes 216598 distinct values
+3. n = 11:   1059952 strict/weak-labelled rooted trees; K_(P,w) takes 1059952 distinct values
+3. n = 12:   5251806 strict/weak-labelled rooted trees; K_(P,w) takes 5251806 distinct values
+4. n = 4: K_P(1..q^(n-3)) takes only 4 values on 8 tree posets
+4. n = 5: K_P(1..q^(n-3)) takes only 20 values on 27 tree posets
+4. n = 6: K_P(1..q^(n-3)) takes only 80 values on 91 tree posets
+4. n = 7: K_P(1..q^(n-3)) takes only 337 values on 350 tree posets
+4. n = 8: K_P(1..q^(n-3)) takes only 1362 values on 1376 tree posets
+4. n = 9: K_P(1..q^(n-3)) takes only 5726 values on 5743 tree posets
+all checks passed

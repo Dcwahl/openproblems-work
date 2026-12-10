@@ -1,0 +1,22 @@
+name: Quasisymmetric functions distinguishing trees check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: quasisym-trees/scripts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install numpy
+        run: pip install numpy==2.5.5
+      - name: Compile the fingerprint programme
+        run: cc -O3 -o kp2 kp2.c
+      - name: Brute-force cross-check; all tree posets up to 13 elements and labelled rooted trees up to 12; sharpness of n - 1
+        run: python verify.py
