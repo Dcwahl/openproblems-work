@@ -1,4 +1,6 @@
 1. dynamic programme = brute force (both modes, n = 3..6)
+2. n =  1:         1 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 1 distinct values
+2. n =  2:         1 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 1 distinct values
 2. n =  3:         3 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 3 distinct values
 2. n =  4:         8 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 8 distinct values
 2. n =  5:        27 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 27 distinct values
@@ -10,6 +12,8 @@
 2. n = 11:    108968 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 108968 distinct values
 2. n = 12:    492180 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 492180 distinct values
 2. n = 13:   2266502 tree posets; K_P, K_P(1..q^(n-2)), K_P(1..q^(n-1)) each take 2266502 distinct values
+3. n =  1:         1 strict/weak-labelled rooted trees; K_(P,w) takes 1 distinct values
+3. n =  2:         2 strict/weak-labelled rooted trees; K_(P,w) takes 2 distinct values
 3. n =  3:         7 strict/weak-labelled rooted trees; K_(P,w) takes 7 distinct values
 3. n =  4:        26 strict/weak-labelled rooted trees; K_(P,w) takes 26 distinct values
 3. n =  5:       107 strict/weak-labelled rooted trees; K_(P,w) takes 107 distinct values
@@ -20,10 +24,11 @@
 3. n = 10:    216598 strict/weak-labelled rooted trees; K_(P,w) takes 216598 distinct values
 3. n = 11:   1059952 strict/weak-labelled rooted trees; K_(P,w) takes 1059952 distinct values
 3. n = 12:   5251806 strict/weak-labelled rooted trees; K_(P,w) takes 5251806 distinct values
-4. n = 4: K_P(1..q^(n-3)) takes only 4 values on 8 tree posets
-4. n = 5: K_P(1..q^(n-3)) takes only 20 values on 27 tree posets
-4. n = 6: K_P(1..q^(n-3)) takes only 80 values on 91 tree posets
-4. n = 7: K_P(1..q^(n-3)) takes only 337 values on 350 tree posets
-4. n = 8: K_P(1..q^(n-3)) takes only 1362 values on 1376 tree posets
-4. n = 9: K_P(1..q^(n-3)) takes only 5726 values on 5743 tree posets
+4. n = 3: K_P(1..q^(n-3)) = 0 for exactly the 3 tree posets with a chain of n-1 elements; 1 values on 3 posets
+4. n = 4: K_P(1..q^(n-3)) = 0 for exactly the 5 tree posets with a chain of n-1 elements; 4 values on 8 posets
+4. n = 5: K_P(1..q^(n-3)) = 0 for exactly the 7 tree posets with a chain of n-1 elements; 20 values on 27 posets
+4. n = 6: K_P(1..q^(n-3)) = 0 for exactly the 9 tree posets with a chain of n-1 elements; 80 values on 91 posets
+4. n = 7: K_P(1..q^(n-3)) = 0 for exactly the 11 tree posets with a chain of n-1 elements; 337 values on 350 posets
+4. n = 8: K_P(1..q^(n-3)) = 0 for exactly the 13 tree posets with a chain of n-1 elements; 1362 values on 1376 posets
+4. n = 9: K_P(1..q^(n-3)) = 0 for exactly the 15 tree posets with a chain of n-1 elements; 5726 values on 5743 posets
 all checks passed

@@ -40,6 +40,8 @@ static int cmprec(const void*a,const void*b){ u64 x=((const rec*)a)->f[0], y=((c
 int main(int argc, char **argv){
   rooted = !strcmp(argv[1],"rooted"); FILE *ft=fopen(argv[2],"r"); int n=atoi(argv[3]), chunk=atoi(argv[4]), nch=atoi(argv[5]);
   FILE *fo=fopen(argv[6],"wb"); K=argc-7; int ms[MAXK]; for(int i=0;i<K;i++) ms[i]=atoi(argv[7+i]);
+  if(n<1||n>MAXN||K>MAXK){ fprintf(stderr,"need 1 <= n <= %d and at most %d values of m\n",MAXN,MAXK); return 1; }
+  for(int i=0;i<K;i++) if(ms[i]<0||ms[i]>n){ fprintf(stderr,"each m must satisfy 0 <= m <= n\n"); return 1; }
   u64 x[MAXN], w[MAXK][MAXN]; for(int c=0;c<n;c++) x[c]=splitmix()%P61;
   for(int i=0;i<K;i++){ u64 q=splitmix()%P61; w[i][0]=1; for(int c=1;c<n;c++) w[i][c]=mulm(w[i][c-1],q); }
   u32 NO=1u<<(n-1); rec *R=malloc(sizeof(rec)*NO); int par[MAXN]; char line[1024]; u32 ti=0; u64 nrec=0;

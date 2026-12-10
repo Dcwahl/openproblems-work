@@ -2,7 +2,7 @@
 import sys, glob, os, shutil, numpy as np
 sys.path.insert(0, '.')
 from gentrees import counts
-mode, n, K = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); files = sorted(glob.glob(sys.argv[4])); names = ['full'] + sys.argv[5:]
+mode, n, K = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); files = [f for f in sorted(glob.glob(sys.argv[4])) if os.path.getsize(f) > 0]   # a chunk may hold no trees; names = ['full'] + sys.argv[5:]
 dt = np.dtype([('f', '<u8', (1 + K,)), ('tree', '<u4'), ('orient', '<u4')])
 c = counts(max(n, 2)); N = c[1][n] if mode == 'free' else c[3][n]
 tmp = f'bk_{mode}{n}'; os.makedirs(tmp, exist_ok=True); CH = 10_000_000; nrec = 0
