@@ -5,7 +5,7 @@
 **TLDR.**
 - The conjecture bounds the lowest Dirac eigenvalue of every quadrilateral by a formula taken from the rectangle with the same area and perimeter.
 - **The conjecture contains an older open problem.** As the mass grows, it turns into a conjecture of Antunes and Freitas (2006) about the ordinary Dirichlet Laplacian, which is still open. So any proof must prove that one too.
-- **The paper's rectangle theorem extends to parallelograms,** with the two heights in place of the two sides.
+- **The paper's rectangle theorem extends to parallelograms,** with the two heights in place of the two sides. This proves the conjecture for every parallelogram with one height at most a quarter of the other, at every mass.
 - **Checks covering every mass at once.** For a single quadrilateral, the bound can be checked for all masses with finitely many computations, rigorous up to rounding. All 300 random quadrilaterals we tried pass.
 - **A stronger statement may hold.** The numerics suggest that, for each fixed mass, the rectangle has the largest eigenvalue among quadrilaterals with the same area and perimeter.
 
@@ -82,16 +82,38 @@ For a rectangle, heights equal sides, and this is the paper's theorem.
 6. *Rayleigh quotient.* Using the 1D identity ‖H_l φ‖² = ‖φ′‖² + μ²‖φ‖² + μ(|φ(0)|² + |φ(l)|²) with μ = m sin θ, the quotient minus m² is csc²θ (ν₁(m l sin θ)/l)² + (π/h)² = (ν₁(mw)/w)² + (π/h)².
 7. *The other term.* Exchange the roles of the two pairs of sides. ∎
 
-**Check.** `parallelogram.py` interpolates this trial spinor into the finite-element space. Its quotient converges to the formula from above (relative difference ≤ 3·10⁻⁶ on the finer mesh, about a quarter of that on the coarser one), and the computed eigenvalues lie below it (`results/parallelogram.log`).
+**Check.** `parallelogram.py` interpolates this trial spinor into the finite-element space. Its quotient converges to the formula from above (relative difference ≤ 3·10⁻⁶ on the finer mesh, roughly 15 times smaller than on the coarser one), and the computed eigenvalues lie below it (`results/parallelogram.log`).
 
-**What it gives for the conjecture.**
-- For a parallelogram, the rectangle with the same area and perimeter is more elongated: b ≤ min(w, h) ≤ max(w, h) ≤ a, with a ≥ b as above.
-  - Reason: with sin θ = σ, we have ab = wh/σ and a + b = (w + h)/σ. The quadratic z² − (w + h)z/σ + wh/σ takes the value w²(1 − 1/σ) ≤ 0 at z = w, and likewise at z = h. So w and h lie between its roots b and a.
-- So Proposition 2 proves the conjecture only where f(w, h; m) ≤ f(a, b; m).
-- **Thin parallelograms: numerical, not proved.** On a fine grid of angles (σ from 0.02 to 1 − 10⁻⁶) and masses (m√(wh) from 0 to about 10⁴), that inequality holds for every parallelogram whose heights satisfy w ≤ h/4 (`scripts/parallelogram_map.py`, `results/parallelogram_map.log`). Turning this into a proof would need an interval-arithmetic check of a three-parameter inequality, which we have not done.
-- **The constant 1/4 is sharp for this method.** At m = 0 and to first order in 1 − σ, the difference is f(a, b; 0) − f(w, h; 0) ≈ 2π²(1 − σ)(1/(4w) − 1/h)/(h − w), which is negative once w > h/4.
-- **Fatter parallelograms** are covered only when m√(wh) is large enough. For a rhombus near the square, that threshold grows without bound.
-- At small mass the trial spinor is weak, as it already is for rectangles; see the table in Section 4.
+**Which term of the bound is the minimum.** Put G_m(x) = (ν₁(mx)/x)² and K_m(x) = π²/x² − G_m(x) = (π² − ν₁(mx)²)/x².
+- K_m is decreasing in x, because ν₁ is increasing and below π.
+- For x ≤ y, the second term of f(x, y; m) minus the first is K_m(x) − K_m(y) ≥ 0.
+- So **f(x, y; m) = (ν₁(mx)/x)² + (π/y)² whenever x ≤ y**: the ν₁ factor always goes on the shorter side. In particular the conjecture's bound is simply (ν₁(mb)/b)² + (π/a)², with b ≤ a.
+
+**Corollary 3 (proved).**
+- The conjecture holds, for every m ≥ 0, for every parallelogram whose heights satisfy w ≤ h/4.
+- For every parallelogram that is not a rectangle, it holds for all sufficiently large m.
+
+**Proof.**
+1. *Ordering.* The rectangle with the same area and perimeter is more elongated than the parallelogram: b ≤ w ≤ h ≤ a (take w ≤ h).
+   - With sin θ = σ, we have ab = wh/σ and a + b = (w + h)/σ.
+   - The quadratic z² − (w + h)z/σ + wh/σ takes the value w²(1 − 1/σ) ≤ 0 at z = w, and likewise at z = h. So w and h lie between its roots b and a.
+2. *Reduction.* By Proposition 2 and the remark above, it suffices that Δ(m) := G_m(b) − G_m(w) ≥ π²(1/h² − 1/a²).
+3. *Δ is nondecreasing in m.*
+   - Differentiating tan ν/ν = −1/t gives ν₁′(t) = 2 sin²ν/(2ν − sin 2ν), with ν = ν₁(t).
+   - Hence ∂_m G_m(x) = 2m ψ(mx), where ψ(t) = ν₁ν₁′/t = 2 sin²y tan y/(2π − 2y + sin 2y) and y = π − ν₁(t) ∈ (0, π/2].
+   - As t grows, y decreases. The numerator increases with y, and the positive denominator decreases with y, so ψ is nonincreasing.
+   - Since mb ≤ mw, ∂_m G_m(b) ≥ ∂_m G_m(w).
+4. *So m = 0 suffices.* The condition is then 1/(4b²) − 1/(4w²) ≥ 1/h² − 1/a².
+   - Scale to h = 1 and write r = w and u = 1/σ ≥ 1.
+   - b is the smaller root of z² − (1 + r)u z + ru = 0. So u = b²/((1 + r)b − r), where b runs over (r/(1 + r), r], and 1/a = b/(ru).
+   - Clearing denominators, the condition becomes (3 + 8r)b² − 8r(1 + r)b + 5r² = (b − r)((3 + 8r)b − 5r) ≥ 0.
+   - For b ≤ r this holds exactly when (3 + 8r)r ≤ 5r, that is r ≤ 1/4.
+5. *Large m.* As m → ∞, Δ(m) increases to π²(1/b² − 1/w²). Moreover π²(1/b² + 1/a² − 1/w² − 1/h²) = 2π²(1 − σ)/(wh) > 0 for σ < 1. ∎
+
+**Remarks.**
+- The constant 1/4 is sharp for this method. At m = 0 the inequality of step 4 fails for b slightly below r once r > 1/4, that is, for nearly rectangular parallelograms.
+- `scripts/parallelogram_map.py` confirms the boundary on a grid (`results/parallelogram_map.log`).
+- Fatter parallelograms are covered only for m large enough. For a rhombus near the square that threshold grows without bound, because at small mass the trial spinor is weak, as it already is for rectangles (Section 4).
 
 ## 3. Checking every mass for a single quadrilateral
 
@@ -163,7 +185,7 @@ The bound is nearly attained by long thin rectangles at every mass, and by any r
   - The trial space satisfies the boundary condition exactly, so every computed value is an upper bound for E.
   - It also contains the Dirichlet solver and an identity check.
 - [`scripts/certify.py`](scripts/certify.py): the all-mass certificate of Section 3.
-- [`scripts/parallelogram.py`](scripts/parallelogram.py), [`scripts/parallelogram_map.py`](scripts/parallelogram_map.py): checks for Proposition 2, and where it implies the conjecture.
+- [`scripts/parallelogram.py`](scripts/parallelogram.py), [`scripts/parallelogram_map.py`](scripts/parallelogram_map.py): checks for Proposition 2 and a grid check of Corollary 3.
 - [`scripts/search.py`](scripts/search.py), [`scripts/hessian.py`](scripts/hessian.py), [`scripts/hessian_dirac.py`](scripts/hessian_dirac.py), [`scripts/rect_table.py`](scripts/rect_table.py): Section 4.
 - [`scripts/verify.py`](scripts/verify.py): the CI check, about a minute. It covers:
   - the identity on non-rectangular quadrilaterals;
@@ -172,6 +194,7 @@ The bound is nearly attained by long thin rectangles at every mass, and by any r
   - mesh convergence on the square;
   - Proposition 2;
   - four certificates;
+  - the ingredients of Corollary 3: the formula for ν₁′, ψ nonincreasing, K_m decreasing, and the quadratic's factorisation and sign;
   - the Hessian at the square and the 2:1 rectangle.
 - [`results/`](results/): logs and the 300 certificates (vertices, masses used, Dirichlet bound).
 

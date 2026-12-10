@@ -39,7 +39,25 @@ for _ in range(4):
     ok, why, steps, UD = certify.certify(next(gen)); oks.append(ok); print("6.", why, f"({len(steps)} masses up to {steps[-1]:.3g})")
 assert all(oks)
 
-# 7. Antunes-Freitas ratio: rectangles are strict local maxima (square)
+# 7. Ingredients of Corollary 3 (parallelograms with w <= h/4)
+ts = np.geomspace(1e-3, 1e4, 300); nus = np.array([nu1(t) for t in ts])
+nup = 2 * np.sin(nus) ** 2 / (2 * nus - np.sin(2 * nus))                       # nu1' from implicit differentiation
+fd = np.array([(nu1(t * (1 + 1e-6)) - nu1(t * (1 - 1e-6))) / (2e-6 * t) for t in ts])
+assert np.max(np.abs(nup - fd) / nup) < 1e-5
+psi = nus * nup / ts; y = np.pi - nus
+assert np.allclose(psi, 2 * np.sin(y) ** 2 * np.tan(y) / (2 * np.pi - 2 * y + np.sin(2 * y))) and np.all(np.diff(psi) < 0)
+xs = np.geomspace(1e-3, 1e3, 200)
+for m in (0.0, 0.5, 5.0, 500.0):
+    assert np.all(np.diff([(np.pi ** 2 - nu1(m * x) ** 2) / x ** 2 for x in xs]) < 0)    # K_m decreasing
+rng = np.random.default_rng(0)
+for _ in range(1000):                                                            # the m = 0 inequality, before and after clearing denominators
+    r, sig = rng.uniform(0.01, 0.25), rng.uniform(0.01, 1.0); u = 1 / sig
+    b = ((1 + r) * u - np.sqrt((1 + r) ** 2 * u * u - 4 * r * u)) / 2; a = r * u / b
+    assert abs((3 + 8 * r) * b * b - 8 * r * (1 + r) * b + 5 * r * r - (b - r) * ((3 + 8 * r) * b - 5 * r)) < 1e-12
+    assert 1 / (4 * b * b) - 1 / (4 * r * r) >= 1 - 1 / (a * a) - 1e-9 * (1 / (b * b))
+print("7. Corollary 3 ingredients: nu1' formula, psi nonincreasing, K_m decreasing, m = 0 inequality for r <= 1/4")
+
+# 8. Antunes-Freitas ratio: rectangles are strict local maxima (square)
 import subprocess, sys
 subprocess.run([sys.executable, "hessian.py", "1", "2"], check=True)
 print("all checks passed")
