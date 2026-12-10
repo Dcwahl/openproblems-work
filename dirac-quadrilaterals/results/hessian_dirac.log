@@ -1,0 +1,6 @@
+m=0.0 a=1.0: rel(R0)-1 = 1.9e-14; Hessian eigenvalues [-0.9154 -0.9082 -0.6527]
+m=0.0 a=2.0: rel(R0)-1 = -1.2e-14; Hessian eigenvalues [-0.7583 -0.6062 -0.5315]
+m=0.0 a=4.0: rel(R0)-1 = 1.2e-14; Hessian eigenvalues [-1.6566 -0.5012 -0.434 ]
+m=3.0 a=1.0: rel(R0)-1 = -2.9e-15; Hessian eigenvalues [-0.8815 -0.8803 -0.8178]
+m=3.0 a=2.0: rel(R0)-1 = -4.0e-15; Hessian eigenvalues [-0.7313 -0.7142 -0.5654]
+m=3.0 a=4.0: rel(R0)-1 = -7.9e-15; Hessian eigenvalues [-2.3326 -0.4394 -0.4339]

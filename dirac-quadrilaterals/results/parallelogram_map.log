@@ -1,0 +1,10 @@
+w/h = 0.05: implies the conjecture at every grid point
+w/h = 0.1: implies the conjecture at every grid point
+w/h = 0.15: implies the conjecture at every grid point
+w/h = 0.2: implies the conjecture at every grid point
+w/h = 0.24: implies the conjecture at every grid point
+w/h = 0.25: implies the conjecture at every grid point
+w/h = 0.26: fails at 980 of 8470 grid points; largest failing m*sqrt(wh) = 0.173; smallest failing angle sin = 0.970
+w/h = 0.3: fails at 1617 of 8470 grid points; largest failing m*sqrt(wh) = 0.822; smallest failing angle sin = 0.792
+w/h = 0.5: fails at 3313 of 8470 grid points; largest failing m*sqrt(wh) = 3.59; smallest failing angle sin = 0.297
+w/h = 1.0: fails at 5014 of 8470 grid points; largest failing m*sqrt(wh) = 2.96e+03; smallest failing angle sin = 0.020

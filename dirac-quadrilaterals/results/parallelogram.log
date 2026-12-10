@@ -1,0 +1,13 @@
+l=1.0 h=1.0 theta=1.047 m=0.0: trial quotient 13.159749 -> 13.159490, formula 13.159473 (rel diff 1.3e-06); FEM E 7.441677 <= lemma 13.159473
+l=1.0 h=1.0 theta=1.047 m=1.0: trial quotient 15.111022 -> 15.110697, formula 15.110675 (rel diff 1.4e-06); FEM E 9.998792 <= lemma 15.110675
+l=1.0 h=1.0 theta=1.047 m=5.0: trial quotient 18.888650 -> 18.888000, formula 18.887956 (rel diff 2.3e-06); FEM E 15.382131 <= lemma 18.887956
+l=2.0 h=0.7 theta=1.000 m=0.0: trial quotient 21.013542 -> 21.013237, formula 21.013217 (rel diff 9.8e-07); FEM E 6.844723 <= lemma 8.520181
+l=2.0 h=0.7 theta=1.000 m=1.0: trial quotient 21.881878 -> 21.881444, formula 21.881415 (rel diff 1.3e-06); FEM E 9.474050 <= lemma 11.010642
+l=2.0 h=0.7 theta=1.000 m=5.0: trial quotient 22.947540 -> 22.946681, formula 22.946623 (rel diff 2.5e-06); FEM E 15.223566 <= lemma 16.423638
+l=1.0 h=2.0 theta=0.500 m=0.0: trial quotient 13.202686 -> 13.202312, formula 13.202287 (rel diff 1.9e-06); FEM E 11.368077 <= lemma 13.202287
+l=1.0 h=2.0 theta=0.500 m=1.0: trial quotient 16.996057 -> 16.995620, formula 16.995591 (rel diff 1.7e-06); FEM E 15.166717 <= lemma 16.995591
+l=1.0 h=2.0 theta=0.500 m=5.0: trial quotient 26.767645 -> 26.766852, formula 26.766798 (rel diff 2.0e-06); FEM E 24.953112 <= lemma 26.766798
+l=1.5 h=1.0 theta=1.300 m=0.0: trial quotient 11.050912 -> 11.050755, formula 11.050744 (rel diff 9.6e-07); FEM E 4.835198 <= lemma 7.191961
+l=1.5 h=1.0 theta=1.300 m=1.0: trial quotient 12.104115 -> 12.103897, formula 12.103883 (rel diff 1.2e-06); FEM E 6.860035 <= lemma 8.840418
+l=1.5 h=1.0 theta=1.300 m=5.0: trial quotient 13.556255 -> 13.555815, formula 13.555785 (rel diff 2.2e-06); FEM E 10.646260 <= lemma 11.766484
+parallelogram lemma checks passed

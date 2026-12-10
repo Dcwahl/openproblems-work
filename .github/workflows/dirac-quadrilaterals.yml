@@ -1,0 +1,20 @@
+name: Dirac quadrilaterals checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dirac-quadrilaterals/scripts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install numpy, scipy, scikit-fem
+        run: pip install numpy==2.5.5 scipy==1.18.1 scikit-fem==12.0.2
+      - name: Identity, nu_1, E(m) -> lambda_D, mesh convergence, parallelogram lemma, four all-mass certificates, Hessians
+        run: python verify.py

@@ -1,0 +1,5 @@
+a=1.0: Hessian eigenvalues [-1.425   -1.42457 -1.39759]
+a=2.0: Hessian eigenvalues [-1.06215 -1.06209 -0.92196]
+a=4.0: Hessian eigenvalues [-4.57421 -0.56723 -0.56722]
+a=8.0: Hessian eigenvalues [-20.02184  -0.27413  -0.27413]
+a=16.0: Hessian eigenvalues [-58.4065   -0.13193  -0.13193]
