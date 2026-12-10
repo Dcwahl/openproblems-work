@@ -1,0 +1,35 @@
+reference coefficients at alpha = (-0.2, 0.2) [Gemini: zeta 0.0291-0.0946i, chi_-3 -0.0445+0.0563i, chi_-4 -0.0497+0.0496i, chi_5 -0.0351+0.0298i]
+   q0 = 1, gamma = 14.134725: c = 0.0291-0.0946j
+   q0 = 3, gamma = 8.039737: c = -0.0445+0.0563j
+   q0 = 4, gamma = 6.020949: c = -0.0685+0.0683j
+   q0 = 5, gamma = 6.648453: c = -0.0351+0.0298j
+alpha = (-0.2, 1.2):  C0 = +4.82375, K1 = +4.93801;  smoothed E/x^0.7: mean Re +0.0111, Im -0.0026
+   q0<=1    Re: corr +0.958 rms 0.0639->0.0184 fit +0.98   |   Im: corr +nan rms 0.0324->0.0324 fit +nan
+   q0<=4    Re: corr +0.958 rms 0.0639->0.0184 fit +0.98   |   Im: corr +0.785 rms 0.0324->0.0202 fit +0.91
+   q0<=8    Re: corr +0.973 rms 0.0639->0.0148 fit +0.99   |   Im: corr +0.940 rms 0.0324->0.0111 fit +1.00
+   q0<=12   Re: corr +0.981 rms 0.0639->0.0124 fit +1.00   |   Im: corr +0.954 rms 0.0324->0.0099 fit +0.94
+alpha = (-0.2, 0.8):  C0 = +4.24994, K1 = +4.52611;  smoothed E/x^0.7: mean Re +0.0439, Im -0.0082
+   q0<=1    Re: corr +0.816 rms 0.1008->0.0583 fit +0.96   |   Im: corr +nan rms 0.0807->0.0807 fit +nan
+   q0<=4    Re: corr +0.816 rms 0.1008->0.0583 fit +0.96   |   Im: corr +0.659 rms 0.0807->0.0611 fit +0.88
+   q0<=8    Re: corr +0.863 rms 0.1008->0.0510 fit +0.96   |   Im: corr +0.875 rms 0.0807->0.0390 fit +1.01
+   q0<=12   Re: corr +0.899 rms 0.1008->0.0442 fit +0.98   |   Im: corr +0.898 rms 0.0807->0.0364 fit +0.90
+alpha = (-0.2, 0.5):  C0 = +3.28295, K1 = +3.93748;  smoothed E/x^0.7: mean Re -0.0252, Im -0.0241
+   q0<=1    Re: corr +0.656 rms 0.1671->0.1270 fit +0.88   |   Im: corr +nan rms 0.1824->0.1824 fit +nan
+   q0<=4    Re: corr +0.656 rms 0.1671->0.1270 fit +0.88   |   Im: corr +0.534 rms 0.1824->0.1561 fit +0.80
+   q0<=8    Re: corr +0.736 rms 0.1671->0.1150 fit +0.86   |   Im: corr +0.793 rms 0.1824->0.1115 fit +0.95
+   q0<=12   Re: corr +0.798 rms 0.1671->0.1031 fit +0.86   |   Im: corr +0.824 rms 0.1824->0.1095 fit +0.81
+alpha = (-0.2, 0.35):  C0 = +2.25926, K1 = +3.43778;  smoothed E/x^0.7: mean Re -0.0315, Im -0.0413
+   q0<=1    Re: corr +0.514 rms 0.2509->0.2178 fit +0.80   |   Im: corr +nan rms 0.2737->0.2737 fit +nan
+   q0<=4    Re: corr +0.514 rms 0.2509->0.2178 fit +0.80   |   Im: corr +0.470 rms 0.2737->0.2484 fit +0.69
+   q0<=8    Re: corr +0.601 rms 0.2509->0.2068 fit +0.75   |   Im: corr +0.748 rms 0.2737->0.1859 fit +0.84
+   q0<=12   Re: corr +0.672 rms 0.2509->0.1962 fit +0.73   |   Im: corr +0.784 rms 0.2737->0.1947 fit +0.69
+alpha = (-0.2, 0.25):  C0 = +0.97184, K1 = +2.94894;  smoothed E/x^0.7: mean Re -0.0453, Im -0.0564
+   q0<=1    Re: corr +0.426 rms 0.3270->0.3026 fit +0.69   |   Im: corr +nan rms 0.3412->0.3412 fit +nan
+   q0<=4    Re: corr +0.426 rms 0.3270->0.3026 fit +0.69   |   Im: corr +0.430 rms 0.3412->0.3283 fit +0.56
+   q0<=8    Re: corr +0.511 rms 0.3270->0.2988 fit +0.62   |   Im: corr +0.721 rms 0.3412->0.2596 fit +0.70
+   q0<=12   Re: corr +0.579 rms 0.3270->0.2985 fit +0.59   |   Im: corr +0.758 rms 0.3412->0.2978 fit +0.57
+alpha = (-0.2, 0.2):  C0 = -0.11365, K1 = +2.62660;  smoothed E/x^0.7: mean Re -0.0544, Im -0.0633
+   q0<=1    Re: corr +0.387 rms 0.3625->0.3465 fit +0.61   |   Im: corr +nan rms 0.3660->0.3660 fit +nan
+   q0<=4    Re: corr +0.387 rms 0.3625->0.3465 fit +0.61   |   Im: corr +0.410 rms 0.3660->0.3715 fit +0.48
+   q0<=8    Re: corr +0.469 rms 0.3625->0.3527 fit +0.53   |   Im: corr +0.708 rms 0.3660->0.3114 fit +0.60
+   q0<=12   Re: corr +0.533 rms 0.3625->0.3659 fit +0.49   |   Im: corr +0.746 rms 0.3660->0.3814 fit +0.48

@@ -1,0 +1,4 @@
+a = 0.35: max rel err over 32 heights = 1.37e-09
+a = 0.5: max rel err over 32 heights = 1.08e-09
+a = 0.8: max rel err over 32 heights = 5.85e-10
+a = 1.2: max rel err over 32 heights = 2.33e-10

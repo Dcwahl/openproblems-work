@@ -14,7 +14,7 @@ It has a main term plus an error claimed to be O(T^{1/2+ε}) for every set of sh
 
 - **One ζ (k = 1).** There is an extra oscillating term, built from the zeros themselves, of size T^{1/2−Re α}. For Re α < 0 this is larger than T^{1/2+ε}. Theorem 1 proves it, assuming RH, as the conjecture does; the proof is in [PROOF.md](PROOF.md). On the first 2 million zeros, the conjecture's error E(T) follows this extra term with correlation 0.999 (α = −0.2).
 - **Three or more ζ's.** A single zero already makes the sum jump by more than T^{1/2} when the negative real parts add up to more than 1/2, e.g. α = (−0.2, −0.2, −0.2) (Proposition 2).
-- **Two ζ's** with negative shifts: open. The data cannot separate a genuine extra term from the large-value noise.
+- **Two ζ's** with negative shifts: open, but with one negative shift the mechanism is now identified and tested. The extra term is a sum over the zeros of *every* Dirichlet L-function, not just ζ. A formula from a second Gemini report matches the data: correlation 0.98 for the real part and 0.95 for the imaginary part at α = (−0.2, 1.2), and it weakens as the positive shift shrinks, as predicted (§3).
 - **Side result.** The same mechanism breaks the square-root error term in the Conrey–Farmer–Zirnbauer ratios conjecture when the shifts are fixed, rather than of size about 1/log T. This already happens for the simplest integral ∫ ζ(1/2−it+b)/ζ(1/2+it+g) dt (Theorem 3, Corollary 4).
 
 Two possible fixes are consistent with everything here:
@@ -78,13 +78,38 @@ Proof idea: at each zero the sum jumps by Π_j ζ(ρ+α_j). The functional equat
 
 With k ≥ 3, Σ₋ can exceed 1/2 inside the allowed range; for example (−0.2, −0.2, −0.2) gives 0.6. There the conjecture fails.
 
-### 3. k = 2 with negative shifts (open)
+### 3. k = 2 with negative shifts (open; the mechanism for one negative shift is identified)
 
-At k = 2, Gemini's heuristic predicts:
-- an error of size T^{1/2−min Re α_j} from the same single-swap mechanism when exactly one shift is negative;
-- a possibly larger T^{1/2+Σ₋} when both are negative.
+**One negative shift, α₁ < 0 < α₂.** Swap only ζ(s+α₁) by the functional equation, as in Lemma 1. The other factor ζ(s+α₂) then brings in additive twists e(k/n), and through them the zeros of every Dirichlet L-function. A second Gemini 4 Neon report derived the explicit candidate below. It has size T^{1/2−Re α₁}, like the k = 1 term.
 
-Window means of the error grow with envelope exponents 0.9–1.3 for the k = 2 sets we tried ([`scripts/k2scale.py`](scripts/k2scale.py)). That includes (0.1, 0.2), which has no negative shift and gives 0.87. All the window-mean curves share one shape, which points to a few large values of ζ rather than a term we can identify. There is no exact Laplace identity at k = 2, so the proof of Theorem 1 does not carry over.
+P(T) = ζ(1−α₁+α₂) Σ_{q₀≥1} φ(q₀)⁻¹ Σ*_{ψ mod q₀} τ(ψ̄) Σ_{ρ_ψ} q₀^{ρ_ψ−1−α₂} E_ψ(ρ_ψ−α₁) L(ρ_ψ−α₁, ψ) x^{ρ_ψ−α₁}/(ρ_ψ−α₁),
+
+E_ψ(ρ_ψ−α₁) = Π_{p∤q₀} (1 − (ψ̄(p) p^{ρ_ψ−1−α₂} − p^{−1+α₁−α₂})/(p−1)).
+
+Here ψ runs over primitive characters, τ is the Gauss sum and x = T/2π. At q₀ = 1 this is the k = 1 term times an Euler product. Two features can be tested directly:
+- For real shifts, the real part of P comes from even characters, including ζ, and the imaginary part from odd ones (conductors 3, 4, 7, 8, …). So ζ's own zeros cannot explain Im E at all. That is why our earlier ζ-only candidates failed.
+- The conductor sum converges like Σ q₀^{−1−2α₂} log q₀, which is slow when α₂ is small.
+
+We tested it with α₁ = −0.2 and α₂ from 1.2 down to 0.2. The test uses:
+- the zeros of all primitive L-functions of conductor ≤ 12, up to height 100 (3,180 zeros, [`scripts/lzeros.py`](scripts/lzeros.py));
+- ζ(ρ+α₂) at the 2 million zeros for the new shifts ([`scripts/run_shifts_b.py`](scripts/run_shifts_b.py); evaluator checked against Arb to 10⁻⁹ in [`results/validate_shift.log`](results/validate_shift.log));
+- the same smoothing as in §1.
+
+Correlation of the smoothed E/x^{0.7} with P ([`scripts/bsweep.py`](scripts/bsweep.py), [`results/bsweep.log`](results/bsweep.log)):
+
+| α₂ | Re: q₀ = 1 only | Re: q₀ ≤ 12 | Im: q₀ ≤ 12 |
+|---|---|---|---|
+| 1.2 | 0.958 | 0.981 | 0.954 |
+| 0.8 | 0.816 | 0.899 | 0.898 |
+| 0.5 | 0.656 | 0.798 | 0.824 |
+| 0.35 | 0.514 | 0.672 | 0.784 |
+| 0.2 | 0.387 | 0.533 | 0.746 |
+
+At α₂ = 1.2 we also fitted each conductor group (1, 3, 4, 5, 7–8, 9–12) with its own scale. The fitted scales are 0.89–1.01, so the formula is right including its normalisation ([`scripts/bsplit.py`](scripts/bsplit.py), [`results/bsplit.log`](results/bsplit.log)). The report's quoted value for the χ₋₄ coefficient is smaller than the formula by a factor 1 + 2^{−1.4}, apparently a slip. The data favour the formula: the fitted χ₋₄ scale is 0.89, where the quoted value would need 0.73. As α₂ decreases the fit degrades, as the slow convergence over conductors predicts. At α₂ = 0.2 the predicted size is still T^{0.7}, and the data are of that size: the RMS of the smoothed E/x^{0.7} is 0.36.
+
+For Re α₂ > 1 the same report gives a proof, under GRH, that the error is not O(T^θ) for θ < 1/2 − Re α₁. The proof runs through an exact Laplace identity with additive twists. We have not checked it, and it lies outside the conjecture's range |Re α_j| < 1/4. Inside that range the identity no longer converges absolutely, and a proof is open.
+
+**Both shifts negative.** Now both factors must be swapped. The Laplace kernel becomes a Bessel function with the nonlinear twist e(2√n), and the Landau argument of Theorem 1 does not go through. Gemini's heuristic predicts an error of size T^{1/2+Σ₋}√(log T) with no almost-periodic structure. The error in the data is large but noisy ([`scripts/k2scale.py`](scripts/k2scale.py)). We have neither a proof nor a testable formula.
 
 ### 4. The same term in the ratios conjecture
 
@@ -148,6 +173,7 @@ We also compared the derivative moments ζ', ζ'', ζ'², ζ'ζ'', ζ''², ζ'³
   5. Tests: [`compare.py`](scripts/compare.py), [`bias.py`](scripts/bias.py), [`test_shift.py`](scripts/test_shift.py), [`explicit1s.py`](scripts/explicit1s.py), [`k2scale.py`](scripts/k2scale.py).
   6. The ratio integral: [`ratio_test.py`](scripts/ratio_test.py) `200000 0.01 0.05 -0.2,0.2` (about 6 minutes), then [`ratio_analyze.py`](scripts/ratio_analyze.py) and [`ratio_laplace.py`](scripts/ratio_laplace.py).
   7. Lemma 1 on 2 million zeros: [`laplace_check.py`](scripts/laplace_check.py).
+  8. k = 2, one negative shift: [`run_shifts_b.py`](scripts/run_shifts_b.py) (4 more shifts, 2 minutes), [`lzeros.py`](scripts/lzeros.py) `12 100 -0.2` (Dirichlet L-zeros, 3 minutes), then [`bsweep.py`](scripts/bsweep.py) and [`bsplit.py`](scripts/bsplit.py).
 - [`results/`](results/): the logs quoted above.
 
 ## Credits and literature
@@ -157,7 +183,8 @@ We also compared the derivative moments ζ', ζ'', ζ'², ζ'ζ'', ζ''², ζ'³
 - the sharp Ω theorem;
 - the single-jump proposition;
 - the k = 2 heuristics;
-- in a second report, Theorem 5 and an independent proof of the k = 1 Ω result.
+- in a second report, Theorem 5 and an independent proof of the k = 1 Ω result;
+- in a third report, the k = 2 explicit term over Dirichlet L-zeros (§3), the claimed proof for Re α₂ > 1, and the Bessel-kernel analysis of the both-negative case.
 
 **Claude.**
 - the numerics and the errata;
