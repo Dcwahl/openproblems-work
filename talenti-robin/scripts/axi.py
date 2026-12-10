@@ -26,10 +26,10 @@ def make_mesh(Rfun, n):
     m = fem.MeshTri(Q.T, T.T)
     return m
 
-def solve(Rfun, N, beta, n=60, f=None):
+def solve(Rfun, N, beta, n=60, f=None, intorder=6):
     """returns mesh, basis, P2 coefficients of the solution with source f(x, rho) (default 1)"""
     m = make_mesh(Rfun, n)
-    e = fem.ElementTriP2(); ib = fem.Basis(m, e, intorder=6)
+    e = fem.ElementTriP2(); ib = fem.Basis(m, e, intorder=intorder)
     w = N - 2
     @fem.BilinearForm
     def a(u, v, p): return dot(grad(u), grad(v)) * p.x[1] ** w
@@ -38,7 +38,7 @@ def solve(Rfun, N, beta, n=60, f=None):
     # Robin part: boundary facets not on the axis
     fb = m.boundary_facets(); mid = m.p[:, m.facets[:, fb]].mean(axis=1)
     curved = fb[mid[1] > 1e-12]
-    fbasis = fem.FacetBasis(m, e, facets=curved, intorder=8)
+    fbasis = fem.FacetBasis(m, e, facets=curved, intorder=intorder + 2)
     @fem.BilinearForm
     def rb(u, v, p): return beta * u * v * p.x[1] ** w
     K = a.assemble(ib) + rb.assemble(fbasis); F = l.assemble(ib)
@@ -64,8 +64,8 @@ def ball_psi_quantities(R, N, beta):
         return N * wN * (c * r**N / N - r ** (N + 2) / (2 * N * (N + 2)))
     return mu, H
 
-def compare(Rfun, N, beta, n=60, nt=400):
-    m, ib, psi = solve(Rfun, N, beta, n)
+def compare(Rfun, N, beta, n=60, nt=400, intorder=6):
+    m, ib, psi = solve(Rfun, N, beta, n, intorder=intorder)
     v, wt = distribution(ib, psi, N)
     vol = wt.sum(); R = ball_R(vol, N); muB, HB = ball_psi_quantities(R, N, beta)
     o = np.argsort(-v); vs = v[o]; cw = np.cumsum(wt[o]); cvw = np.cumsum(wt[o] * vs)
@@ -79,10 +79,10 @@ def compare(Rfun, N, beta, n=60, nt=400):
                T_O=cvw[-1], T_B=HB(0.0))
     return out
 
-def rearr_compare(Rfun, N, beta, n=40, ns=400):
+def rearr_compare(Rfun, N, beta, n=40, ns=400, intorder=6):
     """psi_Omega^*(sigma) vs psi_B^*(sigma) and cumulative integrals, sigma in (0, |Omega|).
     returns max_sigma psi_O*/psi_B* - 1 (pointwise test) and max_sigma int_0^sigma psi_O* / int_0^sigma psi_B* - 1 (concentration test)"""
-    m, ib, psi = solve(Rfun, N, beta, n)
+    m, ib, psi = solve(Rfun, N, beta, n, intorder=intorder)
     v, wt = distribution(ib, psi, N)
     o = np.argsort(-v); v = v[o]; wt = wt[o]; cw = np.cumsum(wt); vol = cw[-1]
     R = ball_R(vol, N); wN = np.pi ** (N / 2) / gamma(N / 2 + 1)

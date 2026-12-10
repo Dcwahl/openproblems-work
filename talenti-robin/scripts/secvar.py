@@ -3,7 +3,7 @@ Perturbation r = 1 + eps Y_k + eps^2 g, volume kept equal to |B_1|, Y_k a degree
 Formal expansion: Phi_s(Omega_eps) - Phi_s(B_1) = eps^2 |B_r| E(r) + O(eps^3) for s = |B_r|, r < 1 fixed, with
     E(r) = c0 + (A^2 N^2 / 2) r^(2k-2),   A = (1+b)/(N(k+b)),   c0 = -Q/(N b),
     Q = k(1+b)(b-N+1)/(k+b) + (N - 1 + b(N-2) + k(k+N-2))/2.
-c0 is also the second-order change of max psi, and P(r) = d(s E)/ds = c0 + (A^2 N^2/2) r^(2k-2) (N+2k-2)/N is the
+for k >= 2, c0 is also the second-order change of max psi (for k = 1 the maximiser shifts and the change is 0), and P(r) = d(s E)/ds = c0 + (A^2 N^2/2) r^(2k-2) (N+2k-2)/N is the
 second-order change of psi^*(s) (pointwise rearrangement).
 usage: secvar.py            -> symbolic sign check
        secvar.py N beta n   -> finite-element check of the formula (k = 2)"""
