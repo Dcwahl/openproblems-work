@@ -1,0 +1,68 @@
+### (a) Errors, Gaps, and Imprecisions (by exact step)
+
+There are **no fatal errors**; all main claims are valid. The exact slips and omitted justifications are:
+
+1. **Remark after Claim 2 (reversed ordering of $a,b$):**
+   - States `a <= w <= h <= b`. By the Conjecture's definition $a = (P + \sqrt{P^2-16A})/4 \ge b = (P - \sqrt{P^2-16A})/4$, so for $w \le h$ the ordering is **$b \le w \le h \le a$** (as correctly stated in Claim 2b(ii)).
+2. **Claim 1, Setting & step (i) (self-adjointness for $m>0$, corner cutoff radius, side approximation):**
+   - *Self-adjointness:* Le Treust–Ourmières-Bonafos (2018) treats $m = 0$; self-adjointness on the same domain $D$ for $m > 0$ follows immediately by Kato–Rellich since $m\sigma_3$ is bounded self-adjoint (and anti-unitary charge conjugation $C(u_1,u_2) = (\bar u_2, \bar u_1)$ preserves $D$ and satisfies $CH = -HC$, giving spectral symmetry for all $m \ge 0$). Note also that the form identity in 1(i) holds on $D \subset H^1$ for *any* polygon; **convexity** is used so that $H$ is self-adjoint on $D$ (reentrant corners $\omega \in (\pi, 2\pi)$ admit $L^2 \setminus H^1$ modes $\sim r^{\pi/(2\omega)-1/2}$).
+   - *Logarithmic cutoff:* $\int |u|^2 / (r^2 \log^2 r) < \infty$ requires restricting to a small neighborhood $r < r_0 < 1$ of each corner (to avoid $\log r = 0$ at $r = 1$).
+   - *"Flattening on each side" & limit passage:* Polygon sides are already flat; what is needed after the scalar corner cutoff (which preserves $u_2 = i\nu u_1$ because the cutoff is real scalar) is a scalar partition of unity isolating the interior and each side away from corners, rigid rotation of that side to $\mathbb{R}^2_+$, and decoupling $w_\pm = u_2 \mp i\nu u_1$ into $w_+ \in H^1_0(\mathbb{R}^2_+)$ and $w_- \in H^1(\mathbb{R}^2_+)$ so smooth approximations preserve $w_+ = 0$ on the side and vanish near corners. Passing the identity to the $H^1$-limit also uses continuity of the trace $H^1(\Omega) \to L^2(\partial\Omega)$. (Minor notation clash: $\nu = n_1 + in_2$ in 1(i) vs. $\nu_1(t)$ in Setting.)
+3. **Claim 1, step (iv) (implicit steps in $\mu_R(m) \uparrow \lambda_D$):**
+   - Monotone convergence of the closed forms $q_m(v) = \|\nabla v\|_{L^2(\Omega)}^2 + m\|v\|_{L^2(\partial\Omega)}^2$ on $H^1(\Omega)$ gives *strong resolvent convergence* to $q_\infty(v) = \|\nabla v\|^2$ on $\{v \in H^1(\Omega) : \sup_m q_m(v) < \infty\} = \{v \in H^1(\Omega) : \operatorname{tr}_{\partial\Omega} v = 0\}$. Two facts are implicitly used: (1) on a Lipschitz domain, $\{v \in H^1(\Omega) : \operatorname{tr}_{\partial\Omega} v = 0\} = H^1_0(\Omega)$; (2) compactness of $H^1(\Omega) \hookrightarrow L^2(\Omega)$ upgrades monotone strong resolvent convergence to norm resolvent (hence lowest-eigenvalue) convergence. *(Alternatively, weak $H^1$ compactness + Rellich compactness applied directly to normalized Robin ground states $v_m$ gives $\liminf_{m\to\infty}\mu_R(m) \ge \lambda_D$ in four lines without form-convergence theorems.)*
+4. **Claim 2, Proof (undefined symbol):**
+   - $g$ is used in $\|\nabla u\|^2 = \csc^2(\theta)\|\phi'\|^2\|g\|^2 + \dots$ without defining $g(t) := \sin(\pi t/h)$.
+5. **Claim 2b, step (iv) (endpoint $y = \pi/2$):**
+   - Writes $y = \pi - \nu_1(t) \in (0, \pi/2]$ in $\psi(t) = \frac{2\sin^2(y)\tan(y)}{2\pi - 2y + \sin(2y)}$. At $t = 0$ ($y = \pi/2$), $\tan(\pi/2)$ and $\psi(0) = \nu_1(0)\nu_1'(0)/0$ blow up ($\psi(t) \sim 1/t \to +\infty$, whereas $2m\psi(mx) \to 2/x$). Restrict to $m > 0$, $t > 0$, $y \in (0, \pi/2)$, and use continuity of $\Delta(m)$ at $m = 0$.
+6. **Claim 2b, step (v) (domain of $b$ in "iff"):**
+   - States `(b - r)((3+8r)b - 5r) >= 0, which holds for all b <= r iff r <= 1/4`. The actual geometric range of $b$ is $(r/(1+r), r]$, not $(-\infty, r]$. Both equivalences are true (for sufficiency $(-\infty, r] \supset (r/(1+r), r]$ suffices; for necessity on $(r/(1+r), r]$, when $r > 1/4$ one has $\max(\frac{r}{1+r}, \frac{5r}{3+8r}) < r$, so the quadratic is negative near $r^-$).
+7. **Claim 3 (conformity, distinct trial spinors, and arithmetic):**
+   - Must state that the piecewise-quadratic spinor (and Dirichlet $P_2$ trial function) is **globally continuous** ($C^0$-conforming on a triangulation of $Q$) and **nonzero**; discontinuous piecewise quadratics are not in $H^1(Q)$, hence not in $D$ or $H^1_0(Q)$. (For $u \in C^0(\overline{Q}) \cap P_2(\mathcal{T}_h)$ vanishing at corners and satisfying $u_2 = i\nu_j u_1$ at side nodes, $(u_2 - i\nu_j u_1)|_e$ is a 1D quadratic vanishing at 3 nodes of each boundary mesh edge $e$, hence vanishes identically on $\partial Q$, so $u \in D$ holds *exactly*.)
+   - Notation $U(m_{k+1})$ should allow a different conforming trial spinor $u^{(k+1)} \in D \setminus \{0\}$ at each $m_{k+1}$.
+   - Note that $U_D \le f(m_K)$ can never hold for finite $m_K$ if $Q$ is a rectangle (since $\lambda_D(R_{a,b}) = \lim_{m\to\infty} f(a,b;m) > f(a,b;m_K)$), and turning the numerical test on a given $Q$ into a *rigorous proof* requires interval/exact arithmetic for $U(m_{k+1}), U_D, (a,b)$, and $\nu_1$.
+
+---
+
+### (b) Correctness of Each Claim (and Step-by-Step Check of Claim 2b)
+
+- **Claim 1:** **Correct.** (Answers **Question 1**: yes, the identity in 1(i) is exact on convex polygons, the logarithmic-cutoff density argument is adequate, and $E(m) \to \lambda_D$ is valid; details in (a).2–3 above.) Note Claim 1 establishes the reduction for *convex* quadrilaterals.
+- **Claim 2:** **Correct.** Every geometric factor check passes: $J = \det\begin{pmatrix}1 & \cot\theta\\ 0 & 1\end{pmatrix} = 1$; $\nabla_x = (\partial_s,\, \partial_t - \cot\theta\,\partial_s)$; outward normals on $s=l,0$ are $\pm(\sin\theta, -\cos\theta)$, giving $n_1 + in_2 = \mp i e^{i\theta}$ and $i(n_1+in_2) = \pm e^{i\theta}$; with $U = \operatorname{diag}(1, -ie^{i\theta})$ and $\phi_2 = \pm i\phi_1$ at $s=l,0$, $u = g(t)U\phi(s)$ satisfies the BC on $s=0,l$ and vanishes on $t=0,h$; boundary arclength is $dt/\sin\theta$, and $\frac{m}{\sin\theta} = \csc^2(\theta)\mu$ with $\mu = m\sin\theta$, $\mu l = mw$, $l\sin\theta = w$. (This is the finite-mass Dirac analog of Hersch's 1966 Dirichlet bound $\lambda_D \le \pi^2(1/w^2 + 1/h^2)$.)
+- **Claim 2b:** **Correct.** Step-by-step check:
+  - **(i) Correct:** $\nu_1(mx) \in [\pi/2, \pi)$ is nondecreasing in $x > 0$, so $K_m(x) = (\pi^2 - \nu_1(mx)^2)/x^2 > 0$ strictly decreases in $x > 0$; for $x \le y$, $(\pi^2/x^2 + G_m(y)) - (G_m(x) + \pi^2/y^2) = K_m(x) - K_m(y) \ge 0$.
+  - **(ii) Correct:** Side lengths are $w/\sigma, h/\sigma$, giving $A = wh/\sigma = ab$ and $P/2 = (w+h)/\sigma = a+b$. Since $q(z) := (z-a)(z-b) = z^2 - \frac{w+h}{\sigma}z + \frac{wh}{\sigma}$ satisfies $q(w) = w^2(1 - 1/\sigma) \le 0$ and $q(h) = h^2(1 - 1/\sigma) \le 0$, both $w, h \in [b, a]$, so $b \le w \le h \le a$.
+  - **(iii) Correct:** By (i), $f(w,h;m) = G_m(w) + \pi^2/h^2$ ($w \le h$) and $f(a,b;m) = G_m(b) + \pi^2/a^2$ ($b \le a$), so $f(w,h;m) \le f(a,b;m) \iff \Delta(m) \ge \pi^2(1/h^2 - 1/a^2)$.
+  - **(iv) Correct (with $y \in (0, \pi/2)$ for $t > 0$):** Differentiating $\tan(\nu)/\nu = -1/t$ gives $\frac{\nu\sec^2\nu - \tan\nu}{\nu^2}\nu_1' = \frac{1}{t^2} = \frac{\tan^2\nu}{\nu^2}$, hence $(\nu - \sin\nu\cos\nu)\nu_1' = \sin^2\nu$, i.e., $\nu_1'(t) = \frac{2\sin^2\nu}{2\nu - \sin(2\nu)}$. Then $\partial_m G_m(x) = \frac{2\nu_1(mx)\nu_1'(mx)}{x} = 2m\psi(mx)$. Substituting $\nu = \pi - y$ ($y \in (0, \pi/2)$) gives $\nu_1(t)/t = -\tan\nu = \tan y$ and $2\nu - \sin(2\nu) = 2\pi - 2y + \sin(2y) =: D(y) > \pi > 0$. Since $2\sin^2(y)\tan(y) > 0$ strictly increases on $(0, \pi/2)$ and $D'(y) = -2 + 2\cos(2y) = -4\sin^2(y) < 0$, $\psi(t)$ strictly decreases on $(0,\infty)$. Since $0 < mb \le mw$ for $m > 0$, $\Delta'(m) = 2m(\psi(mb) - \psi(mw)) \ge 0$.
+  - **(v) Correct (algebra verified):** At $m = 0$, $\nu_1(0) = \pi/2 \implies G_0(x) = \pi^2/(4x^2)$. Setting $h = 1$, $r = w \in (0,1]$, $u = 1/\sigma \in [1,\infty)$: $b^2 - (1+r)ub + ru = 0 \implies u = \frac{b^2}{(1+r)b - r}$. As $u$ goes from $1$ to $\infty$, the smaller root $b(u) = \frac{2r}{(1+r) + \sqrt{(1+r)^2 - 4r/u}}$ decreases bijectively from $r$ to $\frac{r}{1+r}$, and $\frac{1}{a} = \frac{b}{ru} = \frac{(1+r)b - r}{rb}$. Multiplying $\frac{1}{4b^2} - \frac{1}{4r^2} - 1 + \frac{((1+r)b-r)^2}{r^2b^2} \ge 0$ by $4r^2b^2 > 0$ yields
+    $$r^2 - b^2 - 4r^2b^2 + 4\big((1+2r+r^2)b^2 - 2r(1+r)b + r^2\big) = (3+8r)b^2 - 8r(1+r)b + 5r^2 = (b-r)\big((3+8r)b - 5r\big) \ge 0.$$
+    Its roots are $r$ and $\frac{5r}{3+8r}$, so nonnegativity holds for all $b \in (r/(1+r), r]$ (and all $b \le r$) iff $\frac{5r}{3+8r} \ge r \iff 5 \ge 3 + 8r \iff r \le 1/4$.
+  - **(vi) Correct:** Since $\frac{a+b}{ab} = \frac{w+h}{wh} = \frac{1}{w} + \frac{1}{h}$ and $ab = \frac{wh}{\sigma}$,
+    $$\frac{1}{b^2} + \frac{1}{a^2} - \frac{1}{w^2} - \frac{1}{h^2} = \left(\frac{1}{w} + \frac{1}{h}\right)^2 - \frac{2\sigma}{wh} - \frac{1}{w^2} - \frac{1}{h^2} = \frac{2(1-\sigma)}{wh} > 0 \quad (\sigma < 1),$$
+    and $\Delta(m) \uparrow \pi^2(1/b^2 - 1/w^2)$.
+- **Claim 3:** **Correct** (with $C^0$-conformity and non-vanishing stated explicitly): for $m \in [m_k, m_{k+1}]$, $E(m) \le E(m_{k+1}) \le U(m_{k+1}) \le f(m_k) \le f(m)$; for $m \ge m_K$, $E(m) \le \lambda_D(Q) \le U_D \le f(m_K) \le f(m)$.
+
+---
+
+### (c) Answers to Questions 2 & 3 and Literature
+
+**Question 2 (Antunes–Freitas quadrilateral conjecture after 2010):**
+To the best of my knowledge (high confidence, though I cannot completely rule out a very recent or obscure paper), **the conjecture $\lambda_D(Q) \le \frac{\pi^2(P^2 - 8A)}{4A^2}$ remains open** (neither proved nor disproved, even for convex quadrilaterals):
+- It is known for parallelograms (already immediate from Hersch 1966, as in Claim 2b(vi)) and a slightly wider subclass of quadrilaterals (Freitas–Siudeja 2010, Theorem 1.1 & Remark 1.3).
+- Note that it *cannot* hold on the larger class of all planar convex sets of given $(A,P)$: by Ftouhi–Lamboley (2021), maximizers of $\lambda_D$ among convex sets of fixed $(A,P)$ are $C^{1,1}$ domains (for instance, cutting tiny corners off a square and stretching to restore $(A,P)$ strictly increases $\lambda_D$ beyond $2\pi^2$), so any proof must essentially use the $4$-gon constraint. Steiner symmetrization (Pólya–Szegő 1951) also fails because it decreases both $\lambda_D$ and $P$ at fixed $A$.
+- Antunes, Bento, and Krejčiřík (2024) themselves state the Dirac quadrilateral bound as an open conjecture whose $m \to \infty$ limit (by Claim 1) is this inequality.
+
+**Question 3 (Does the rectangle maximize $\lambda_1(m)$ among convex quadrilaterals of given $(A,P)$?):**
+**Not known—and open for general $m \ge 0$.** Two structural points connect it directly to Claim 1 and existing literature:
+1. *Implies Question 2 on convex quadrilaterals:* If $\lambda_1(Q;m) \le \lambda_1(R_{a,b};m)$ held for unboundedly large $m$, then $E_Q(m) \le E_{R_{a,b}}(m)$; sending $m \to \infty$ via Claim 1 gives $\lambda_D(Q) \le \lambda_D(R_{a,b}) = \frac{\pi^2(P^2 - 8A)}{4A^2}$, the open Antunes–Freitas conjecture for convex quadrilaterals.
+2. *Strictly stronger than ABK's Conjecture for every finite $m \ge 0$:* On $R_{a,b}$, the 2D infinite-mass Dirac operator does not separate into $(1\text{D Dirac}) \times (1\text{D Dirichlet})$, so $E_{R_{a,b}}(m) < f(a,b;m)$ strictly. Even optimizing $\lambda_1(m)$ *within the 1-parameter family of rectangles* of fixed area or perimeter (showing the square minimizes $\lambda_1(m)$) is nontrivial and was posed and only partially solved analytically in Briet–Krejčiřík (2022). I am confident no proof exists in the literature for convex quadrilaterals of fixed $(A,P)$, even at $m = 0$.
+
+**Verified Citations (confident):**
+- **P. R. S. Antunes, F. Bento, and D. Krejčiřík**, *"Numerical optimisation of Dirac eigenvalues"*, J. Phys. A: Math. Theor. **57** (2024), no. 47, 475203 (arXiv:2403.18556).
+- **L. Le Treust and T. Ourmières-Bonafos**, *"Self-adjointness of Dirac operators with infinite mass boundary conditions in sectors"*, Ann. Henri Poincaré **19** (2018), no. 5, 1465–1487.
+- **P. Antunes and P. Freitas**, *"New bounds for the principal Dirichlet eigenvalue of planar regions"*, Experiment. Math. **15** (2006), no. 3, 333–342.
+- **P. Freitas and B. Siudeja**, *"Bounds for the first Dirichlet eigenvalue of triangles and quadrilaterals"*, ESAIM: Control Optim. Calc. Var. **16** (2010), no. 3, 648–676 (esp. Remark 1.3).
+- **J. Hersch**, *"Contraintes rectilignes parallèles et valeurs propres de membranes vibrantes"*, Z. Angew. Math. Phys. **17** (1966), 457–460. *(Dirichlet $m \to \infty$ case of Claim 2.)*
+- **P. R. S. Antunes, R. D. Benguria, V. Lotoreichik, and T. Ourmières-Bonafos**, *"A variational formulation for Dirac operators in bounded domains. Applications to spectral geometric inequalities"*, Comm. Math. Phys. **386** (2021), no. 2, 781–818.
+- **P. Briet and D. Krejčiřík**, *"Spectral optimisation of Dirac rectangles"*, J. Math. Phys. **63** (2022), no. 1, 013502.
+- **E. Makai**, *"On the principal frequency of a membrane and the inradius of convex domains"*, Acta Math. Acad. Sci. Hungar. **13** (1962), 191–196.
+- **I. Ftouhi and J. Lamboley**, *"Blaschke–Santaló diagram for volume, perimeter, and first Dirichlet eigenvalue"*, SIAM J. Math. Anal. **53** (2021), no. 2, 1670–1710.
+- **B. Simon**, *"A canonical decomposition for quadratic forms with applications to monotone convergence theorems"*, J. Funct. Anal. **28** (1978), no. 3, 377–385; **P. Grisvard**, *Elliptic Problems in Nonsmooth Domains*, Pitman, Boston, 1985 (Theorem 1.5.1.5 for $H^1_0$ trace characterization on Lipschitz domains).
