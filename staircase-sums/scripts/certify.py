@@ -16,6 +16,7 @@ import sys, math, json
 from fractions import Fraction as Fr
 import numpy as np
 from renorm import Renorm, compose
+from qd import QD
 def find_period(p, q, maxlev=5000):
     R = Renorm(p, q); seen = {R.key(): 0}
     while R.level < maxlev:
@@ -30,8 +31,8 @@ def certify(p, q, maxlev=5000, max_iter=2000, debug=False):
     R = Renorm(p, q)
     for _ in range(n0): R.step()
     base = list(R.data); nc = len(base)
-    R.track_words()
-    for _ in range(L): R.step()
+    R.track_words(); scale = QD(1)
+    for _ in range(L): R.step(); scale = scale * R.lam    # product of the Rauzy scale factors over one period
     words = list(R.words)
     for c in range(nc):                                   # the words reproduce the composed data
         d = base[words[c][0]]
@@ -40,9 +41,6 @@ def certify(p, q, maxlev=5000, max_iter=2000, debug=False):
     R.track_words()
     for _ in range(L): R.step()
     assert list(R.words) == words                          # same words in the next period
-    Amat = np.zeros((nc, nc), dtype=np.int64)
-    for c, w in enumerate(words):
-        for i in w: Amat[c, i] += 1
     s = [d[1] for d in base]; P = 1; Wd = [list(w) for w in words]
     def apply(sv, W): return [sum(sv[i] for i in w) for w in W]
     while apply(s, Wd) != s:                              # lengthen the period until the sums are constant
@@ -65,14 +63,23 @@ def certify(p, q, maxlev=5000, max_iter=2000, debug=False):
         raise RuntimeError('no cyclicity')
     lp, j1p, cp, hp = cyc(Wmax, [d[2] for d in base], max)
     lm, j1m, cm, hm = cyc(Wmin, [d[3] for d in base], min)
-    A2 = np.zeros((nc, nc))
+    A2 = np.zeros((nc, nc), dtype=np.int64)
     for c, w in enumerate(Wd):
         for i in w: A2[c, i] += 1
-    rho = max(abs(np.linalg.eigvals(A2)))
-    primitive = bool((np.linalg.matrix_power((A2 > 0).astype(np.int64), nc) > 0).all())
+    B = A2 > 0                                             # primitivity: B^k > 0 for k = Wielandt bound nc^2 - 2nc + 2
+    for _ in range(max(1, math.ceil(math.log2(nc * nc)))): B = (B.astype(np.int64) @ B.astype(np.int64)) > 0
+    primitive = bool(B.all())
+    # Exact Perron root: the normalised cell lengths repeat after P*L steps, so the absolute length vector l satisfies
+    # l = (prod of scale factors) * A2^T l with l > 0; by Perron-Frobenius rho = 1 / prod.
+    rho_exact = QD(1)
+    for _ in range(P): rho_exact = rho_exact / scale
+    rho = float(rho_exact)
+    assert abs(rho / max(abs(np.linalg.eigvals(A2.astype(float)))) - 1) < 1e-9, 'exact and numerical Perron roots differ'
+    ok = primitive and lp > 0 > lm and rho > 1
     if debug: return dict(base=base, Wd=Wd, s=s, Wmax=Wmax, Wmin=Wmin, lp=lp, lm=lm, nc=nc, n0=n0)
-    return {'r': '%d/%d' % (p, q), 'D': p * p - 4 * q * q, 'status': 'certified', 'n0': n0, 'L': L * P, 'cells': nc,
-            'lam_plus': str(lp), 'lam_minus': str(lm), 'rho': float(rho), 'rate_plus': float(lp) / math.log(rho),
+    return {'r': '%d/%d' % (p, q), 'D': p * p - 4 * q * q, 'status': 'certified' if ok else 'computed, no conclusion',
+            'n0': n0, 'L': L * P, 'cells': nc, 'lam_plus': str(lp), 'lam_minus': str(lm), 'rho': rho,
+            'rho_exact': [str(rho_exact.a), str(rho_exact.b)], 'rate_plus': float(lp) / math.log(rho),
             'rate_minus': float(lm) / math.log(rho), 'cyclic_max': [j1p, cp], 'cyclic_min': [j1m, cm], 'primitive': primitive,
             'M_left_first': [str(v[0]) for v in hp[:6]], 'm_left_first': [str(v[0]) for v in hm[:6]],
             'h_left_first': h_left(base, Wd, 6)}

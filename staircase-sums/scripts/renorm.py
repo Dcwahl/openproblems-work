@@ -64,6 +64,6 @@ class Renorm:
         else:     new = two(QD(0), A, B) + keep(A, B); lam = B; nA = A
         s.u = [x / lam for x, _, _ in new] + [QD(1)]
         s.data = [d for _, d, _ in new]; s.words = [w for _, _, w in new] if W else None
-        s.A = nA / lam; s.level += 1
+        s.A = nA / lam; s.lam = lam; s.level += 1
         assert all(s.u[i] < s.u[i + 1] for i in range(len(s.u) - 1)) and any(x == s.A for x in s.u)
     def key(s): return (s.A.key(), tuple(x.key() for x in s.u))
