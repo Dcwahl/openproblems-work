@@ -1,0 +1,25 @@
+1. exact walk vs 60-digit arithmetic
+   r = 61/9: 2000 terms agree
+   r = 7/2: 2000 terms agree
+   r = 11/3: 2000 terms agree
+   r = 23/7: 2000 terms agree
+2. certified recursion vs brute force
+   r = 7/2: 4 periods agree (walk length 181798), lam+ = 1/2, lam- = -1/2
+   r = 11/3: 4 periods agree (walk length 1694199), lam+ = 1/2, lam- = -1/2
+   r = 9/4: 4 periods agree (walk length 992676), lam+ = 3/4, lam- = -3/4
+   r = 11/5: 9 periods agree (walk length 1148855), lam+ = 1/3, lam- = -1/3
+   r = 13/5: 5 periods agree (walk length 1788005), lam+ = 1, lam- = -1
+   r = 17/6: 3 periods agree (walk length 1917798), lam+ = 1, lam- = -1
+   r = 23/7: 3 periods agree (walk length 144095), lam+ = 2, lam- = -2
+3. certificates
+   r = 7/2: L = 10, lam+ = 1/2, lam- = -1/2, rate = +0.1306 / -0.1306 per log n
+   r = 9/2: L = 18, lam+ = 1/2, lam- = -1/2, rate = +0.0900 / -0.0900 per log n
+   r = 7/3: L = 6, lam+ = 1/2, lam- = -1/2, rate = +0.2092 / -0.2092 per log n
+   r = 8/3: L = 7, lam+ = 1/2, lam- = -1/2, rate = +0.1806 / -0.1806 per log n
+   r = 9/4: L = 10, lam+ = 3/4, lam- = -3/4, rate = +0.1790 / -0.1790 per log n
+   r = 11/5: L = 4, lam+ = 1/3, lam- = -1/3, rate = +0.2127 / -0.2127 per log n
+   r = 17/6: L = 26, lam+ = 1, lam- = -1, rate = +0.1572 / -0.1572 per log n
+   r = 15/7: L = 10, lam+ = 1, lam- = -1, rate = +0.3035 / -0.3035 per log n
+   r = 17/8: L = 10, lam+ = 1, lam- = -1, rate = +0.2612 / -0.2612 per log n
+   r = 19/9: L = 14, lam+ = 1, lam- = -1, rate = +0.2007 / -0.2007 per log n
+ok: all checks passed

@@ -1,0 +1,20 @@
+name: Staircase sums checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: staircase-sums/scripts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install numpy
+        run: pip install numpy==2.5.5
+      - name: Exact walk, certificates vs brute force, certificate set
+        run: python verify.py
