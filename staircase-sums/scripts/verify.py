@@ -7,6 +7,7 @@ import sys, decimal, numpy as np
 from fractions import Fraction as Fr
 from walk import qS_chunk
 from certify import certify
+from qd import QD
 decimal.getcontext().prec = 60
 print('1. exact walk vs 60-digit arithmetic')
 for p, q in [(61, 9), (7, 2), (11, 3), (23, 7)]:
@@ -102,4 +103,53 @@ for name, x in [('a(7/2)', (7 + msqrt(33)) / 4), ('a(11/5)', (11 + msqrt(21)) / 
     g = [lemma_b_gap(x, N) for N in (1, 7, 40, 120)]
     assert max(u for u, _ in g) < mpf(10) ** -45 and max(v for _, v in g) < mpf(10) ** -30, (name, g)
     print('   x = %s: identity holds to %s, integral of F = x kappa(x) to %s' % (name, mp.nstr(max(u for u, _ in g), 3), mp.nstr(max(v for _, v in g), 3)))
+print('7. integer r (PROOF.md, Theorem 3): the step functions F_j against brute force, and exact certificates')
+from intcase import setupF, uv, brute_d, certify_class
+for per, vol, nmax in [(6, 4, 30), (10, 20, 20), (12, 18, 12)]:
+    r, a, delta, beta, Fj = setupF(per, vol); u, v = uv(per, a)
+    assert u + v == per and u * v == vol
+    for j in range(per):
+        F, pts, vals, mean, jumps = Fj(j)
+        assert mean == 0, (per, vol, j)                                  # F_j has mean exactly 0
+        assert (not jumps) == ((j * beta).denominator == 1), (per, vol, j)  # flat exactly when j beta is an integer
+        dprev = brute_d(per, vol, j, u, v); y = QD(0)
+        for n in range(nmax):
+            dn = brute_d(per, vol, (n + 1) * per + j, u, v)
+            assert dn - dprev == F(y), (per, vol, j, n)                  # Lemma I.2, exactly
+            dprev = dn; y = (y + a).frac()
+    print('   per %d vol %d (r = %d, beta = %s): Lemma I.2 exact for all j, n < %d' % (per, vol, r, beta, nmax))
+for per, vol, lam in [(6, 4, 3), (10, 20, 1)]:
+    c = certify_class(per, vol, 1)
+    assert c['status'] == 'certified' and Fr(c['lam_plus']) == lam and Fr(c['lam_minus']) == -lam and abs(c['mu']) < 1e-9, c
+    print('   per %d vol %d, class j = 1: lam+ = %s, lam- = %s, certified: d is unbounded below' % (per, vol, c['lam_plus'], c['lam_minus']))
+print('8. rational a0 and Lemma E (PROOF_rational.md)')
+from math import floor as ffloor
+for per, p, q in [(12, 2, 1), (10, 3, 2), (6, 2, 1), (15, 3, 2)]:
+    L = Fr(p + q, per); u = Fr(per * q, p + q); v = Fr(per * p, p + q); vol = u * v; worst = 0
+    for T in range(1, 1200):
+        cnt = sum(1 + ffloor((T - n * v) / u) for n in range(int(T / v) + 1))
+        dT = cnt - Fr(T * T + per * T) / (2 * vol)
+        worst = max(worst, abs(dT - L * T * (1 - 2 * ((L * T) % 1)) / (2 * p * q)))
+    assert worst <= 1, (per, p, q, worst)
+    print('   Lemma R, per %d, a0 = %d/%d: |d - L T (1 - 2{L T})/(2pq)| <= %s for T < 1200' % (per, p, q, worst))
+sys.path.insert(0, 'experiments/conj123')
+from ech import ech_convex, cap_from_seq
+from genweights import cap_lower_bound
+from residual import N_ell
+# (name, weights, (u, v) of the ellipsoid at a0, whether (6.3) should hold)
+for name, b, bs, uv, holds in [('(6,8) residual, non-monotone', 4, [2, 1, 1, 1, 1], (2, 4), True),
+                               ('E(3,4) residual', 4, [1, 1, 1, 1], (2, 6), True),
+                               ('(8,16) r = 2, non-monotone', 5, [2, 1, 1, 1, 1, 1], (4, 4), False)]:
+    per = 3 * b - sum(bs); vol = b * b - sum(w * w for w in bs)
+    c = ech_convex(b, bs, 1500, slack=4); Tm = int(c[-1]) - 1; cap = cap_from_seq(c, Tm)
+    gaps = []
+    for T in range(3 * vol, min(Tm, 9 * vol)):
+        lb = cap_lower_bound(b, bs, T, span=2)
+        assert lb <= cap[T], (name, T, lb, cap[T])                      # Lemma E's bound is valid
+        gaps.append(Fr(lb) - Fr(T * T + per * T, 2 * vol))
+    g1 = min(gaps[:3 * vol]); g2 = min(gaps[3 * vol:])
+    assert g1 == g2, (name, g1, g2)                                      # LB - S(T) is bounded (periodic)
+    cE = N_ell(uv[0], uv[1], 1500)
+    assert bool((cE <= c).all()) == holds, name                          # (6.3), c_k(E(u,v)) <= c_k(X) for k < 1500
+    print('   %s: weights (%d; %s), per %d, vol %d: Lemma E bound <= cap, LB - S(T) >= %s; (6.3) %s' % (name, b, ','.join(map(str, bs)), per, vol, g1, 'holds' if holds else 'fails'))
 print('ok: all checks passed')

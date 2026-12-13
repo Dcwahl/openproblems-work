@@ -8,7 +8,19 @@ S(n) = C_a(n) + C_{1/a}(n), where C_x(n) = Σ_{k=1}^{n} ({kx} − 1/2).
 
 The paper shows that a staircase forces S to be bounded above along the integers (details below). Duke (2024) proved that |S| is unbounded whenever r is not an integer. He remarks that the one-sided question, which is the one the staircase argument needs, seems quite difficult.
 
-**Result.** For every non-integer r with r² − 4 not a rational square, S is unbounded above and below. The running maximum and minimum grow at exact logarithmic rates: max_{n≤N} S(n) = c₊ log N + O(1) and min_{n≤N} S(n) = c₋ log N + O(1), with c₊ > 0 > c₋. This is the paper's Conjecture 6.16 for these r. Through the paper's Section 6 reduction, it rules out infinite staircases whenever r = per²/vol − 2 is not an integer and r² − 4 is not a rational square. The proof is in Section 6 and [`PROOF.md`](PROOF.md). It extends to C_α + C_ᾱ for every quadratic irrational α whose trace is rational but not an integer (PROOF.md, Theorem 2). Integer r are excluded because S ≡ 0 there.
+**New (2026-12-13): Conjecture 1.23 outside one residual family.** The rest of the Section 6 route is now done, in two new proofs.
+- **[`PROOF_integer.md`](PROOF_integer.md), Theorem 3.** This is the case the paper's footnote 12 leaves open: integer r ≥ 3 with per/vol not an integer. Each residue class of T mod per is a Birkhoff sum of a rotation. The classes' drifts sum to zero, by an all-T Cesàro identity and Beck's formula. A class with j·per/vol not an integer cannot be a coboundary, because e(j·per/vol) would be a rotation eigenvalue. So d(T) is unbounded below.
+- **[`PROOF_rational.md`](PROOF_rational.md).** This file covers three things.
+  - **The reduction for every domain (Lemma E).** A lower bound cap_X(T) ≥ (T² + per·T)/(2vol) − C, from the paper's sequence-subtraction formula (2.7). It holds for every rational convex toric domain, so the reduction does not need Wormleighton's (6.4), which covers only domains with a non-increasing boundary.
+  - **Rational a₀ = p/q (Lemma R).** d(T) = LT(1 − 2{LT})/(2pq) + O(1), with L = (p+q)/per. This is linear in T, of either sign.
+
+**Theorem 4.** Assume PROOF.md and PROOF_integer.md. If a rational convex toric domain has an infinite staircase, then either its moment polygon is a scaling of a reflexive polygon, or a₀ = p/q is rational and, at primitive scale, per = 2(p+q) and vol = 4pq.
+- The second family is never reflexive.
+- It is exactly where the staircase obstruction can vanish. The ellipsoid E(3,4) is an example, so the Section 6 counting cannot close it.
+
+The two new proofs were refereed by separate Claude (Opus) instances, AI models ([`review/opus-integer.md`](review/opus-integer.md), [`review/opus-rational.md`](review/opus-rational.md)). The second referee found the one major gap, that Wormleighton's theorem does not cover non-monotone domains, and supplied Lemma E. Not checked by a person.
+
+**Result (non-integer r, the first proof).** For every non-integer r with r² − 4 not a rational square, S is unbounded above and below. The running maximum and minimum grow at exact logarithmic rates: max_{n≤N} S(n) = c₊ log N + O(1) and min_{n≤N} S(n) = c₋ log N + O(1), with c₊ > 0 > c₋. This is the paper's Conjecture 6.16 for these r. Through the paper's Section 6 reduction, it rules out infinite staircases whenever r = per²/vol − 2 is not an integer and r² − 4 is not a rational square. The proof is in Section 6 and [`PROOF.md`](PROOF.md). It extends to C_α + C_ᾱ for every quadratic irrational α whose trace is rational but not an integer (PROOF.md, Theorem 2). Integer r are excluded because S ≡ 0 there.
 
 The proof has three parts:
 - **Renormalisation.** Along multiples of q, S is a Birkhoff sum of a rotation. Renormalising that rotation exactly turns S into an additive walk on a finite primitive graph. There, the growth rate λ₊ of the running maximum is at least the growth rate μ of the average. Equality is possible only if the walk is a coboundary, which would make S bounded.
@@ -31,16 +43,16 @@ Let X_Ω be a rational convex toric domain, scaled so that Ω is a primitive lat
 
 1. **Theorem 1.13.** If the ellipsoid embedding function has an infinite staircase, it accumulates at a real root a₀ of a² − (per²/vol − 2) a + 1 = 0, and c_X(a₀) = √(a₀/vol). So a₀ + 1/a₀ = r with r = per²/vol − 2.
 2. **Translating to counts.** By ECH capacities this becomes (6.3): ehr_Δ(T) ≥ cap_X(T) for every T ∈ N. The left side counts lattice points in a triangle; the right side counts the ECH capacities of X_Ω that are ≤ T.
-3. **Writing both sides out.** By Wormleighton, cap_X(T) = T²/(2vol) + per·T/(2vol) + Γ for large T. The constant Γ depends only on T mod vol, so it is bounded. If a₀ is irrational, ehr_Δ(T) = T²/(2vol) + per·T/(2vol) + d(T). So a staircase forces d(T) ≥ Γ for all large T.
+3. **Writing both sides out.** Wormleighton proves cap_X(T) = T²/(2vol) + per·T/(2vol) + Γ for large T, with Γ depending only on T mod vol, for domains with a non-increasing boundary. For every rational convex toric domain, Lemma E of PROOF_rational.md gives the one-sided form cap_X(T) ≥ T²/(2vol) + per·T/(2vol) − C. Write ehr_Δ(T) = T²/(2vol) + per·T/(2vol) + d(T). Then a staircase forces d(T) ≥ −C for all large T.
 4. **The key identity (6.15).** d(n·per) = 1 − S(n). The paper writes this as −(C_{a₀}(n) + C_{1/a₀}(n)) with its C summed from k = 0, which adds −1.
 
 So if S is unbounded above, d(n·per) takes arbitrarily negative values and the domain has no infinite staircase.
 
 The hypothesis that a₀ is irrational is the paper's Assumption 6.5. A staircase forces a₀ to be real and positive, so r = a₀ + 1/a₀ ≥ 2. For r ≥ 2 the assumption holds exactly when r² − 4 is not a rational square, since a₀ = (r ± √(r² − 4))/2.
 
-Two cases are not addressed here:
-- **r an integer.** Then S ≡ 0, which includes the reflexive polygons. The non-reflexive polygons with integer r need other arguments (the paper's footnote 12).
-- **r² − 4 a nonzero rational square.** Then a₀ is rational.
+Two cases are not covered by S, and are treated in the new proofs:
+- **r an integer.** Then S ≡ 0, which includes the reflexive polygons. The non-reflexive polygons with integer r are the paper's footnote 12; see PROOF_integer.md.
+- **r² − 4 a nonzero rational square.** Then a₀ is rational; see PROOF_rational.md.
 
 ## 2. Known results
 
@@ -147,8 +159,27 @@ The full proof, with every step written out, is in [`PROOF.md`](PROOF.md). Here 
 
 **Scope.**
 - Conjecture 6.16 also allows a₀ < 0, i.e. r < −2. That case follows because C_{−x} = −C_x.
-- The staircase consequence relies on the reduction in CGHMP §6: Theorem 1.13, Proposition 2.8, (6.3), Wormleighton's formula (6.4), and (6.15). The paper presents that section as evidence towards Conjecture 1.23, and asserts the quadratic and linear terms in (6.4).
-- With this result, the §6 route leaves open only integer r (non-reflexive polygons with integer r) and the case r² − 4 a nonzero rational square (a₀ rational).
+- The staircase consequence relies on the reduction in CGHMP §6: Theorem 1.13, Proposition 2.8, (6.3) and (6.15). It also needs the lower half of (6.4), which is Lemma E of PROOF_rational.md (Section 7).
+- With this result, the §6 route leaves open only integer r (non-reflexive polygons with integer r) and the case r² − 4 a nonzero rational square (a₀ rational). Section 7 treats both.
+
+## 7. Integer r, rational a₀, and Theorem 4
+
+**Integer r ≥ 3 with per/vol ∉ Z** (PROOF_integer.md, Theorem 3). Write T = n·per + j. Then d(n·per + j) = d(j) + Σ_{t<n} F_j({t a}), where F_j is an explicit step function with values in Z − j·per/vol and jumps in Q(√(r² − 4)). The renormalisation of Section 6 applies, with one graph for all classes j. Three facts finish the proof.
+- **The drifts sum to zero.** Σ_{T≤X} d(T) = (X/per)(A_u(X/u) − A_u(X/v)) + O(X), and by Beck's formula this is O(X). So Σ_j μ_j = 0.
+- **Class j = 1 is not a coboundary.** A bounded walk would make e(per/vol) an eigenvalue of the rotation, by Gottschalk–Hedlund on the Sturmian model, which is impossible.
+- **Rigidity.** By the rigidity of Section 6, some class has λ₋ < 0.
+
+The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissible (per, vol) with per ≤ 44. Every one is unbounded below. All 1510 non-trivial classes have λ₋ = −λ₊, and a class is trivial exactly when j·per/vol ∈ Z.
+
+**Rational a₀ = p/q** (PROOF_rational.md). By Popoviciu's formula, d(T) = LT(1 − 2{LT})/(2pq) + O(1), with L = (p+q)/per. If L has denominator at least 3, d(T) ≤ −cT on a residue class, so there is no staircase. Lattice integrality reduces the remaining cases to per = 4 = vol, which is reflexive, or the residual family per = 2(p+q), vol = 4pq.
+
+**The residual family.** It contains infinitely many ellipsoids, for example E(3,4), E(7,12) and E(16,21), and these have no staircases by Cristofaro-Gardiner's ellipsoid classification. In the referee's exact check, 22 of the 30 small residual classes pass (6.3), so they need a local analysis of the embedding function near a₀.
+
+**CI** (`verify.py` §7–8):
+- Lemma I.2 is checked against brute force.
+- Two integer-case certificates are recomputed.
+- Lemma R is checked exactly.
+- Lemma E's bound is checked against exact ECH capacities on three domains, two of them non-monotone, and (6.3) is checked on the same three.
 
 ## Files
 
@@ -158,8 +189,11 @@ The full proof, with every step written out, is in [`PROOF.md`](PROOF.md). Here 
 - `scripts/table_all.py`: the full table (`table_all.py 12 10 120 out.jsonl`). `scripts/table.py`: the original table script. `scripts/one.py`, `scripts/rerun.py`: lists of values. `scripts/make_table.py`: the table above.
 - `scripts/walk.py`: exact brute-force walk of q·S(n) in int64, with an overflow guard.
 - `PROOF.md`: the proof for all r. `review/opus-proof.md`: the referee report on it.
+- `PROOF_integer.md`, `PROOF_rational.md`: the integer case, rational a₀ and Theorem 4. `review/opus-integer.md`, `review/opus-rational.md`: their referee reports.
+- `scripts/intcase.py`: the step functions F_j and per-class certificates (`python intcase.py 6/4`). `scripts/experiments/int_table.py`: the integer-case table, saved as `results/int_table44.jsonl` and `.log`. `scripts/experiments/tau_check.py`: F_j^τ = −F_j. `scripts/experiments/exact_d.py` and `lemma31.py`: the referee's exact d(T) and its check of the all-T Cesàro identity.
+- `scripts/experiments/conj123/`: ECH capacities of convex toric domains, Lemma E, Lemma R, the residual family (see its README).
 - `scripts/mean_drift.py`: the drift μ of the average (Section 6).
-- `scripts/verify.py`: the CI check, about ten seconds. It now also checks the Cesàro sums (§5) and the mean reciprocity (§6).
+- `scripts/verify.py`: the CI check, about half a minute. It also checks the Cesàro sums (§5), the mean reciprocity (§6), the integer case (§7) and rational a₀ / Lemma E (§8).
 - `scripts/experiments/`: the Section 5 experiments. `gen_test.py` covers general (α, t), `galois_test.py` Galois pairs of any norm, and `duality_test.py` the τ-duality. `brute_gen.py` is an exact brute-force walk for general (α, t). The checks behind PROOF.md: `mean_all.py` computes μ for every table entry, `mean_contrast.py` covers generic shifts and Galois pairs, `econj.py` checks E(α) + E(ᾱ) = 0, `beck_exact.py` compares Beck's E with the means, and `lemmaB_check.py` checks the mean reciprocity. The hooks `renorm.GEN` and `renorm.GEN2` select these cases; both default to the staircase sums.
 - `results/table_q12_r10_all.jsonl` and `results/TABLE.md`: all 349 certificates. `results/table_refereed.jsonl`: the 68 refereed certificates (identical in the larger table). `results/gen_test.log`, `results/galois.log`, `results/duality.log`: outputs of the experiments. `results/table_q12_r10.jsonl`: the original run (it reached q = 6 before it was stopped), including the timeouts. `results/verify.log`: the output of verify.py.
 - `review/carbon.md`: the referee report, unedited. `review/NOTE.md`: our responses.

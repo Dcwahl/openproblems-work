@@ -44,4 +44,18 @@
    x = a(11/5): identity holds to 1.8e-56, integral of F = x kappa(x) to 2.92e-62
    x = sqrt 2: identity holds to 3.23e-56, integral of F = x kappa(x) to 1.94e-62
    x = pi: identity holds to 5.4e-56, integral of F = x kappa(x) to 9.72e-62
+7. integer r (PROOF.md, Theorem 3): the step functions F_j against brute force, and exact certificates
+   per 6 vol 4 (r = 7, beta = 3/2): Lemma I.2 exact for all j, n < 30
+   per 10 vol 20 (r = 3, beta = 1/2): Lemma I.2 exact for all j, n < 20
+   per 12 vol 18 (r = 6, beta = 2/3): Lemma I.2 exact for all j, n < 12
+   per 6 vol 4, class j = 1: lam+ = 3, lam- = -3, certified: d is unbounded below
+   per 10 vol 20, class j = 1: lam+ = 1, lam- = -1, certified: d is unbounded below
+8. rational a0 and Lemma E (PROOF_rational.md)
+   Lemma R, per 12, a0 = 2/1: |d - L T (1 - 2{L T})/(2pq)| <= 1 for T < 1200
+   Lemma R, per 10, a0 = 3/2: |d - L T (1 - 2{L T})/(2pq)| <= 1 for T < 1200
+   Lemma R, per 6, a0 = 2/1: |d - L T (1 - 2{L T})/(2pq)| <= 1 for T < 1200
+   Lemma R, per 15, a0 = 3/2: |d - L T (1 - 2{L T})/(2pq)| <= 1 for T < 1200
+   (6,8) residual, non-monotone: weights (4; 2,1,1,1,1), per 6, vol 8: Lemma E bound <= cap, LB - S(T) >= -11/16; (6.3) holds
+   E(3,4) residual: weights (4; 1,1,1,1), per 8, vol 12: Lemma E bound <= cap, LB - S(T) >= -65/24; (6.3) holds
+   (8,16) r = 2, non-monotone: weights (5; 2,1,1,1,1,1), per 8, vol 16: Lemma E bound <= cap, LB - S(T) >= -153/32; (6.3) fails
 ok: all checks passed
