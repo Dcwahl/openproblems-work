@@ -38,4 +38,4 @@ class QD:
         return f
     def frac(s): return s - s.floor()
     def key(s): return (s.a, s.b)
-    def __repr__(s): return '%s%+s*r%d' % (s.a, s.b, QD.D)
+    def __repr__(s): return '%s%s%s*r%d' % (s.a, '+' if s.b >= 0 else '', s.b, QD.D)

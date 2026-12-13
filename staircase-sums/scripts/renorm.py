@@ -12,11 +12,27 @@ min prefix sum) of F along it, and optionally the excursion as a word in the cel
 The excursion of the leftmost cell starts at 0, so its (h, s, M, m) are (h, S(q h)/1, max_{t<=h} S(q t), min_{t<=h} S(q t))."""
 from fractions import Fraction as Fr
 from qd import QD
+GEN = None   # if set to (D, u, v): alpha = u + v sqrt D, t = p/q arbitrary
+GEN2 = None  # if set to (D, delta, [(x_i, w_i)]): rotation delta, F = c + sum w_i 1[x >= x_i] on [0,1), mean zero
 def setup(p, q):
+    if GEN2 is not None:
+        D, delta, jumps = GEN2; QD.D = D
+        assert sum(w for _, w in jumps) == 0
+        xs = [x.frac() for x, _ in jumps]
+        c = -sum(w * (QD(1) - x) for x, (_, w) in zip(xs, jumps))      # c + sum w (1 - x) = 0
+        assert c.b == 0; c = c.a
+        def F(x): return c + sum(w for xi, (_, w) in zip(xs, jumps) if x >= xi)
+        disc = {x.key(): x for x in xs if not (x == QD(0))}
+        return delta.frac(), list(disc.values()), F
     from math import gcd, isqrt
-    D = p * p - 4 * q * q; QD.D = D
-    assert q >= 2 and gcd(p, q) == 1 and D > 0 and isqrt(D) ** 2 != D, 'need p/q in lowest terms, q >= 2, |p/q| > 2, D not a square'
-    a = QD(Fr(p, 2 * q), Fr(1, 2 * q)); ap = QD(Fr(p, q)) - a
+    if GEN is None:
+        D = p * p - 4 * q * q; QD.D = D
+        assert q >= 2 and gcd(p, q) == 1 and D > 0 and isqrt(D) ** 2 != D, 'need p/q in lowest terms, q >= 2, |p/q| > 2, D not a square'
+        a = QD(Fr(p, 2 * q), Fr(1, 2 * q))
+    else:
+        D, u, v = GEN; QD.D = D; assert q >= 2 and gcd(p, q) == 1 and isqrt(D) ** 2 != D
+        a = QD(Fr(u), Fr(v))
+    ap = QD(Fr(p, q)) - a
     delta = (q * a).frac()
     disc = {}
     for j in range(1, q):
