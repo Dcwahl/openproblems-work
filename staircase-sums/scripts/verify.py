@@ -65,4 +65,41 @@ fb = (isq(20 * k * k) - 2 * k - 2 * k) // 4          # floor(k alpha - k/2) = fl
 w = np.cumsum(2 * (fb - fa) + k)                     # 2 S(n)
 assert w.min() == 0 and w.max() >= 10
 print('   brute force, alpha = (sqrt5 - 1)/2, t = 1/2: min S = %s, max S = %s over n <= 10^6' % (w.min() / 2, w.max() / 2))
+print('5. Cesaro means: recursion vs brute force, and the drift mu (0 for our sums, nonzero for a one-sided contrast case)')
+from mean_drift import drift
+for p, q in [(7, 2), (11, 3), (9, 4), (11, 5), (13, 5), (17, 6), (23, 7)]:
+    c = drift(p, q, debug=True); base, Wd, nc = c['base'], c['Wd'], c['nc']
+    h = [d[0] for d in base]; P = [d[4] for d in base]; rows = []
+    while True:
+        rows.append((h[0], P[0]))
+        P = [sum(w.cnt[d] * P[d] + w.psd[d] * h[d] for d in range(nc)) for w in Wd]
+        h = [sum(w.cnt[d] * h[d] for d in range(nc)) for w in Wd]
+        if h[0] * q > 4 * 10 ** 6: break
+    N = rows[-1][0] * q
+    k = np.arange(1, N + 1, dtype=np.int64); w = np.cumsum(qS_chunk(p, q, k))[q - 1::q]
+    for hj, Pj in rows: assert Fr(int(w[:hj].sum()), q) == Pj, (p, q, hj)
+    mu = drift(p, q); assert abs(mu) < 1e-9, (p, q, mu)
+    print('   r = %d/%d: Cesaro sums agree over %d periods; mean of S over the walk: %s; mu = %.1e' % (p, q, len(rows), ', '.join('%.3f' % float(Pj / hj) for hj, Pj in rows), mu))
+renorm.GEN = (5, Fr2(-1, 2), Fr2(1, 2)); mu = drift(1, 2); renorm.GEN = None
+assert abs(mu - 0.5) < 1e-9, mu
+print('   alpha = (sqrt5 - 1)/2, t = 1/2 (bounded below): mu = %.4f, strictly between lam- = 0 and lam+ = 1' % mu)
+print('6. mean reciprocity (PROOF.md, Lemma B) at 60 digits, and its constant')
+from mpmath import mp, mpf, floor as mfloor, sqrt as msqrt, quad, pi as mpi, ceil as mceil
+mp.dps = 60
+def lemma_b_gap(x, N):
+    y = 1 / x; frac = lambda t: t - mfloor(t); half = mpf(1) / 2
+    psi = lambda f: f / 2 + (f * f - f) / (2 * x)
+    Pg = lambda g, f: (g - 1) * g * (g + 1) / (6 * x) - (f / x + half) * g * (g - 1) / 2
+    Fb = lambda f: -f * (f - half) + mfloor(x + f) * psi(f) + Pg(mfloor(x + f), f)
+    Cx = [mpf(0)]
+    for n in range(1, N + 2): Cx.append(Cx[-1] + frac(n * x) - half)
+    lhs = mpf(0); Cy = mpf(0)
+    for m in range(1, int(mfloor((N + 1) * x))): Cy += frac(m * y) - half; lhs += Cy
+    rhs = -x * sum(Cx[1:N + 1]) + sum(Fb(frac(n * x)) for n in range(1, N + 1)) + frac((N + 1) * x) * Cx[N] + Pg(mfloor(x), 0)
+    integral = quad(Fb, [0, mceil(x) - x, 1]) - x * (mpf(1) / 4 - (x + 1 / x) / 12)
+    return abs(lhs - rhs), abs(integral)
+for name, x in [('a(7/2)', (7 + msqrt(33)) / 4), ('a(11/5)', (11 + msqrt(21)) / 10), ('sqrt 2', msqrt(2)), ('pi', mpi)]:
+    g = [lemma_b_gap(x, N) for N in (1, 7, 40, 120)]
+    assert max(u for u, _ in g) < mpf(10) ** -45 and max(v for _, v in g) < mpf(10) ** -30, (name, g)
+    print('   x = %s: identity holds to %s, integral of F = x kappa(x) to %s' % (name, mp.nstr(max(u for u, _ in g), 3), mp.nstr(max(v for _, v in g), 3)))
 print('ok: all checks passed')

@@ -8,11 +8,22 @@ S(n) = C_a(n) + C_{1/a}(n), where C_x(n) = Σ_{k=1}^{n} ({kx} − 1/2).
 
 The paper shows that a staircase forces S to be bounded above along the integers (details below). Duke (2024) proved that |S| is unbounded whenever r is not an integer. He remarks that the one-sided question, which is the one the staircase argument needs, seems quite difficult.
 
-For each r in the table below, we prove that S is unbounded above and below. The proof is an exact computation, specific to each r. The running maximum and minimum grow at exact logarithmic rates: max_{n≤N} S(n) = c₊ log N + O(1) and min_{n≤N} S(n) = c₋ log N + O(1), with c₊ > 0 > c₋. Here c± = λ±/log ρ, where λ± are exact rationals and ρ is an exact quadratic unit. Through the paper's reduction, this rules out infinite staircases for every rational convex toric domain whose per²/vol equals r + 2, for each listed r. The listed values are every r = p/q in lowest terms with 2 ≤ q ≤ 12 and 2 < r ≤ 10 (r² − 4 not a rational square): 349 values, with no exceptions. Integer r are excluded because S ≡ 0 there. The full table is in [`results/TABLE.md`](results/TABLE.md); Section 4 shows an excerpt.
+**Result.** For every non-integer r with r² − 4 not a rational square, S is unbounded above and below. The running maximum and minimum grow at exact logarithmic rates: max_{n≤N} S(n) = c₊ log N + O(1) and min_{n≤N} S(n) = c₋ log N + O(1), with c₊ > 0 > c₋. This is the paper's Conjecture 6.16 for these r. Through the paper's Section 6 reduction, it rules out infinite staircases whenever r = per²/vol − 2 is not an integer and r² − 4 is not a rational square. The proof is in Section 6 and [`PROOF.md`](PROOF.md). It extends to C_α + C_ᾱ for every quadratic irrational α whose trace is rational but not an integer (PROOF.md, Theorem 2). Integer r are excluded because S ≡ 0 there.
 
-The method gives a certificate for any single r, but it does not prove the statement for all r. In every case computed, c₋ = −c₊ exactly. Section 5 shows that this symmetry is special. Consider a sum Σ({kα} − {kα − kt}) with t not the trace of α. There the symmetry failed in 49 of 66 cases tested, and in 7 cases one side stays bounded. For example, with α = (√5 − 1)/2 and t = 1/2 the certificate gives λ₋ = 0, so the sum is bounded below, and a brute-force walk to 10⁷ never goes below 0. For C_α + C_ᾱ with α any quadratic irrational of non-integer rational trace, it held in all 120 cases tested. So a general proof has to use the Galois pairing.
+The proof has three parts:
+- **Renormalisation.** Along multiples of q, S is a Birkhoff sum of a rotation. Renormalising that rotation exactly turns S into an additive walk on a finite primitive graph. There, the growth rate λ₊ of the running maximum is at least the growth rate μ of the average. Equality is possible only if the walk is a coboundary, which would make S bounded.
+- **The mean.** Beck's formula for the average of C_α, together with the fact that 1/a's continued fraction is a's shifted by one place, gives μ = 0.
+- **Duke.** Duke's theorem says S is unbounded. So λ₊ > 0 > λ₋.
 
-**Status.** The first 68 values (q ≤ 5, plus 17/6 and 23/6) were refereed by Gemini 4 Carbon, an AI model. It re-derived the block formula and the reduction, read the code, and found the certificates sound. It caught a latent overflow in the primitivity test, missing assertions, and some wording; all are fixed (see [`review/`](review/)). The certificate was later rewritten to store word summaries instead of words (Section 3), which is what made the larger table possible. The rewritten code reproduces all 68 refereed certificates exactly. Not checked by a person. The certificates are exact computations in Q(√D), and an independent brute-force walk confirms them. The reduction to staircases is the paper's own; we only restate it.
+Earlier versions of this note proved the statement only for each r in a table, by exact computation. That table now covers 349 values (all r = p/q with 2 ≤ q ≤ 12 and 2 < r ≤ 10), with exact rates c± = λ±/log ρ: λ± are exact rationals and ρ is a quadratic unit. See [`results/TABLE.md`](results/TABLE.md); Section 4 shows an excerpt. In every computed case c₋ = −c₊ exactly. We still cannot prove that symmetry; the proof does not need it (Section 5).
+
+**Status.** The proof of Section 6 was refereed by two separate Claude instances, AI models.
+- One checked each step by hand and with its own code: exact walks up to n = 4·10⁸, and Duke's statement in his preprint. It found the proof correct with minor gaps, all now fixed ([`review/opus-proof.md`](review/opus-proof.md)).
+- The other checked the arithmetic step and the extension to all Galois pairs. It supplied the elementary proof of Beck's mean formula that PROOF.md now uses ([`review/opus-arith.md`](review/opus-arith.md)).
+
+Gemini, the referee of the earlier certificates, was unavailable (quota). Not checked by a person.
+
+Earlier certificates: the first 68 values (q ≤ 5, plus 17/6 and 23/6) were refereed by Gemini 4 Carbon, an AI model. It re-derived the block formula and the reduction, read the code, and found the certificates sound. It caught a latent overflow in the primitivity test, missing assertions, and some wording; all are fixed (see [`review/`](review/)). The certificate was later rewritten to store word summaries instead of words (Section 3), which is what made the larger table possible. The rewritten code reproduces all 68 refereed certificates exactly. The certificates are exact computations in Q(√D), and an independent brute-force walk confirms them. The reduction to staircases is the paper's own; we only restate it.
 
 ## 1. The reduction (CGHMP Section 6)
 
@@ -102,8 +113,42 @@ All 349 values certified. In every case λ₋ = −λ₊, and the matrix is prim
   - α = √2 − 1, t = 1/2: λ₊ = 0, λ₋ = −3/2, and S(n) ≤ 0 for all n ≤ 10⁷.
 
   So one-sided unboundedness is not a general property of these walks. Galois pairs C_α + C_ᾱ do keep the symmetry, for any norm and not only αᾱ = 1: in all 120 pairs tested (D ∈ {2, 3, 5, 6, 7, 13}, various traces and norms), λ₋ = −λ₊ > 0 (`results/galois.log`).
-- **A candidate mechanism.** Let τ(x) = −x̄ on Q(√D). τ fixes δ = {qα} modulo 1, because qt is an integer. It also swaps the two jump sets of F: τ(−jα) = jᾱ. So τ turns F into −F. We conjecture a general duality: for a rotation by any quadratic δ with τ(δ) ≡ δ (mod 1), and any mean-zero step function with jumps w_i at points x_i, the walk from 0 has the same λ₊ and λ₋ as the step function with jumps w_i at τ(x_i). Applied to our F, this gives λ₊(F) = λ₊(−F) = −λ₋(F), and with Duke's theorem, λ₊ > 0. The duality held in 54 of 54 random configurations, including asymmetric ones such as λ₊ = 8/3, λ₋ = −4/3 (`results/duality.log`). τ also acts on the periodic orbit of the renormalisation by reversing time: for r = 11/5 the normalised parameters at levels 2 and 3 satisfy A₃ = −Ā₂. We have not proved the duality.
-- **A general proof.** Three ingredients would give the one-sided statement for all r: the duality above, Duke's two-sided theorem (which gives λ₊ − λ₋ > 0), and the eventual periodicity of the renormalisation over quadratic fields.
+- **A candidate mechanism.** Let τ(x) = −x̄ on Q(√D). τ fixes δ = {qα} modulo 1, because qt is an integer. It also swaps the two jump sets of F: τ(−jα) = jᾱ. So τ turns F into −F. We conjecture a general duality: for a rotation by any quadratic δ with τ(δ) ≡ δ (mod 1), and any mean-zero step function with jumps w_i at points x_i, the walk from 0 has the same λ₊ and λ₋ as the step function with jumps w_i at τ(x_i). Applied to our F, this would give the symmetry λ₊(F) = λ₊(−F) = −λ₋(F). (Positivity of λ₊ is proved in Section 6 without it.) The duality held in 54 of 54 random configurations, including asymmetric ones such as λ₊ = 8/3, λ₋ = −4/3 (`results/duality.log`). τ also acts on the periodic orbit of the renormalisation by reversing time. Let A*_l = H_b/(H_a + H_b) be built from the two tower heights at level l. Then A*_l = A_{c−l}, so the orbit is traversed backwards. This was checked exactly for 11/5, 7/3 and 13/4, and the natural-extension swap of positions and heights maps F's marked points to F^τ's. We have not proved the duality.
+- **Why the contrast cases are one-sided.** Section 6 shows that λ₋ ≤ μ ≤ λ₊, with equality only when S is bounded. Here μ is the drift of the average of S. For the generic sums above, μ ≠ 0, and the bounded side is the one μ points away from:
+  - α = (√5 − 1)/2, t = 1/2: λ₋ = 0 < μ = 1/2 < λ₊ = 1.
+  - α = √2 − 1, t = 1/2: λ₋ = −3/2 < μ = −3/4 < λ₊ = 0.
+
+  For Galois pairs, μ = 0, so both sides grow. Numerically μ = 0 for all 349 values of r and for 60 Galois pairs of various norms (`scripts/mean_drift.py`).
+- **The symmetry λ₋ = −λ₊ is still open.** The proof does not need it. Two attempts are recorded here.
+  - τ acts on the renormalisation by reversing time: we checked exactly that it maps the normalised states and marked points of F to those of F^τ.
+  - The natural way to conclude, that the period's max-plus matrices for F and F^τ are transposes up to relabelling, is false. This was ruled out exactly for 11/5, 7/3 and 7/2.
+
+## 6. Proof for all r
+
+The full proof, with every step written out, is in [`PROOF.md`](PROOF.md). Here is an outline. Fix r = p/q as in Section 3.
+
+1. **Finitely many states.** The normalised states of the renormalisation (Section 3) take only finitely many values, so they are eventually periodic. The proof is a Lagrange-type argument, as in Boshernitzan–Carroll (J. Anal. Math. 72, 1997):
+   - all lengths and boundaries lie in a lattice of Q(√D), rescaled by ℓ_n;
+   - their Galois conjugates are bounded;
+   - ℓ_n has bounded norm, so it takes finitely many values up to units.
+2. **Periodic sums.** The substitution matrix A is primitive, since the rotation is minimal. The excursion sums are bounded, by Denjoy–Koksma and Slater's theorem, and lie in ½Z. So the sums vector is eventually periodic.
+3. **Path weights.** Each N < H_j is a path of length j in the graph of the substitution: one edge for each letter of each word, weighted by the prefix sum before that letter. Then S(qN) is the sum of the edge weights plus O(1) (Dumont–Thomas).
+4. **Rigidity.** On a finite primitive graph, take the maximal cycle mean λ₊ and the Parry-measure mean μ of the weights.
+   - The maximum over paths is λ₊j + O(1), and the average over uniform N is μj + O(1).
+   - A max-plus eigenvector g gives φ(e) ≤ λ₊ + g(c) − g(d) on every edge. The Parry measure charges every edge, so μ = λ₊ forces equality on every edge. Then every path weight is λ₊j + O(1).
+5. **μ = 0.** Beck proved that for quadratic α, (1/M) Σ_{N≤M} C_N(α) = E(α) log M + O(1), where E(α) = lim (12 log q_k)⁻¹ Σ_{ℓ=1}^{k} (−1)^ℓ a_ℓ. Beck's source is *Probabilistic Diophantine Approximation*, Springer 2014; the statement is stated as the display before Theorem 3 in Borda, arXiv:2104.06716. The partial quotients of 1/a are those of a shifted by one place, which flips every sign, so E(1/a) = −E(a). Hence the average of S is O(1) and μ = 0. Only o(log M) is needed.
+
+   PROOF.md proves the part of Beck's formula that is used, in about a page.
+   - It first proves an exact mean reciprocity: Σ_{N≤M} C_{1/x}(N) + x Σ_{n≤N} C_x(n) equals a Birkhoff sum of an explicit function F, up to bounded terms. Here M ≈ xN, and ∫F = x(¼ − (x + 1/x)/12).
+   - It then iterates this along the Gauss map. The constants telescope to (1/12) Σ (−1)^ℓ a_ℓ.
+6. **Conclusion.** Suppose λ₊ = 0. Then λ₊ = μ, so by step 4 every path weight is O(1), and S would be bounded. That contradicts Duke's Theorem 1, applied with α = a and β = 1/a. So λ₊ > 0, and likewise λ₋ < 0. The rates follow because H_j grows like ρ^j.
+
+**Checks.** `verify.py` §5 checks the Cesàro sums predicted by the path recursion exactly against the brute-force walk, for seven values of r. It also checks that μ = 0 for those values and μ = 1/2 for the golden contrast case. The referee independently found the Cesàro means exactly periodic along the H_j: for r = 7/2 the mean is −0.08577 at both H = 289617 and H = 13316083. That periodicity is μ = 0. For r = 43/7, 48/5 and 57/7, where |E(a)| ≈ 0.5, the averages of C_a and C_{1/a} track +E log M and −E log M separately, while the average of S stays O(1).
+
+**Scope.**
+- Conjecture 6.16 also allows a₀ < 0, i.e. r < −2. That case follows because C_{−x} = −C_x.
+- The staircase consequence relies on the reduction in CGHMP §6: Theorem 1.13, Proposition 2.8, (6.3), Wormleighton's formula (6.4), and (6.15). The paper presents that section as evidence towards Conjecture 1.23, and asserts the quadratic and linear terms in (6.4).
+- With this result, the §6 route leaves open only integer r (non-reflexive polygons with integer r) and the case r² − 4 a nonzero rational square (a₀ rational).
 
 ## Files
 
@@ -112,8 +157,10 @@ All 349 values certified. In every case λ₋ = −λ₊, and the matrix is prim
 - `scripts/certify.py`: the certificate for one r (`python certify.py 7/2 11/5`), with word summaries and a memory watchdog.
 - `scripts/table_all.py`: the full table (`table_all.py 12 10 120 out.jsonl`). `scripts/table.py`: the original table script. `scripts/one.py`, `scripts/rerun.py`: lists of values. `scripts/make_table.py`: the table above.
 - `scripts/walk.py`: exact brute-force walk of q·S(n) in int64, with an overflow guard.
-- `scripts/verify.py`: the CI check, a few seconds.
-- `scripts/experiments/`: the Section 5 experiments. `gen_test.py` covers general (α, t), `galois_test.py` Galois pairs of any norm, and `duality_test.py` the τ-duality. `brute_gen.py` is an exact brute-force walk for general (α, t). The hooks `renorm.GEN` and `renorm.GEN2` select these cases; both default to the staircase sums.
+- `PROOF.md`: the proof for all r. `review/opus-proof.md`: the referee report on it.
+- `scripts/mean_drift.py`: the drift μ of the average (Section 6).
+- `scripts/verify.py`: the CI check, about ten seconds. It now also checks the Cesàro sums (§5) and the mean reciprocity (§6).
+- `scripts/experiments/`: the Section 5 experiments. `gen_test.py` covers general (α, t), `galois_test.py` Galois pairs of any norm, and `duality_test.py` the τ-duality. `brute_gen.py` is an exact brute-force walk for general (α, t). The checks behind PROOF.md: `mean_all.py` computes μ for every table entry, `mean_contrast.py` covers generic shifts and Galois pairs, `econj.py` checks E(α) + E(ᾱ) = 0, `beck_exact.py` compares Beck's E with the means, and `lemmaB_check.py` checks the mean reciprocity. The hooks `renorm.GEN` and `renorm.GEN2` select these cases; both default to the staircase sums.
 - `results/table_q12_r10_all.jsonl` and `results/TABLE.md`: all 349 certificates. `results/table_refereed.jsonl`: the 68 refereed certificates (identical in the larger table). `results/gen_test.log`, `results/galois.log`, `results/duality.log`: outputs of the experiments. `results/table_q12_r10.jsonl`: the original run (it reached q = 6 before it was stopped), including the timeouts. `results/verify.log`: the output of verify.py.
 - `review/carbon.md`: the referee report, unedited. `review/NOTE.md`: our responses.
 

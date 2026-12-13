@@ -1,0 +1,92 @@
+--- generic (alpha, t), t not the trace
+golden        t=1/2 lam+ 1     lam- 0     mu +0.5000
+golden        t=1/3 lam+ 1/2   lam- -3    mu -1.3333
+golden        t=2/3 lam+ 1/2   lam- -3    mu -1.3333
+golden        t=1/4 lam+ 1     lam- -1    mu -0.2500
+golden        t=3/4 lam+ 1     lam- -1    mu -0.2500
+golden        t=2/5 lam+ 9     lam- -9    mu +0.0000
+sqrt2-1       t=1/2 lam+ 0     lam- -3/2  mu -0.7500
+sqrt2-1       t=1/3 lam+ 2     lam- -4    mu -1.3333
+sqrt2-1       t=2/3 lam+ 2     lam- -4    mu -1.3333
+sqrt2-1       t=1/4 lam+ 2     lam- -8    mu -3.7500
+sqrt2-1       t=3/4 lam+ 2     lam- -8    mu -3.7500
+sqrt2-1       t=2/5 lam+ 11    lam- -11   mu -0.0000
+sqrt3-1       t=1/2 lam+ 1/2   lam- 0     mu +0.2500
+sqrt3-1       t=1/3 lam+ 3     lam- -4    mu -0.6667
+sqrt3-1       t=2/3 lam+ 3     lam- -4    mu -0.6667
+sqrt3-1       t=1/4 lam+ 1     lam- -9    mu -4.7500
+sqrt3-1       t=3/4 lam+ 1     lam- -9    mu -4.7500
+sqrt3-1       t=2/5 lam+ 4     lam- -13   mu -6.0000
+(sqrt13-3)/2  t=1/2 lam+ 2     lam- -1    mu +0.5000
+(sqrt13-3)/2  t=1/3 lam+ 0     lam- -4    mu -2.6667
+(sqrt13-3)/2  t=2/3 lam+ 0     lam- -4    mu -2.6667
+(sqrt13-3)/2  t=1/4 lam+ 13/2  lam- -1    mu +2.7500
+(sqrt13-3)/2  t=3/4 lam+ 13/2  lam- -1    mu +2.7500
+(sqrt13-3)/2  t=2/5 lam+ 16    lam- -16   mu -0.0000
+sqrt7-2       t=1/2 lam+ 2     lam- 0     mu +1.0000
+sqrt7-2       t=1/3 lam+ 1/2   lam- -6    mu -3.3333
+sqrt7-2       t=2/3 lam+ 1/2   lam- -6    mu -3.3333
+sqrt7-2       t=1/4 lam+ 1     lam- -1    mu -0.2500
+sqrt7-2       t=3/4 lam+ 1     lam- -1    mu -0.2500
+sqrt7-2       t=2/5 lam+ 13    lam- -21   mu -6.0000
+--- Galois pairs C_alpha + C_conj(alpha), alpha = u + v sqrt D, t = 2u
+D=2 alpha=1/4+1*sqrtD norm=-31/16 lam+ 7 lam- -7 mu -1.19e-16
+D=2 alpha=1/4+1/2*sqrtD norm=-7/16 lam+ 3 lam- -3 mu -5.58e-17
+D=2 alpha=1/4+2/3*sqrtD norm=-119/144 lam+ 9 lam- -9 mu -4.13e-17
+D=2 alpha=1/6+1*sqrtD norm=-71/36 lam+ 4 lam- -4 mu -2.54e-17
+D=2 alpha=1/6+1/2*sqrtD norm=-17/36 lam+ 3 lam- -3 mu -4.35e-17
+D=2 alpha=1/6+2/3*sqrtD norm=-31/36 lam+ 1 lam- -1 mu -6.73e-17
+D=2 alpha=1/3+1*sqrtD norm=-17/9 lam+ 4 lam- -4 mu -2.29e-16
+D=2 alpha=1/3+1/2*sqrtD norm=-7/18 lam+ 4 lam- -4 mu +0.00e+00
+D=2 alpha=1/3+2/3*sqrtD norm=-7/9 lam+ 1/2 lam- -1/2 mu +7.33e-18
+D=2 alpha=3/8+1*sqrtD norm=-119/64 lam+ 81/2 lam- -81/2 mu -1.87e-16
+D=2 alpha=3/8+1/2*sqrtD norm=-23/64 lam+ 18 lam- -18 mu +3.01e-16
+D=2 alpha=3/8+2/3*sqrtD norm=-431/576 lam+ 123/2 lam- -123/2 mu -2.91e-17
+D=3 alpha=1/4+1*sqrtD norm=-47/16 lam+ 7 lam- -7 mu -3.09e-17
+D=3 alpha=1/4+1/2*sqrtD norm=-11/16 lam+ 1 lam- -1 mu -5.65e-17
+D=3 alpha=1/4+2/3*sqrtD norm=-61/48 lam+ 9 lam- -9 mu +2.32e-17
+D=3 alpha=1/6+1*sqrtD norm=-107/36 lam+ 8 lam- -8 mu +8.79e-17
+D=3 alpha=1/6+1/2*sqrtD norm=-13/18 lam+ 5 lam- -5 mu +1.44e-16
+D=3 alpha=1/6+2/3*sqrtD norm=-47/36 lam+ 11 lam- -11 mu +0.00e+00
+D=3 alpha=1/3+1*sqrtD norm=-26/9 lam+ 5 lam- -5 mu +8.23e-18
+D=3 alpha=1/3+1/2*sqrtD norm=-23/36 lam+ 11 lam- -11 mu -3.08e-17
+D=3 alpha=1/3+2/3*sqrtD norm=-11/9 lam+ 3 lam- -3 mu +1.28e-16
+D=3 alpha=3/8+1*sqrtD norm=-183/64 lam+ 40 lam- -40 mu -1.03e-17
+D=3 alpha=3/8+1/2*sqrtD norm=-39/64 lam+ 37/2 lam- -37/2 mu -6.85e-17
+D=3 alpha=3/8+2/3*sqrtD norm=-229/192 lam+ 107/2 lam- -107/2 mu +4.45e-17
+D=5 alpha=1/4+1*sqrtD norm=-79/16 lam+ 9 lam- -9 mu +4.58e-17
+D=5 alpha=1/4+1/2*sqrtD norm=-19/16 lam+ 1 lam- -1 mu +2.33e-17
+D=5 alpha=1/4+2/3*sqrtD norm=-311/144 lam+ 7 lam- -7 mu -4.47e-17
+D=5 alpha=1/6+1*sqrtD norm=-179/36 lam+ 2 lam- -2 mu -3.89e-16
+D=5 alpha=1/6+1/2*sqrtD norm=-11/9 lam+ 2 lam- -2 mu +1.80e-16
+D=5 alpha=1/6+2/3*sqrtD norm=-79/36 lam+ 1/2 lam- -1/2 mu -1.38e-17
+D=5 alpha=1/3+1*sqrtD norm=-44/9 lam+ 1 lam- -1 mu -6.69e-17
+D=5 alpha=1/3+1/2*sqrtD norm=-41/36 lam+ 1 lam- -1 mu +4.15e-17
+D=5 alpha=1/3+2/3*sqrtD norm=-19/9 lam+ 1 lam- -1 mu -6.24e-17
+D=5 alpha=3/8+1*sqrtD norm=-311/64 lam+ 51 lam- -51 mu -5.01e-17
+D=5 alpha=3/8+1/2*sqrtD norm=-71/64 lam+ 47/2 lam- -47/2 mu -2.94e-17
+D=5 alpha=3/8+2/3*sqrtD norm=-1199/576 lam+ 49 lam- -49 mu +5.13e-17
+D=7 alpha=1/4+1*sqrtD norm=-111/16 lam+ 1 lam- -1 mu +0.00e+00
+D=7 alpha=1/4+1/2*sqrtD norm=-27/16 lam+ 3/2 lam- -3/2 mu +1.10e-16
+D=7 alpha=1/4+2/3*sqrtD norm=-439/144 lam+ 9 lam- -9 mu +0.00e+00
+D=7 alpha=1/6+1*sqrtD norm=-251/36 lam+ 8 lam- -8 mu +8.93e-17
+D=7 alpha=1/6+1/2*sqrtD norm=-31/18 lam+ 3 lam- -3 mu +1.07e-16
+D=7 alpha=1/6+2/3*sqrtD norm=-37/12 lam+ 2 lam- -2 mu -1.68e-17
+D=7 alpha=1/3+1*sqrtD norm=-62/9 lam+ 5 lam- -5 mu -1.45e-16
+D=7 alpha=1/3+1/2*sqrtD norm=-59/36 lam+ 14 lam- -14 mu +0.00e+00
+D=7 alpha=1/3+2/3*sqrtD norm=-3 lam+ 1 lam- -1 mu +1.23e-16
+D=7 alpha=3/8+1*sqrtD norm=-439/64 lam+ 17/2 lam- -17/2 mu +5.80e-17
+D=7 alpha=3/8+1/2*sqrtD norm=-103/64 lam+ 7/2 lam- -7/2 mu -2.23e-17
+D=7 alpha=3/8+2/3*sqrtD norm=-1711/576 lam+ 40 lam- -40 mu -8.58e-18
+D=13 alpha=1/4+1*sqrtD norm=-207/16 lam+ 19 lam- -19 mu +0.00e+00
+D=13 alpha=1/4+1/2*sqrtD norm=-51/16 lam+ 5 lam- -5 mu +9.30e-17
+D=13 alpha=1/4+2/3*sqrtD norm=-823/144 lam+ 27 lam- -27 mu -3.65e-17
+D=13 alpha=1/6+1*sqrtD norm=-467/36 lam+ 1 lam- -1 mu -2.80e-17
+D=13 alpha=1/6+1/2*sqrtD norm=-29/9 lam+ 4 lam- -4 mu +2.20e-16
+D=13 alpha=1/6+2/3*sqrtD norm=-23/4 lam+ 3 lam- -3 mu -9.49e-18
+D=13 alpha=1/3+1*sqrtD norm=-116/9 lam+ 2 lam- -2 mu -1.28e-17
+D=13 alpha=1/3+1/2*sqrtD norm=-113/36 lam+ 1 lam- -1 mu -5.04e-17
+D=13 alpha=1/3+2/3*sqrtD norm=-17/3 lam+ 2 lam- -2 mu -1.29e-17
+D=13 alpha=3/8+1*sqrtD norm=-823/64 lam+ 217/2 lam- -217/2 mu -6.45e-17
+D=13 alpha=3/8+1/2*sqrtD norm=-199/64 lam+ 97/2 lam- -97/2 mu -4.38e-17
+D=13 alpha=3/8+2/3*sqrtD norm=-3247/576 lam+ 327/2 lam- -327/2 mu +3.90e-16
