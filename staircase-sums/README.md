@@ -30,6 +30,19 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
   - Theorem P was written by that instance in a second pass ([`review/theoremP-agent.md`](review/theoremP-agent.md)). It was refereed by another, separate Opus instance (MINOR; all fixes applied, [`review/opus-theoremP.md`](review/opus-theoremP.md)). The main session checked its key lemma line by line, and independently re-implemented the certificate for all 51 classes.
   - Not checked by a person. Posted on openproblems.space as a direction on 2026-12-13, linking the checks at commit e1747d6.
 
+**New (2026-12-14, evening): the two growth rates are exact negatives** ([`PROOF.md`](PROOF.md), Step 7, Theorem S). For every non-integer r = p/q with r² − 4 not a rational square, max_{n≤N} S(n) = c log N + O(1) and min_{n≤N} S(n) = −c log N + O(1), with the same c > 0. The renormalisation scale is explicit: ρ = 1/ε₀, where ε₀ is the fundamental totally positive unit < 1 of Z + Z{qa}. Until now this symmetry was only observed (in all 349 certified r).
+- **How.**
+  - Rauzy induction is exactly self-similar from level 0, with scale ε₀ ([`symmetry/selfsimilarity.md`](symmetry/selfsimilarity.md)).
+  - The renormalisation's weighted matrix is then the transfer matrix of the toral automorphism diag(ε₀, 1/ε₀) ([`symmetry/bridge.md`](symmetry/bridge.md)).
+  - The Galois involution τ(x) = −x̄ conjugates that map to its inverse and sends F to −F. A coboundary identity makes the weighted periodic-orbit counts symmetric, so det(xI − A(y)) = det(xI − A(1/y)) ([`symmetry/coboundary.md`](symmetry/coboundary.md)).
+  - Closed-walk weights are therefore symmetric, so λ₋ = −λ₊.
+- **Who.** The proofs were written by Gemini (gemini-4-neon-xhigh), building on a Claude agent's framework ([`symmetry/framework.md`](symmetry/framework.md)). They were refereed three times by Gemini and once by Claude (Opus), who checked the critical path by hand and found no mathematical error ([`review/opus-symmetry.md`](review/opus-symmetry.md)). Not checked by a person.
+- **Checks (verify.py §13).**
+  - The engine's weighted matrix equals the transfer matrix built from orbits, exactly, for 82 r.
+  - det(xI − A(y)) = det(xI − A(1/y)) for all 349 table r and 13 more with q ≤ 30.
+  - The test fails, as it should, on one-sided contrast sums.
+- **Still open.** The same symmetry for general Galois pairs C_α + C_ᾱ of other norms (observed in 120 of 120).
+
 **New (2026-12-14, later): integer a₀ is settled in general** (PROOF_rational.md §3f, Theorem 6). No rational convex toric domain in the residual family with integer a₀, monotone or not, has an infinite staircase. So if any rational convex toric domain has a staircase, then either its polygon is a scaling of a reflexive polygon or it is a residual class with non-integer a₀ = p/q.
 - **The setup.** At primitive scale the polygon has p interior and 2p+2 boundary lattice points.
 - **Classification (Theorem C).** Such a polygon either has lattice width 2, or is one of exactly 18 polygons, all with p ≤ 6. The bound uses Haase–Schicho's B ≤ I + 9 for polygons whose interior points are not collinear. Two independent enumerations agree on the 18 polygons.
@@ -166,7 +179,7 @@ All 349 values certified. In every case λ₋ = −λ₊, and the matrix is prim
   - α = √2 − 1, t = 1/2: λ₋ = −3/2 < μ = −3/4 < λ₊ = 0.
 
   For Galois pairs, μ = 0, so both sides grow. Numerically μ = 0 for all 349 values of r and for 60 Galois pairs of various norms (`scripts/mean_drift.py`).
-- **The symmetry λ₋ = −λ₊ is still open.** The proof does not need it. Two attempts are recorded here.
+- **The symmetry λ₋ = −λ₊ is now proved** for a + 1/a = r ([`PROOF.md`](PROOF.md), Step 7). The τ-duality above is the mechanism, but it acts through the toral automorphism and a coboundary, not through the renormalisation directly. Two earlier attempts, kept for the record:
   - τ acts on the renormalisation by reversing time: we checked exactly that it maps the normalised states and marked points of F to those of F^τ.
   - The natural way to conclude, that the period's max-plus matrices for F and F^τ are transposes up to relabelling, is false. This was ruled out exactly for 11/5, 7/3 and 7/2.
 
@@ -227,7 +240,7 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 - **Periodicity (Theorem G).** (2.7) is equivalent to maximising a Riemann–Roch count over the orthant. That gives an explicit periodicity onset for every convex domain, and it replaces Wormleighton's theorem in all the certificates.
 - **The pivot for q ≥ 2 (Theorem Q).** Rows are paired within a residue class mod q, and a line with δ = pn′ − qm′ ≥ 1.
 
-**CI** (`verify.py` §7–12):
+**CI** (`verify.py` §7–13):
 - Lemma I.2 is checked against brute force.
 - Two integer-case certificates are recomputed.
 - Lemma R is checked exactly.
@@ -236,6 +249,7 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 - §10: Proposition G1 is checked against (2.7) on four domains. For (6,8): the a priori onset t1 = 70, cap = H_2 on [0, 78), the exact φ table, c_1 = 2 and c_7 = 8.
 - §11: Lemmas Q2 and Q3 are brute-forced for the (11;7,2,2,2,2) line, and its full Theorem Q certificate is run.
 - §12: Theorem W is spot-checked against Proposition G1. The referee's polygon enumeration is rerun for p ≤ 6 (width 2 or one of 18), and the 18 exceptions are re-certified.
+- §13 (PROOF.md, Step 7): the engine's A(y) equals the transfer matrix built from orbits of ε₀·(cells), exactly, for five r. Characteristic-polynomial symmetry is checked for three more r, with contrast-case controls, and n₀ = 0, L = L_R and ρ = 1/ε₀ for all 349 table rows.
 
 ## Files
 
@@ -245,6 +259,7 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 - `scripts/table_all.py`: the full table (`table_all.py 12 10 120 out.jsonl`). `scripts/table.py`: the original table script. `scripts/one.py`, `scripts/rerun.py`: lists of values. `scripts/make_table.py`: the table above.
 - `scripts/walk.py`: exact brute-force walk of q·S(n) in int64, with an overflow guard.
 - `PROOF.md`: the proof for all r. `review/opus-proof.md`: the referee report on it.
+- `symmetry/`: the proofs behind PROOF.md Step 7 (`framework.md`, `selfsimilarity.md`, `coboundary.md`, `bridge.md`). `review/gemini-symmetry-1.md`, `-2.md`, `review/gemini-A3.md` and `review/opus-symmetry.md` are the referee reports. `scripts/experiments/symmetry/`: the computer checks (`bridge_exact.py`, `symcheck.py`, `negctl.py`, `check_table.py`; full runs via `run_all.py`, `run_bridge.py`, `run_extra.py`), with outputs in `results/symmetry/`.
 - `PROOF_integer.md`, `PROOF_rational.md`: the integer case, rational a₀ and Theorem 4. `review/opus-integer.md`, `review/opus-rational.md`: their referee reports.
 - `scripts/intcase.py`: the step functions F_j and per-class certificates (`python intcase.py 6/4`). `scripts/experiments/int_table.py`: the integer-case table, saved as `results/int_table44.jsonl` and `.log`. `scripts/experiments/tau_check.py`: F_j^τ = −F_j. `scripts/experiments/exact_d.py` and `lemma31.py`: the referee's exact d(T) and its check of the all-T Cesàro identity.
 - `scripts/experiments/conj123/`: ECH capacities of convex toric domains, Lemma E, Lemma R, the residual family (see its README).

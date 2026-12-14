@@ -1,6 +1,6 @@
 # One-sided unboundedness of C_a(n) + C_{1/a}(n) for every non-integer r
 
-*Written by Claude, an AI model. Two separate Claude instances refereed it (`review/opus-proof.md`, `review/opus-arith.md`). Not checked by a person.*
+*Steps 0–6 were written by Claude, an AI model, and refereed by two separate Claude instances (`review/opus-proof.md`, `review/opus-arith.md`). Step 7 (the symmetry) was written by Gemini building on a Claude framework, and refereed by Gemini and Claude (`review/gemini-symmetry-1.md`, `-2.md`, `review/gemini-A3.md`, `review/opus-symmetry.md`). Not checked by a person.*
 
 **Notation.**
 - C_x(n) = Σ_{k=1}^n ({kx} − 1/2).
@@ -24,7 +24,7 @@ The proof combines three inputs:
 
 The proof of Beck's mean formula needed here is elementary and included (Step 5).
 
-We do not need the symmetry λ₋ = −λ₊. It is observed in every computed case and remains open.
+The proof does not need the symmetry λ₋ = −λ₊. Step 7 proves it separately (Theorem S), so the two rates are exact negatives: c₋ = −c₊.
 
 ---
 
@@ -179,6 +179,56 @@ Suppose λ₊ = 0. Then λ₊ = μ, and Lemma 6 says every path weight is O(1). 
 - It is a unit because A is a product of unimodular Rauzy matrices.
 - Unboundedness does not need this. For q H_j ≤ N < q H_{j+1}, the running maximum lies between its values at those two ends, so max_{n≤N} S(n) = (λ₊/log ρ) log N + O(1). The minimum is the same. ∎
 
+
+## Step 7. Symmetry: λ₋ = −λ₊
+
+**Theorem S (symmetry).** In the setting of the Theorem, λ₋ = −λ₊. Hence
+
+  max_{n≤N} S(n) = c log N + O(1),  min_{n≤N} S(n) = −c log N + O(1),  c = λ₊/log ρ > 0.
+
+Here ρ = 1/ε₀, where ε₀ is the fundamental totally positive unit < 1 of the order O = Z + Zδ. Concretely, ε₀ = u⁻¹ or u⁻², according as the fundamental unit u > 1 of O has norm +1 or −1. By S_{−r} = −S_r, the same holds for r < −2.
+
+*Status.* Steps 0–6 do not use this. The proof was written by Gemini (gemini-4-neon-xhigh), building on a Claude agent's framework, and is in [`symmetry/`](symmetry/). It was refereed three times by Gemini and once by Claude (Opus). The Claude referee checked the critical path below by hand and found no mathematical error (`review/opus-symmetry.md`). Not checked by a person. The parts that most need a human check are Lemmas A and B and Theorem 3 of [`symmetry/coboundary.md`](symmetry/coboundary.md).
+
+*Proof.* The rates c₊ = lim max_{n≤N} S(n)/log N and c₋ (the same with min) do not depend on which admissible (n₀, L) is used in Steps 1–3. So it is enough to find one choice for which λ₋ = −λ₊.
+
+1. **A self-similar choice** ([`symmetry/selfsimilarity.md`](symmetry/selfsimilarity.md), Theorems 2.2, 3.4 and 4.1, and Lemma 3.3).
+   - Right Rauzy induction returns after L_R steps to I = [0, ε₀). Here L_R = Σ a_j over one period of the continued fraction of δ if that period is even, and 2Σ a_j if it is odd.
+   - The rescaled induced map y ↦ ε₀⁻¹·R_I(ε₀y) is again the rotation by δ.
+   - The excursion sums reproduce F exactly: Σ_{k<h(y)} F(R_δ^k(ε₀y)) = F(y) for every y ∈ [0, 1), where h is the return time to I.
+   - The level-L_R cells are ε₀ times the level-0 cells, in the same order.
+
+   So (n₀, L) = (0, L_R) is admissible, with s^{(k)} = s for all k (no lengthening is needed in Lemma 3), and ρ = 1/ε₀.
+2. **Identification** ([`symmetry/bridge.md`](symmetry/bridge.md), Lemma 7.3(3)). For this choice, the weighted matrix A(y)_{cd} = Σ_{e: c→d} y^{φ(e)} of the graph G of Step 3 is exactly the first-return transfer matrix of [`symmetry/coboundary.md`](symmetry/coboundary.md) and [`symmetry/framework.md`](symmetry/framework.md) (Lemma 2.3). The edges c → d are the visits of the excursion of ε₀·c to the cell d, and each is weighted by the F-sum before that visit.
+3. **Trace symmetry** ([`symmetry/coboundary.md`](symmetry/coboundary.md), Theorem 3). tr A(y)ⁿ = tr A(1/y)ⁿ for every n ≥ 1; in fact det(xI − A(y)) = det(xI − A(1/y)). The mechanism:
+   - On the torus T = R²/{(z, z̄) : z ∈ O}, A(y) is the transfer matrix of the hyperbolic map D = diag(ε₀, 1/ε₀) on a fundamental domain.
+   - The involution ρ(u, v) = (−v, −u) comes from τ(x) = −x̄. It fixes δ mod 1, sends F to −F, and conjugates D to D⁻¹.
+   - A coboundary identity (Theorem 1, proved with a jump-chain calculus on T) gives each periodic orbit of D the negative of the weight of its ρ-image.
+   - A boundary analysis at the fixed point 0 and at the marked points then shows that tr A(y)ⁿ is exactly the weighted count of periodic points of Dⁿ.
+4. **Conclusion.** tr A(y)ⁿ = Σ y^{weight(γ)}, summed over closed walks γ of length n in G, with nonnegative integer coefficients. So, for each n, the multiset of closed-walk weights of length n is symmetric about 0. Let M_n and m_n be the largest and smallest such weight; then M_n = −m_n. A closed walk splits into simple cycles, and repeating a best cycle attains its mean. Hence λ₊ = lim sup M_n/n and λ₋ = lim inf m_n/n, so λ₋ = −λ₊. ∎
+
+**What the proof uses.**
+- From [`symmetry/framework.md`](symmetry/framework.md): Lemmas 2.1–2.5.
+- From [`symmetry/selfsimilarity.md`](symmetry/selfsimilarity.md): Lemmas 1.1–3.3 and Theorems 2.2, 3.4 and 4.1.
+- From [`symmetry/bridge.md`](symmetry/bridge.md): Lemma 7.3.
+- From [`symmetry/coboundary.md`](symmetry/coboundary.md): Proposition 0, Lemma 1 with Corollary 1.1, Lemma 2, Lemmas A and B, Theorem 1 Steps 1–2, Theorem 2 Step 1, and Theorem 3. By the rule (J4) there, only the horizontal parts of Lemmas A and B need checking.
+
+The following are *not* used: framework.md Lemma 4.2 and Theorem 4.3 (the intertwiner K), coboundary.md's "upgrade to exact equality on every component", and bridge.md Lemma 7.2(3) and Proposition 7.4(1)–(2).
+
+**Sign convention.** Here F has +1 at {j/a} and −1 at {−ja}. coboundary.md uses −F (its Lemma 1, Step 5). F ↦ −F replaces A(y) by A(1/y) and preserves its hypotheses (A1)–(A3), so nothing changes.
+
+**Consequences.**
+- The pressure P(s) = log ρ(A(eˢ)) is even, so μ = P′(0) = 0. This is a second proof of Step 5 for this family, without Beck's formula.
+- tr A(1)ⁿ = |N(1 − ε₀ⁿ)| + 2 + k_n, where k_n counts the marked points fixed by Dⁿ (coboundary.md, Theorem 3).
+
+**Computer checks** (verify.py §13; full runs in `results/symmetry/`, scripts in `scripts/experiments/symmetry/`).
+- A(y) from the engine (`scripts/renorm.py`) equals the transfer matrix built directly from orbits of ε₀·(cell midpoints), exactly, as Laurent polynomials, in 82 of 82 cases (every table r with at most 14 cells and ρ < 3000).
+- det(xI − A(y)) = det(xI − A(1/y)) for all 349 table r and 13 more with q ≤ 30, checked modulo 2⁶¹ − 1 at random y.
+- The same test fails, as it should, for two one-sided contrast sums, and passes for a Galois pair.
+- n₀ = 0, L = L_R and ρ = 1/ε₀ in all 349 table rows.
+
+**Not proved.** The symmetry for general Galois pairs (Theorem 2 below). There, (A1) can fail, the proof of (A3) uses 1/a < 1 < a, and pairs violating (A5) need n₀ > 0.
+
 ---
 
 ## Theorem 2: all Galois pairs
@@ -239,4 +289,4 @@ So (1/M) Σ_{n≤M} S(n) = O(1), μ = 0, and Step 6 gives c₊ > 0 > c₋. ∎
   - μ for all 349 certified r: `results/mean_drift_all.log` (|μ|/λ₊ < 3·10⁻¹⁶).
   - Galois pairs C_α + C_ᾱ of any norm: μ = 0 in 60/60 tests, as Theorem 2 predicts.
 - **Beck numerically.** For r = 43/7, 48/5, 57/7 (even periods, |E| ≈ 0.5), the means of C_a and C_{1/a} up to 2·10⁶ track +E log M and −E log M within O(1), and the mean of S stays O(1) (`scripts/experiments/beck_exact.py`).
-- **Open.** λ₋ = −λ₊ holds in all 349 cases. The τ(x) = −x̄ duality is a conjectured mechanism (README §5).
+- **Symmetry.** λ₋ = −λ₊ is proved in Step 7 (Theorem S); the τ(x) = −x̄ duality is the mechanism. For general Galois pairs (Theorem 2) it is still open, though observed in 120 of 120 cases.

@@ -3,7 +3,8 @@
 2. For several r, the certified recursions predict max/min of S(q t) over t <= h_j (h_j = length of the walk's
    excursion at the j-th period); these agree exactly with a brute-force walk.
 3. Certificates for a set of r: unbounded above and below with lam+ > 0 > lam-.
-... 9. The residual family: Lemma A of Theorem P, and its certificate for two classes known from the literature."""
+... 9. The residual family: Lemma A of Theorem P, and its certificate for two classes known from the literature.
+... 13. The symmetry lam- = -lam+ (PROOF.md, Step 7): A_P = A(y) exactly, char-poly symmetry, controls, table vs eps0."""
 import sys, decimal, numpy as np
 from fractions import Fraction as Fr
 from walk import qS_chunk
@@ -232,4 +233,26 @@ print('   Theorem C: polygons with I = p, B = 2p+2, p <= 6: width 2 (5p+1 classe
 out = subprocess.run([sys.executable, 'exc.py'], cwd=_os.path.join(QD, 'refW'), capture_output=True, text=True, check=True).stdout
 assert 'all 18: F_unc <= H_p on a period, shift identity, refinement invariance, (Lt) witness: True' in out
 print('   the 18 exceptions: toric F_unc <= H_p on a period, shift identity, refinement invariance, (Lt) witness')
+print('13. symmetry lam- = -lam+ (PROOF.md, Step 7)')
+import json as _json
+SY = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'experiments', 'symmetry')
+def _run(args):
+    with tempfile.TemporaryDirectory() as td:
+        return subprocess.run([sys.executable, _os.path.join(SY, args[0])] + args[1:], cwd=td, capture_output=True, text=True, check=True).stdout
+for l in _run(['bridge_exact.py', '7/2', '9/4', '13/5', '11/5', '17/5']).split('\n'):
+    if not l.strip(): continue
+    d = _json.loads(l)
+    assert d['AP_equals_direct_AR4'] and d['A3_midpoints'] and d['traces_palindromic_n_le_d'] and d['trace_formula_n_le_6'] and d['lam_match'], d['r']
+    assert d['lam'][1] == '-' + d['lam'][0], d['r']
+print('   A_P(y) (engine) = A(y) (orbits of eps0 * I_c), exactly, for r = 7/2, 9/4, 13/5, 11/5, 17/5; (A3) at all cell midpoints;')
+print('   tr A(y)^n palindromic for n <= 2q; trace formula for n <= 6; Karp cycle means = table lam+, lam- = -lam+')
+for l in _run(['symcheck.py', '29/12', '43/20', '27/13']).split('\n'):
+    if l.strip(): d = _json.loads(l); assert d['charpoly_sym'] and d['nontrivial'] and d['n0'] == 0 and d['P'] == 1, d['r']
+print('   det(xI - A(y)) = det(xI - A(1/y)) (mod 2^61 - 1, 3 random y) for r = 29/12, 43/20, 27/13')
+out = _run(['negctl.py'])
+assert 'golden, t=1/2 (contrast, lam+=1, lam-=0) cells 4 n0 0 L 8 charpoly_sym False' in out and 'charpoly_sym True' in out.split('Galois pair')[1]
+print('   controls: the test fails for two one-sided contrast sums and passes for a Galois pair')
+out = _run(['check_table.py', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'results', 'table_q12_r10_all.jsonl')])
+assert 'rows 349 mismatches 0' in out
+print('   all 349 table rows: 2q cells, n0 = 0, period = Rauzy period of delta, Perron root = 1/eps0 (selfsimilarity.md, Thms 2.2, 4.1)')
 print('ok: all checks passed')
