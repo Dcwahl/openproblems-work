@@ -7,6 +7,7 @@
 - Not checked by a person.
 - Theorem 4 depends on two unpublished proofs, each refereed only by Claude instances: PROOF.md (Conjecture 6.16 for non-integer r) and PROOF_integer.md (Theorem 3).
 - Every other input is published: CGHMP (arXiv:2004.13062) Theorem 1.13, Proposition 2.8 and the sequence-subtraction formula (2.7).
+- §3d (Theorem G and (6,8)) and §3e (Theorem Q and the per ≤ 26 census) were added on 2026-12-14. Each was found by a Claude (Opus) agent and refereed by a separate Opus instance. Both verdicts were MINOR, and all fixes are applied (`review/opus-theoremG.md`, `review/opus-theoremQ.md`).
 
 ## 1. The reduction, for every rational convex toric domain
 
@@ -164,7 +165,7 @@ Results:
 - The class (4;1,1,1,1) contains E(3,4) and is settled by Cristofaro-Gardiner (concave into convex, §2.5). c_X depends only on the weights.
 - The special rational values b_i of Magill–McDuff–Weiler are residual classes: (31;11), (179;59), (1045;349), and so on. Magill–Pires–Weiler (arXiv 2308.08065, Thm 1.2.1) exclude their staircases. Their right-hand step is the Cremona reduction showing c = (1 + z)/(3 − b) on a right neighbourhood. The referee checked (31;11): (a) holds at m = 29, (b) fails, and the right-hand line is (1 + a)/82.
 
-With these, **27 classes with per ≤ 20 stay open**, all on the descending side: 25 monotone with q = 1, (6,8), and (11;7,2,2,2,2). §3c (Theorem P) then settles all q = 1 classes, leaving (11;7,2,2,2,2) and (6,8).
+With these, **27 classes with per ≤ 20 stay open**, all on the descending side: 25 monotone with q = 1, (6,8), and (11;7,2,2,2,2). §3c (Theorem P) settles the monotone q = 1 classes, §3d (Theorem G) settles (6,8), and §3e (Theorem Q) settles (11;7,2,2,2,2).
 
 **The right side: exact pointwise certificates (scripts/experiments/residual/cremona.py, allopen.py).**
 
@@ -190,7 +191,7 @@ For a rational z and a candidate λ, E(1, z) embeds in λX if and only if ⊔B(w
 This generalises the argument of Bertozzi–Holm–Maw–McDuff–Mwakyoma–Pires–Weiler (arXiv 2010.08567, §4.3, Thm 94) from 5·H_{1/5} (p = 6) to every p ≥ 2. It reduces each q = 1 class to the finite check (L), (R), (Lt) of Corollary P′.
 
 **Setting.**
-- p ≥ 2 is an integer, and X = X_Ω for a primitive monotone lattice convex domain Ω (non-increasing concave boundary off the axes), with per = 2p + 2 and vol = 2·Area(Ω) = 4p. So a0 = p.
+- p ≥ 2 is an integer, and X = X_Ω for a primitive lattice convex domain Ω, monotone or not (weights from CGHMP's expansion), with per = 2p + 2 and vol = 4p. So a0 = p.
 - cap_Y(t) = #{k ≥ 0 : c_k(Y) ≤ t}.
 - λ(z) = (z + p)/(4p).
 - ehr_z(t) = #{(m,n) ∈ Z≥0^2 : 4p(m + nz) ≤ t(z + p)}. This is cap of λ(z)^(−1)·E(1, z).
@@ -239,7 +240,7 @@ Conversely, (L) is necessary for c_X(z) ≤ λ(z) on any interval (p, p + ε). F
 
 Lemmas A–D and Theorem P (i)–(iii) do not use monotonicity of Ω; only Corollary P′ (Wormleighton) does.
 
-**Corollary P′ (finite check).** By [W] (♣), cap_X − S is periodic with period the Ω-perimeter 2·Area(Ω) = 4p for t ≥ x0, where x0 satisfies [W] (i) x0 > 2vol(Ω) − ℓ(∂Ω) and (ii) every value in a window of length 2vol(Ω) starting at x0 is attained. By Lemma B, H_p − S is also 4p-periodic. So (L) holds for all t once it holds for 0 ≤ t < x0 + 4p.
+**Corollary P′ (finite check, monotone Ω).** It is superseded by Corollary G′ (§3d), which needs neither monotonicity nor [W]. By [W] (♣), cap_X − S is periodic with period the Ω-perimeter 2·Area(Ω) = 4p for t ≥ x0, where x0 satisfies [W] (i) x0 > 2vol(Ω) − ℓ(∂Ω) and (ii) every value in a window of length 2vol(Ω) starting at x0 is attained. By Lemma B, H_p − S is also 4p-periodic. So (L) holds for all t once it holds for 0 ≤ t < x0 + 4p.
 - Here ℓ_{Z²}(∂Ω) = per = 2p + 2, including the axis edges. vol(Ω) = Area(Ω) = 2p: this is forced by matching both coefficients of (♣) with S, and by Wormleighton's Weyl law (his Thm 5.13). So the criterion is x0 > 2p − 2 with a window of 4p. The period is the Ω-perimeter ℓ_Ω(∂Ω) = 2·Area = 4p (the axis edges contribute 0).
 - The certificates use the stricter doubled reading, x0 ≥ 6p − 1 with a window of 8p, so they hold under either reading. They also check (L) up to x0 + 8p − 1, so even a doubled period would be covered.
 
@@ -249,6 +250,7 @@ Lemmas A–D and Theorem P (i)–(iii) do not use monotonicity of Ω; only Corol
 - The main session independently re-implemented the check: capacities from (2.7), and H_p by direct lattice counting (scripts/experiments/residual/recheck.py).
 - Control: for (5;1) the computation reproduces BHM's onset t0 = 42 and their Claim 97 table exactly.
 - Lemmas A and B were also brute-forced for p = 2…12, t ≤ 40p and 7 values of z (results/residual/pivot_lemma.log).
+- Re-certified without [W], by Corollary G′ (§3d): 52/52, including (6,8).
 
 **Status of the residual family with per ≤ 20.** There are 72 primitive monotone classes, plus the non-monotone (6,8).
 
@@ -256,13 +258,283 @@ Lemmas A–D and Theorem P (i)–(iii) do not use monotonicity of Ω; only Corol
 |---|---|
 | Fail (6.3) | 28 |
 | Proposition 5(a)+(b) | 16 |
-| Theorem P | all 27 with q = 1, including (5;1) and (4;1,1,1,1), which are also known from the literature |
-| Open | (11;7,2,2,2,2) and the non-monotone (6,8) |
+| Theorem P | all 27 with q = 1, including (5;1) and (4;1,1,1,1), which are also known from the literature; and the non-monotone (6,8), by Theorem 68 (§3d) |
+| Theorem Q | (11;7,2,2,2,2) (§3e) |
+| Open | none |
 
-- **(11;7,2,2,2,2)**, q = 2: the pivot needs modification, because the fractional parts of x_{a0}(n) alternate with n. The Cremona certificates (§3b) indicate c = (z + 3)/26 on the right.
-- **(6,8)**: (L), (R) and (Lt) hold numerically for t ≤ 196. Theorem P (i)–(iii) apply as written, since sharpness (CGHMP Prop. 2.8) and the lattice-path formula (CGHMP Thm 2.15) hold for [CG1]'s general convex domains. A proof needs only a computable onset of periodicity for cap_X − S, because Wormleighton's Def. 5.1 requires a non-increasing boundary.
+Both former open cases are now settled. §3e covers all 348 monotone classes with per ≤ 26.
 
-**Conjecture P.** Every primitive monotone q = 1 residual class satisfies (L), (R) and (Lt). For p = 10, 11, 12 the enumeration with per ≤ 26 finds exactly the classes (p+j+2; p+j, 2^j, 1^4), 0 ≤ j ≤ p − 4.
+**Conjecture P.** Every primitive monotone q = 1 residual class satisfies (L), (R) and (Lt). For p = 10, 11, 12 the enumeration with per ≤ 26 finds exactly the classes (p+j+2; p+j, 2^j, 1^4), 0 ≤ j ≤ p − 4. Conjecture W (§3d) is the sharper statement cap ≡ H_p for this family.
+
+## 3d. Theorem G: the dual of (2.7), eventual periodicity for every convex domain, and (6,8)
+
+The q = 1 certificates in §3c needed Wormleighton's periodicity theorem, which covers only monotone domains. This section proves that periodicity directly from (2.7), with an explicit onset, for every convex toric domain. As a consequence the non-monotone (6,8) has no staircase.
+
+**Notation.**
+- Weights (b; b_1, …, b_n) are positive integers with gcd 1, taken from CGHMP's weight expansion of a convex toric domain, monotone or not (CGHMP §1.1, footnote 3).
+- per = 3b − Σb_i, vol = b² − Σb_i² > 0, and S(t) = (t² + per·t)/(2vol).
+- Tri(D) = (D+1)(D+2)/2 and τ(e) = e(e+1)/2. For w = (D; e) ∈ Z^{1+n}, Q(w) = Tri(D) − Στ(e_i), and the level of w is ⟨w⟩ = bD − Σb_i e_i.
+- A = (b; b_1, …, b_n), so ⟨A⟩ = vol. Also g(x) = Σ_{i≥1} x_i² − x_0², C = per²/(8vol) + (n−1)/8 and gap0 = (1/8)Σ(b² − b_i²).
+- Q(w) = (w·w − K·w)/2 + 1 is the Riemann–Roch χ on CP²#n(−CP²) with K = (−3; −1, …, −1), and ⟨w⟩ = A·w. This is Wormleighton's algebraic picture, with the non-negative orthant in place of the nef cone.
+
+**Proposition G1 (the dual of (2.7)).** Let X be a convex toric domain with weights (b; b_i). For every integer t ≥ 0,
+
+cap_X(t) = max{ Q(D, e) : (D, e) ∈ Z^{1+n}_{≥0}, bD − Σb_i e_i ≤ t }.
+
+In particular, Lemma E (§1) is sharp.
+
+*Proof.*
+1. (2.7) reads c_k(X) = inf_l [c_{k+l}(B(b)) − c_l(⊔B(b_i))], with c_l(⊔B(b_i)) = max_{Σl_i = l} Σc_{l_i}(B(b_i)). Every term is an integer, so the infimum is attained and c_k(X) ∈ Z. Hence c_k(X) ≤ t iff some (l_i) satisfies c_{k+Σl_i}(B(b)) ≤ t + Σc_{l_i}(B(b_i)).
+2. Let e_i be the level of l_i, so that c_{l_i}(B(b_i)) = b_i e_i and τ(e_i) ≤ l_i. Replacing l_i by τ(e_i) keeps the right side and does not increase the index on the left, and c_j(B(b)) is non-decreasing in j. Every e_i ≥ 0 arises this way.
+3. For u ≥ 0, c_j(B(b)) ≤ u iff j ≤ Tri(⌊u/b⌋) − 1. So c_k(X) ≤ t iff k ≤ Tri(⌊(t + Σb_i e_i)/b⌋) − 1 − Στ(e_i) for some e ∈ Z^n_{≥0}.
+4. Hence {k : c_k(X) ≤ t} = {0, …, G − 1}, with G = max_e [Tri(⌊(t + Σb_i e_i)/b⌋) − Στ(e_i)]. For fixed e, ⌊(t + Σb_i e_i)/b⌋ is the largest D ≥ 0 with bD − Σb_i e_i ≤ t, and Tri is increasing. ∎
+
+**Lemma G2 (one level).** Fix L. Put M = L + per/2 and v*(L) = (Mb/vol − 3/2; Mb_i/vol − 1/2). For every real w with ⟨w⟩ = L:
+- (a) w − v*(L) lies in A^⊥ = {b x_0 = Σb_i x_i}, and Q(w) = S(L) + C − g(w − v*(L))/2.
+- (b) On A^⊥, g(x) ≥ (vol/b²)|x′|² and |x_0| ≤ (√(Σb_i²)/b)|x′|, where x′ = (x_1, …, x_n).
+- (c) Hence Q(w) ≥ S(L) + C − G implies |e − e*|² ≤ 2b²G/vol and |D − D*| ≤ (√(Σb_i²)/b)·√(2b²G/vol).
+
+*Proof.*
+1. Put X = D + 3/2 and Y_i = e_i + 1/2. Then Q = (X² − ΣY_i²)/2 + (n−1)/8 and bX − Σb_iY_i = M.
+2. With the Lorentz form q, y = (X; Y) and y* = (M/vol)A: q(A, y − y*) = 0 and q(y) = M²/vol + q(y − y*). Also M²/(2vol) = S(L) + per²/(8vol). This gives (a).
+3. (b) is Cauchy–Schwarz applied to b x_0 = Σb_i x_i. (c) follows. ∎
+
+**Lemma G3.** Every level set P_L = {w ∈ Z^{1+n} : ⟨w⟩ = L} is non-empty (because gcd = 1), and F_unc(L) = max_{P_L} Q exists. The function φ(L) = F_unc(L) − S(L) satisfies:
+- (a) φ(L + vol) = φ(L);
+- (b) C − gap0 ≤ φ ≤ C.
+
+*Proof.*
+1. By Lemma G2, the super-level sets of Q on P_L are finite, so the maximum exists.
+2. (a): w ↦ w + A maps P_L bijectively onto P_{L+vol}, and v*(L + vol) = v*(L) + A.
+3. (b), upper bound: g ≥ 0 on A^⊥.
+4. (b), lower bound: the vectors u_i = b_i ε_0 + b ε_i lie in A^⊥ ∩ Z^{1+n}, are linearly independent, and span A^⊥ over R. They generate a sublattice of finite index (256 for (6,8)), not all of A^⊥ ∩ Z^{1+n}. Fix w_0 ∈ P_L. Babai's nearest-plane algorithm, with the Gram–Schmidt vectors u_i* taken with respect to the positive definite form g on A^⊥, gives w ∈ w_0 + ΣZu_i ⊂ P_L with w − v* = Σδ_i u_i* and |δ_i| ≤ 1/2. Hence g(w − v*) ≤ (1/4)Σg(u_i*) ≤ (1/4)Σg(u_i) = (1/4)Σ(b² − b_i²). ∎
+
+Coordinate-wise rounding in the u_i would not give this bound; for (6,8) it gives 10 > 9.
+
+**Proposition G4 (orthant onset).** Let m ≤ min φ, R = b√(2(C − m)/vol), and let L0 be the least integer L with
+
+(L + per/2)·b_min/vol ≥ 1/2 + R and (L + per/2)·b/vol ≥ 3/2 + R√(Σb_i²)/b.
+
+Then for every L ≥ L0, every w ∈ P_L with Q(w) ≥ S(L) + m has D ≥ 0 and all e_i ≥ 0. So the orthant maximum F(L) = max{Q(w) : w ∈ P_L ∩ Z^{1+n}_{≥0}} equals F_unc(L).
+
+With m = C − gap0 this gives L0 ≤ ⌈vol(3/2 + R0)/b_min − per/2⌉, where R0 = (b/2)√(Σ(b² − b_i²)/vol). For (6,8) the two values are 49 and 57.
+
+*Proof.* Apply Lemma G2(c) with G = C − m: e_i ≥ Mb_i/vol − 1/2 − R ≥ 0 and D ≥ Mb/vol − 3/2 − R√(Σb_i²)/b ≥ 0. Every maximiser has Q = S(L) + φ(L) ≥ S(L) + m. ∎
+
+**Theorem G (eventual periodicity).** Let X be a convex toric domain with primitive integral weights, monotone or not. Let:
+- m = min φ and Mx = max φ (over one period);
+- L0 be as in Proposition G4, and L0′ = max(L0, 1);
+- t1 be the least t ≥ L0′ with (T1) (2t − 1 + per)/(2vol) ≥ Mx − m and (T2) S(t) + m ≥ cap_X(L0′ − 1).
+
+Then **cap_X(t) = S(t) + φ(t mod vol) for all t ≥ t1.**
+
+A priori version, with no lattice search: replace m by C − gap0, Mx by C, and cap_X(L0′ − 1) by max(1, S(L0′ − 1) + C). In closed form, t1 can be taken as the least t ≥ L0′ with 2t − 1 + per ≥ vol·Σ(b² − b_i²)/4 and S(t) ≥ 1 + gap0 − C.
+
+*Proof.*
+1. By Proposition G1, cap_X(t) = max(cap_X(L0′ − 1), max_{L0′ ≤ L ≤ t} F(L)).
+2. For L0′ ≤ L ≤ t − 1: F(L) ≤ S(L) + φ(L) ≤ S(t − 1) + Mx ≤ S(t) + m. The last step is (T1), which persists for t ≥ t1 because S(t) − S(t − 1) increases.
+3. By (T2), cap_X(L0′ − 1) ≤ S(t) + m.
+4. By Proposition G4, F(t) = S(t) + φ(t) ≥ S(t) + m.
+5. Hence cap_X(t) = F(t) = S(t) + φ(t).
+
+For the a priori version, Lemma G3(b) bounds m and Mx. Orthant points with level in [0, L0′ − 1] have Q ≤ S(L0′ − 1) + C by Lemma G2(a). Orthant points with negative level are counted in cap_X(0), and cap_X(0) = 1 because c_1(X) > 0: X contains a small ball, and ECH capacities are monotone under inclusion. ∎
+
+So, given (2.7), Theorem G recovers the periodicity in Wormleighton's (♣) for every convex toric domain, with an explicit onset and without his "attained values" criterion. The only domain-specific input is c_1(X) > 0.
+
+**Theorem 68.** For (6,8), with weights (4;2,1,1,1,1), cap_X(t) = H_2(t) for every integer t ≥ 0. Consequently (6,8) has no infinite staircase: c_X(z) = (z + 2)/8 on [2, 3], and c_X ≡ 1/2 on (2 − δ, 2] for some δ > 0.
+
+*Proof.*
+1. Data: per = 6, vol = 8, C = 17/16, gap0 = 9, R0 = 6. The a priori L0 is 49, and (T1) reads 2t + 5 ≥ 144, so t1 = 70.
+2. For t ≥ 70, cap_X − S depends only on t mod 8, by Theorem G. H_2 − S is 8-periodic by Lemma B.
+3. Finite check: cap_X(t) = H_2(t) for 0 ≤ t ≤ 77 (run to t = 400). Two independent exact computations agree: Proposition G1 by a knapsack table with a certified window (t ≤ 400), and (2.7) directly with a certified truncation window (t ≤ 249).
+4. For t ≥ 78, take t′ ∈ [70, 77] with t′ ≡ t (mod 8). Then cap_X(t) − S(t) = cap_X(t′) − S(t′) = H_2(t′) − S(t′) = H_2(t) − S(t).
+5. In particular (L) holds. (R) holds: c_7(X) = 8 ≤ 4p. (Lt) holds at m = 1: the last index of value 1 in N(2) is k = 1, and c_1(X) = 2 ≤ 2. Theorem P (i)–(iii), which do not use monotonicity (§3c), give the rest. ∎
+
+Robustness, checked by the referee:
+- The exact φ is φ(r) = 1, 9/16, 1, 5/16, 1/2, 9/16, 1/2, 5/16 for r = 0, …, 7, equal to H_2 − S on every class. The sharp onset is t1 = 15, and in fact cap − S = φ(t mod 8) from t = 0.
+- The standard-position expansion of Ω is (6;4,2,2,1,1,1,1) = W(2,2). It is Cremona-equivalent to (4;2,1,1,1,1) and gives the same capacities.
+- A lattice-path DP over all convex lattice polygons in the quadrant, non-monotone and degenerate ones included, uses no weight expansion and no (2.7). On Ω = conv{(0,0), (2,0), (4,2), (0,1)} it equals H_2 for t ≤ 96, and it gives c_1 = 2 and c_7 = 8. Checks of this DP: it matches the monotone DP on 5 domains, and CGHMP footnote 9's formula for the non-monotone (3;1^5) quadrilateral for t ≤ 60.
+- CGHMP's convex toric domains (§1, after [CG1] Def. 1.1) are not required to be monotone. Their footnote 9 itself applies (2.7) to a non-monotone quadrilateral.
+
+**Corollary G′ (finite check without [W]).** Let X be a q = 1 residual class, monotone or not. Then (L) holds for all t iff it holds for 0 ≤ t < t1 + 4p, with t1 from Theorem G. The proof is the same as steps 2–4 of Theorem 68, with Lemma B. Corollary G′ replaces Corollary P′ and removes its question of how to read Wormleighton's onset.
+
+Re-certification (scripts/experiments/residual/certify_q1_G.py) uses the sharp onsets, with φ computed exactly:
+- a lower bound from an explicit orthant point;
+- an exhaustive search over the region Lemma G2(c) guarantees, with equal weights grouped by Cauchy–Schwarz and a balanced split.
+
+All 51 monotone q = 1 classes with per ≤ 26, plus (6,8), are certified for (L), (R) and (Lt) for all t, with t1 ≤ 385 (52/52). This re-proves Proposition Q without Wormleighton.
+
+**Conjecture W.** For W(p, j) = (p+j+2; p+j, 2^j, 1^4), with p ≥ 2 and j ≥ 0, cap ≡ H_p. Here cap is the counting function of the (2.7) sequence of the weight vector.
+- 47 of the 52 certified classes satisfy cap ≡ H_p. They are exactly the W(p, j) with j ≤ p − 4, plus (6,8) = W(2,0).
+- The other five have (L) strict somewhere: (4;1,1,1,1), (5;2,2,1), (5;2,1), (7;4,3) and (5;1).
+- PROVED, computer-assisted, for 2 ≤ p ≤ 12 and 0 ≤ j ≤ 8, 99 vectors (family_check.py). Each is proved by Theorem G plus a finite check.
+- Theorem G needs c_1 > 0, and this fails for some weight vectors that are not domains: (3;2,2), (4;3,2) and (5;4,2) have c_1 = 0. For W(p, j) it holds: Cremona moves (W(p, j) → W(p, j−2) on (p+j, 2, 2), and W(p, 1) → W(p, 0) on (p+1, 2, 1)) reduce it to (p+2; p, 1^4). That vector is reduced and non-negative, so ⊔B(b_i) ⊔ B(ε) embeds in B(b). ECH monotonicity and the disjoint-union formula then give c_1 > 0.
+- Only W(p, j) with j ≤ p − 4, and (6,8), are known to be realised by domains.
+- A proof for all p and j would settle (L) for the whole family, which is the main open part of Conjecture P. Q(w) and the level are Cremona-invariant, but the orthant is not.
+
+Scripts (scripts/experiments/residual/; logs in results/residual/):
+- capformula.py: library for Proposition G1, Lemmas G2–G3, Proposition G4 and the onsets.
+- onset68.py: Theorem 68.
+- certify_q1_G.py: Corollary G′, 52/52.
+- family_check.py: Conjecture W instances, 99/99.
+- identity_check.py: Proposition G1 against (2.7) on 18 domains (12 monotone, 6 non-monotone), and against the lattice-path DP.
+- general_check.py: Theorem G's predictions on 99 domains, including 30 random non-monotone polygons.
+- lp_general.py: the referee's no-expansion DP for (6,8).
+
+Referee: review/opus-theoremG.md (verdict MINOR; all fixes applied above).
+
+## 3e. Theorem Q: the pivot for a0 = p/q with q ≥ 2, and the census for per ≤ 26
+
+Theorem P's pivot pairs row y0 with row ⌊t/2p⌋ − y0. For q ≥ 2 this fails, because the fractional parts of x_{a0}(n) depend on n mod q. The fix is to reflect within a residue class. A right-side line that is strictly steeper than the volume tangent (δ ≥ 1 below) then removes the unpaired rows.
+
+**Setting.**
+- Coprime integers p > q ≥ 1, and a0 = p/q.
+- Integers m′ ≥ 0 and n′ ≥ 1. Put c = 2(qm′ + pn′), δ = pn′ − qm′, and λ(z) = (m′ + n′z)/c, so λ(a0) = 1/(2q).
+- For integer t ≥ 0 and real z > 0, ehr_z(t) = #{(m, n) ∈ Z²_{≥0} : m + nz ≤ tλ(z)}, the cap of λ(z)^(−1)·E(1, z).
+- Row n of ehr_z has right end x_z(n) = tλ(z) − nz and contributes max(0, ⌊x_z(n)⌋ + 1). Write x_0(n) = x_{a0}(n) = (t − 2pn)/(2q) ∈ (1/2q)Z.
+- ehr_{a0}(t) = #{2qm + 2pn ≤ t} = cap_{E(2q,2p)}(t).
+- Pivot: n* = tn′/c. With s = z − a0 > 0, (P) x_z(n) = x_0(n) + s(n* − n).
+- (F1) x_0(n*) = tm′/c, so x_0(n) > 0 for n < n*. (F2) x_0(n) ≥ 0 iff n ≤ t/(2p). (F3) n* ≤ t/(2p), since 2pn′ ≤ c. Also x_0(2n* − y) = −tδ/(qc) + yp/q, since c − 4pn′ = −2δ.
+- L0(t) = #{n ∈ Z : n* < n ≤ t/(2p), x_0(n) ∈ Z} and **H(t) = ehr_{a0}(t) − L0(t)**. For odd t, L0 = 0.
+- S(t) = (t² + 2(p+q)t)/(8pq).
+- For q = 1 and (m′, n′) = (p, 1), H = H_p of §3c, since then L0 = [t even](⌊t/2p⌋ − ⌊t/4p⌋) = D − δ(t).
+
+**Decomposition.** For s > 0, row n < n* gains g(n) = #Z ∩ (x_0(n), x_z(n)]. Row n > n* loses ℓ(n) = #Z_{≥0} ∩ (x_z(n), x_0(n)]. The row n = n* is unchanged. Split ℓ = ℓ_0 + e, with ℓ_0(n) = [x_0(n) ∈ Z_{≥0}] and e(n) = #Z_{≥0} ∩ (x_z(n), x_0(n)) (open on the right). By (F2), Σ_{n>n*} ℓ_0 = L0(t). Hence
+
+(★) ehr_z(t) − H(t) = Σ_{n<n*} g(n) − Σ_{n>n*} e(n).
+
+**Lemma Q1 (H is the right limit).** For each integer t there is ε(t) > 0 with ehr_z(t) = H(t) for z ∈ (a0, a0 + ε(t)). Hence (L) below is necessary for c_X ≤ λ on any interval (a0, a0 + ε).
+
+*Proof.* For small s, no shift s(n* − n) reaches the next integer: every g(n) = 0, and every interval (x_z(n), x_0(n)) is integer-free. Necessity: c_X ≤ λ on (a0, a0 + ε) gives ehr_z ≥ cap_X there, and letting z → a0+ at fixed t gives cap_X(t) ≤ H(t). ∎
+
+**Lemma Q2 (pivot).** Assume δ ≥ 0. Let t ≥ 0 be an integer and z = a0 + s with s > 0. Then ehr_z(t) ≥ H(t) in each of these cases:
+- (i) q = 1;
+- (ii) m′ = 0;
+- (iii) q ≥ 2, δ ≥ 1 and t ≥ t1 := cp(q−1)/δ;
+- (iv) q ≥ 2, δ ≥ 1, m′ ≥ 1 and s ≤ s0 := δ/(2q²(q−1)m′).
+
+*Proof.* By (★) it suffices to show Σ_{n>n*} e(n) ≤ Σ_{n<n*} g(n). Write f(n) = {x_0(n)} ∈ (1/2q)Z.
+
+*Step 0 (formulas).*
+- For a gain row n′ < n*, with β = n* − n′: g(n′) = ⌊f(n′) + sβ⌋. Here x_0(n′) > 0 by (F1).
+- For a loss row n > n*, with α = n − n* and A = x_0(n): e(n) ≤ #Z ∩ (A − sα, A). This is ⌈sα⌉ − 1 if f(n) = 0, and max(0, ⌈sα − f(n)⌉) if f(n) > 0. If A ≤ 0 then e(n) = 0. Rows with x_z(n) < 0 only make e smaller.
+
+*Step 1 (pairing).*
+- Let p̄ satisfy p̄p ≡ 1 (mod q), and let N be the largest integer ≤ 2n* with N ≡ p̄t (mod q). Then ⌊2n*⌋ − (q − 1) ≤ N ≤ 2n*, and N may be negative.
+- For each integer n with n* < n ≤ N, put n′ = N − n. Then 0 ≤ n′ < n*, the map is injective, and β = α + (2n* − N) ≥ α.
+- Since Np ≡ t (mod q), x_0(n) + x_0(N − n) = (t − Np)/q ∈ Z. So either f(n) = f(N − n) = 0, or f(n) + f(N − n) = 1.
+  - If f(n) = 0: e(n) ≤ ⌈sα⌉ − 1 ≤ ⌊sα⌋ ≤ ⌊sβ⌋ = g(N − n).
+  - If f(n) = f > 0: e(n) ≤ max(0, ⌈sα − f⌉) ≤ max(0, ⌊sα − f⌋ + 1) = max(0, ⌊sα + (1 − f)⌋) ≤ ⌊sβ + f(N − n)⌋ = g(N − n).
+- So the paired loss rows are dominated by distinct gain rows, and g ≥ 0 on the rest.
+
+*Step 2 (unpaired loss rows, n > max(n*, N)): e(n) = 0.*
+- (ii) m′ = 0: then n* = t/(2p), so x_0(n) < 0 for n > n*.
+- (i) q = 1: then N = ⌊2n*⌋ and n > 2n*, so x_0(n) < x_0(2n*) = −tδ/c ≤ 0.
+- (iii): n ≥ N + 1 > 2n* − q + 1, so x_0(n) < −tδ/(qc) + (q − 1)p/q ≤ 0, using t ≥ t1.
+- (iv): if t ≥ t1, use (iii). If t < t1, every loss row is empty, paired or not. A row with e(n) > 0 has x_0(n) > 0, so n* < n < t/(2p) and α < t/(2p) − tn′/c = tqm′/(pc) < q(q−1)m′/δ. Hence sα < 1/(2q). Since x_0(n) ∈ (1/2q)Z, the interval (x_0(n) − sα, x_0(n)) contains no integer, so e(n) = 0. This is where s0 comes from. ∎
+
+The hypotheses are needed. Beyond s0 with t < t1, (11;7,2,2,2,2) has failures, for example at z = 423/119 with t = 141. For tangent lines with q ≥ 2 (δ = 0), H is not a uniform lower bound: for every s > 0 there are t ≈ C/s with ehr_z(t) = H(t) − 1 (scripts/experiments/residual/delta0.py). No class with per ≤ 26 has such a line.
+
+**Lemma Q3 (period increment).** Assume δ ≥ 0. Then (H − S)(t + 4pq) − (H − S)(t) is 0 for odd t and lies in {0, 1} for even t. In particular, H − S is non-decreasing along t ↦ t + 4pq.
+
+*Proof.*
+1. (m, n) ↦ (m, n + 2q) maps {2qm + 2pn ≤ t} bijectively onto the points of {2qm + 2pn ≤ t + 4pq} with n ≥ 2q. Summing over the first 2q rows gives ehr_{a0}(t + 4pq) − ehr_{a0}(t) = t + 2pq + p + q + [t even] (pn mod q takes each residue twice). And S(t + 4pq) − S(t) = t + 2pq + p + q. So ehr_{a0} − S gains exactly [t even].
+2. For odd t, L0 = 0. For even t, the interval (n*, t/(2p)] moves by 2q at the top and by ℓ = 4pqn′/c at the bottom. Since δ ≥ 0, ℓ ∈ [q, 2q]. The residue class of admissible n is unchanged. So the top gains 2 points of the class and the bottom loses 1 or 2.
+3. Hence H − S changes by 1 − (2 − #) = # − 1 ∈ {0, 1}, where # ∈ {1, 2} is the number lost at the bottom. For q = 1 and δ = 0, ℓ = q and the change is 0 (Lemma B). For δ < 0 the change −1 occurs. ∎
+
+**Theorem Q.** Let X be a residual convex toric domain (a0 = p/q, per = 2(p+q), vol = 4pq). Take a line (m′, n′) as in the setting, with δ ≥ 0, and δ ≥ 1 if q ≥ 2 and m′ ≥ 1. Let ε1 > 0 be the first z > a0 at which some value m + nz crosses m′ + n′z, and let k = #{(m, n) : m + nz < m′ + n′z} for z ∈ (a0, a0 + ε1). Then N_k(z) = m′ + n′z on [a0, a0 + ε1], with the endpoints by continuity. Assume:
+- **(L)** cap_X(t) ≤ H(t) for every integer t ≥ 0;
+- **(R)** c_k(X) ≤ c;
+- **(Lt)** the hypothesis of Proposition 5(a) for some m.
+
+Then:
+1. c_X ≤ λ on (a0, a0 + s0], and on all of (a0, ∞) if q = 1 or m′ = 0. Also c_X(a0) = 1/(2q).
+2. c_X = λ on [a0, a0 + min(s0, ε1)].
+3. c_X ≡ 1/(2q) on (a0 − η, a0] for some η > 0.
+4. X has no infinite staircase.
+
+*Proof.*
+1. Lemma Q2, (L) and Lemma C (§3c; integer t suffices) give the bound. Then c_X(a0) ≤ λ(z) → 1/(2q) as z → a0+, and the volume bound gives equality.
+2. By (R), c_X(z) ≥ N_k(z)/c_k(X) ≥ λ(z).
+3. Proposition 5(a), with c(a0) = 1/(2q) from part 1.
+4. As in Theorem P(iii): packing stability and the proof of CGHMP Thm 1.13 force any limit point of singular points to be a0, but c_X is constant just left of a0 and affine just right of it. ∎
+
+Note that (L) implies (6.3) for every t, since H ≤ ehr_{a0}.
+
+**Corollary Q′ (finite check).** Let X be a residual class, monotone or not, with t1(G) the onset of Theorem G (§3d), and let the line have δ ≥ 0. Then (L) holds for all t iff it holds for 0 ≤ t < t1(G) + vol.
+
+*Proof.* For t ≥ t1(G), write t = t′ + j·vol with t′ ∈ [t1(G), t1(G) + vol). Then (cap_X − S)(t) = (cap_X − S)(t′) ≤ (H − S)(t′) ≤ (H − S)(t), by Theorem G and then Lemma Q3 (vol = 4pq). ∎
+
+Wormleighton's Thm 5.11, in the doubled reading of Corollary P′, gives the same reduction for monotone domains. Its onsets agree with Theorem G's to within one, except for (16;10,3,3,3,3), where Theorem G's is later (497 against 438). In every case the checked ranges cover both.
+
+**Proposition Q2 (computer-assisted).** Each of the following classes satisfies (L), (R) and (Lt) for the line given, with δ = 1. So none has an infinite staircase, and c_X = λ on the whole interval shown.
+
+| Class | a0 | Line | k | t1 (Lemma Q2) | s0 | c_X = λ on | Left side |
+|---|---|---|---|---|---|---|---|
+| (11;7,2,2,2,2) | 7/2 | (3+z)/26 | 10 | 182 | 1/24 | [7/2, 4] | c_X ≡ 1/4 on [1, 7/2] |
+| (13;9,2,2,2,2) | 9/2 | (4+z)/34 | 13 | 306 | 1/32 | [9/2, 5] | c_X ≡ 1/4 on [1, 9/2] |
+| (15;11,2,2,2,2) | 11/2 | (5+z)/42 | 16 | 462 | 1/40 | [11/2, 6] | c_X ≡ 1/4 on [1, 11/2] |
+| (17;13,4,2,2,2,2) | 11/2 | (5+z)/42 | 16 | 462 | 1/40 | [11/2, 6] | c_X ≡ 1/4 on [1, 11/2] |
+| (16;10,3,3,3,3) | 10/3 | (3+z)/38 | 10 | 760 | 1/108 | [10/3, 4] | c_X ≡ 1/6 on [1, 10/3] |
+
+How each column is established:
+- **The interval beyond s0** comes from an exact event sweep. For t < t1, it checks cap_X(t) ≤ ehr_z(t) at every breakpoint of z ∈ (a0, a0 + ε1] (range_scan.py). For t ≥ t1, Lemma Q2(iii) applies.
+- **Left side:** c_1(X) = 2q in all five classes. Since N_1 = 1 on [1, ∞) and c_X is non-decreasing, c_X ≡ 1/(2q) on [1, a0].
+- **Equivalence:** (17;13,4,2,2,2,2) is Cremona-equivalent to (15;11,2,2,2,2), and their capacities are identical.
+
+The rigour of (L) rests on exact capacities, and in particular on upper bounds for cap_X. Truncated (2.7) sequences give upper bounds on c_k, which are lower bounds on cap, so they serve only as a consistency check. The capacities come from three exact methods, which all agree on the ranges used:
+- the exhaustive convex-lattice-path DP lp.dp (CGHMP Thm 2.15, with the monotone-path reduction);
+- the referee's independent DP (refQ/caps.py);
+- Proposition G1 (§3d) with its certified window.
+
+**Family (p+4; p, 2⁴), p odd ≥ 7.**
+- Ω_p = (0,4), (p−6,4), (p+2,2), (p+2,0) is a monotone domain with these weights, for every odd p ≥ 7.
+- The line is ((p−1)/2 + z)/(4p − 2), with k = (3p − 1)/2 and δ = 1. (Lt) at m = 1 holds automatically.
+- Proved (computer-assisted) for p = 7, 9, …, 23. The sources are family2.py and family2.log, plus the Theorem G route in refQ/thmG_family.py.
+- **Conjecture:** the same holds for every odd p ≥ 7. More generally, every q ≥ 2 residual class that satisfies (6.3) but fails Proposition 5(b) has a right-side line with δ ≥ 1 satisfying (L) and (R). Every case found has δ = 1.
+
+**Census: all primitive monotone residual classes with per ≤ 26.** There are 348 classes (scripts/experiments/residual/census.py and table.py).
+
+| per | Fail (6.3) | Proposition 5 | Theorem P (q = 1) | Theorem Q | Open | Total |
+|---|---|---|---|---|---|---|
+| 8 | 0 | 0 | 2 | 0 | 0 | 2 |
+| 10 | 0 | 1 | 2 | 0 | 0 | 3 |
+| 12 | 0 | 0 | 3 | 0 | 0 | 3 |
+| 14 | 4 | 4 | 5 | 0 | 0 | 13 |
+| 16 | 4 | 0 | 4 | 0 | 0 | 8 |
+| 18 | 9 | 7 | 5 | 1 | 0 | 22 |
+| 20 | 11 | 4 | 6 | 0 | 0 | 21 |
+| 22 | 46 | 15 | 7 | 1 | 0 | 69 |
+| 24 | 22 | 0 | 8 | 0 | 0 | 30 |
+| 26 | 134 | 31 | 9 | 3 | 0 | 177 |
+| **All** | **230** | **62** | **51** | **5** | **0** | **348** |
+
+How the classes were decided:
+- **Fail (6.3):** each has a witness k ≤ 5, from upper bounds on c_k.
+- **Proposition 5:** decided by "≤" certificates at the last tight indices, which are also upper bounds.
+- **Theorem Q:** if Proposition 5(b) fails, take the tight index whose right-side value m′ + n′z has the largest slope n′/c_k, and certify that line. This choice is only a search heuristic. Any line that passes (L) and (R) equals c_X on a right neighbourhood, so it is unique.
+- **Independent recheck:** the referee rechecked all 297 q ≥ 2 records with an independent DP, and spot-checked 5 random classes with three capacity methods.
+
+Dependencies:
+- the completeness of classes26.json (classes.py);
+- Theorem P with Corollary G′ for the 51 q = 1 classes;
+- §1–2 for the necessity of (6.3).
+
+Non-monotone residual classes were not enumerated. The only one examined is (6,8), which is settled in §3d.
+
+Scripts (scripts/experiments/residual/; logs in results/residual/):
+- pivq.py: H, L0, S.
+- certq.py: the Theorem Q certificate.
+- range_scan.py: the exact intervals.
+- case7_2.py: all checks for (11;7,2,2,2,2).
+- census.py, table.py: the census.
+- pivot_test.py, sanity_pivot_test.py: brute force of Lemmas Q1–Q3.
+- delta0.py: the δ = 0 counterexamples.
+- cremona_range.py: Cremona packing certificates.
+- family2.py, famsearch2.py: the family.
+- refQ/: the referee's independent re-implementation. It contains lemma2_bf.py (exact brute force of Lemmas Q1–Q3, about 100k checks, 0 failures), caps.py, certQ_indep.py, thmG_check.py and thmG_family.py.
+
+Referee: review/opus-theoremQ.md (verdict MINOR; all fixes applied above).
 
 ## 4. Checks
 

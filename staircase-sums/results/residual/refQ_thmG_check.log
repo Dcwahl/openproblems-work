@@ -1,0 +1,5 @@
+(11;7,2,2,2,2)       vol=56  C-m=9/4  L0=93  t1(ThmG)=117  cap-S = phi on [t1,t1+vol]: True  identity==own DP on [0,173]: True  (L) on [0,173]: holds  [0.0s]
+(13;9,2,2,2,2)       vol=72  C-m=11/4  L0=137  t1(ThmG)=187  cap-S = phi on [t1,t1+vol]: True  identity==own DP on [0,259]: True  (L) on [0,259]: holds  [0.1s]
+(15;11,2,2,2,2)      vol=88  C-m=13/4  L0=189  t1(ThmG)=273  cap-S = phi on [t1,t1+vol]: True  identity==own DP on [0,361]: True  (L) on [0,361]: holds  [0.1s]
+(17;13,4,2,2,2,2)    vol=88  C-m=27/8  L0=217  t1(ThmG)=273  cap-S = phi on [t1,t1+vol]: True  identity==own DP on [0,361]: True  (L) on [0,361]: holds  [0.1s]
+(16;10,3,3,3,3)      vol=120  C-m=17/4  L0=178  t1(ThmG)=497  cap-S = phi on [t1,t1+vol]: True  identity==own DP on [0,617]: True  (L) on [0,617]: holds  [0.2s]

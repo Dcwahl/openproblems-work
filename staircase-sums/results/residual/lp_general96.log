@@ -1,0 +1,13 @@
+mono B(1)   general-LP == monotone-LP: True, == own (2.7) (1;[]): True
+mono P(1,2) general-LP == monotone-LP: True, == own (2.7) (3;[2, 1]): True
+mono E(3,4) general-LP == monotone-LP: True, == own (2.7) (4;[1, 1, 1, 1]): True
+mono pent   general-LP == monotone-LP: True, == own (2.7) (3;[1, 1]): True
+mono (5;1)  general-LP == monotone-LP: True, == own (2.7) (5;[1]): True
+refl (3;1^5) quad (non-monotone): general-LP == footnote 9 formula for t<=60: True; == own (2.7): True  (box (40, 40, 2177))
+(6,8) Omega = conv{(0,0),(2,0),(4,2),(0,1)}, t <= 96 (box X,Y,#dirs = (64, 32, 2832)):
+   general LP == (2.7) with CGHMP weights (4;2,1,1,1,1): True
+   general LP == (2.7) with standard-position weights (6;4,2,2,1,1,1,1): True
+   general LP == H_2: True
+   c_1, c_7 from LP: 2, 8
+   first values cap(0..20): [np.int64(1), np.int64(1), np.int64(2), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(8), np.int64(9), np.int64(11), np.int64(12), np.int64(14), np.int64(16), np.int64(18), np.int64(20), np.int64(23), np.int64(25), np.int64(28), np.int64(30), np.int64(33)]
+done [5.1s]

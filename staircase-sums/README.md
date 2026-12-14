@@ -23,12 +23,26 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
 **New (2026-12-13, later): the residual family** (PROOF_rational.md §3b–3c). This settles all but two of the 72 small residual classes (perimeter ≤ 20), plus 24 more q = 1 classes with perimeter 22–26.
 - **Proposition 5.** If the embedding function is fully filled at a₀ and one specific ECH capacity of X is tight, then c_X is locally constant to the left of a₀. A second tight capacity makes it locally linear to the right. This settles 16 classes with non-integer a₀.
 - **Theorem P.** For integer a₀ = p, a lattice-count condition (L) implies c_X(z) ≤ (z+p)/(4p) for every z > p. With two tightness conditions, X then has no staircase. The proof generalises the pivot argument of Bertozzi–Holm–Maw–McDuff–Mwakyoma–Pires–Weiler for 5·H_{1/5} (arXiv 2010.08567, Thm 94) from p = 6 to every p. By Wormleighton's periodicity, (L) is a finite check. It passes for all 27 q = 1 classes with perimeter ≤ 20 and all 24 with perimeter 22–26. Two of these classes were already known to have no staircase: 5·H_{1/5} and the class of E(3,4).
-- **Still open with perimeter ≤ 20:** (11;7,2,2,2,2), with a₀ = 7/2, and the non-monotone (6,8). Both pass every numerical test. For (6,8), Theorem P applies as written; only a computable periodicity onset is missing for non-monotone domains.
+- **Left open here, settled on 2026-12-14 (below):** (11;7,2,2,2,2), with a₀ = 7/2, and the non-monotone (6,8).
 - **Exact Cremona certificates (Conjecture R).** In every open class, c_X is a single line just right of a₀, certified at 1160 rational points. The residual family also contains the special rational Hirzebruch surfaces of Magill–McDuff–Weiler, whose lack of staircases Magill–Pires–Weiler proved (arXiv 2308.08065).
 - **Review.**
   - Proposition 5 was refereed by a separate Claude (Opus) instance, an AI model ([`review/opus-prop5.md`](review/opus-prop5.md)).
   - Theorem P was written by that instance in a second pass ([`review/theoremP-agent.md`](review/theoremP-agent.md)). It was refereed by another, separate Opus instance (MINOR; all fixes applied, [`review/opus-theoremP.md`](review/opus-theoremP.md)). The main session checked its key lemma line by line, and independently re-implemented the certificate for all 51 classes.
   - Not checked by a person. Posted on openproblems.space as a direction on 2026-12-13, linking the checks at commit e1747d6.
+
+**New (2026-12-14): every small residual class is settled** (PROOF_rational.md §3d–3e). None of the 348 primitive monotone residual classes with perimeter ≤ 26 has an infinite staircase, and neither does the non-monotone (6,8).
+- **Theorem G: periodicity for every convex domain.** The sequence-subtraction formula (2.7) is equivalent to an exact maximum (Proposition G1): cap_X(t) = max{Tri(D) − Σ τ(e_i) : D, e_i ≥ 0, bD − Σ b_i e_i ≤ t}. Here Tri(D) = (D+1)(D+2)/2 and τ(e) = e(e+1)/2, so this is a Riemann–Roch count over the non-negative orthant.
+  - From it, cap_X − S is periodic from an explicit point on, for every convex toric domain with integral weights, monotone or not.
+  - This replaces Wormleighton's theorem, which needs a non-increasing boundary. No certificate here depends on it any more.
+  - For (6,8) it gives cap ≡ H_2 exactly, so Theorem P applies and (6,8) has no staircase.
+- **Theorem Q: the pivot for a₀ = p/q with q ≥ 2.** The losing rows are paired with gaining rows by a reflection within a residue class mod q. A right-side line strictly steeper than the volume tangent removes the unpaired rows. This settles (11;7,2,2,2,2): c_X = (3+z)/26 on [7/2, 4], and c_X ≡ 1/4 on [1, 7/2].
+- **Census, perimeter ≤ 26.** 230 classes fail (6.3), 62 are settled by Proposition 5, 51 by Theorem P and 5 by Theorem Q. None is open.
+- **Conjecture W.** Every q = 1 class found except five lies in the family (p+j+2; p+j, 2^j, 1^4), and there cap ≡ H_p exactly. This is proved for p ≤ 12 and j ≤ 8. A proof for all p would settle the whole family.
+- **Review.**
+  - Both theorems were found by Claude (Opus) agents ([`review/theoremG-agent.md`](review/theoremG-agent.md), [`review/theoremQ-agent.md`](review/theoremQ-agent.md)).
+  - Each was refereed by a separate Opus instance. Both verdicts were MINOR, and all fixes are applied ([`review/opus-theoremG.md`](review/opus-theoremG.md), [`review/opus-theoremQ.md`](review/opus-theoremQ.md)).
+  - The referees re-implemented the capacities independently: a lattice-path DP with no weight expansion for (6,8), and a separate DP plus an exact brute force of the pivot lemmas (about 100k checks).
+  - Not checked by a person.
 
 **Result (non-integer r, the first proof).** For every non-integer r with r² − 4 not a rational square, S is unbounded above and below. The running maximum and minimum grow at exact logarithmic rates: max_{n≤N} S(n) = c₊ log N + O(1) and min_{n≤N} S(n) = c₋ log N + O(1), with c₊ > 0 > c₋. This is the paper's Conjecture 6.16 for these r. Through the paper's Section 6 reduction, it rules out infinite staircases whenever r = per²/vol − 2 is not an integer and r² − 4 is not a rational square. The proof is in Section 6 and [`PROOF.md`](PROOF.md). It extends to C_α + C_ᾱ for every quadratic irrational α whose trace is rational but not an integer (PROOF.md, Theorem 2). Integer r are excluded because S ≡ 0 there.
 
@@ -183,7 +197,7 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 
 **Rational a₀ = p/q** (PROOF_rational.md). By Popoviciu's formula, d(T) = LT(1 − 2{LT})/(2pq) + O(1), with L = (p+q)/per. If L has denominator at least 3, d(T) ≤ −cT on a residue class, so there is no staircase. Lattice integrality reduces the remaining cases to per = 4 = vol, which is reflexive, or the residual family per = 2(p+q), vol = 4pq.
 
-**The residual family** (PROOF_rational.md §3b–3c).
+**The residual family** (PROOF_rational.md §3b–3e).
 - **Known cases.** It contains infinitely many ellipsoids, for example E(3,4), E(7,12) and E(16,21), which have no staircases by Cristofaro-Gardiner's classification. It also contains 5·H_{1/5} and the special rational Hirzebruch surfaces.
 - **Local rigidity (Proposition 5).** Full filling at a₀ = p/q means c(a₀) = 1/(2q). If c_k(X) ≤ 2q·v at the last index k of a value v of the E(1, a₀) spectrum, then c is constant just left of a₀ when v ∈ Z, and equal to a/(2p) just right of a₀ when v ∈ a₀N.
 - **The pivot (Theorem P, q = 1).** It compares the lattice counts of λ(z)⁻¹E(1,z) and E(2,2p) row by row as z moves past p. A pairing of the losing rows with the gaining rows gives ehr_z ≥ H_p := ehr_{E(2,2p)} − d + δ.
@@ -193,17 +207,22 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
   |---|---|
   | Fail (6.3) | 28 |
   | Proposition 5 | 16 |
-  | Theorem P | 27 |
-  | Open | (11;7,2,2,2,2), and the non-monotone (6,8) |
+  | Theorem P | 27, and the non-monotone (6,8) via Theorem G |
+  | Theorem Q | (11;7,2,2,2,2) |
+  | Open | none |
 
-  Theorem P also covers the 24 q = 1 classes with perimeter 22–26.
+  With perimeter ≤ 26 (348 classes): 230 fail (6.3), 62 Proposition 5, 51 Theorem P, 5 Theorem Q, 0 open.
+- **Periodicity (Theorem G).** (2.7) is equivalent to maximising a Riemann–Roch count over the orthant. That gives an explicit periodicity onset for every convex domain, and it replaces Wormleighton's theorem in all the certificates.
+- **The pivot for q ≥ 2 (Theorem Q).** Rows are paired within a residue class mod q, and a line with δ = pn′ − qm′ ≥ 1.
 
-**CI** (`verify.py` §7–9):
+**CI** (`verify.py` §7–11):
 - Lemma I.2 is checked against brute force.
 - Two integer-case certificates are recomputed.
 - Lemma R is checked exactly.
 - Lemma E's bound is checked against exact ECH capacities on three domains, two of them non-monotone, and (6.3) is checked on the same three.
 - §9: Lemma A of Theorem P is brute-forced for p = 2, 3, 4, and the full Theorem P certificate is run for E(3,4)'s class and 5·H_{1/5}. For 5·H_{1/5} it reproduces BHM's onset 42.
+- §10: Proposition G1 is checked against (2.7) on four domains. For (6,8): the a priori onset t1 = 70, cap = H_2 on [0, 78), the exact φ table, c_1 = 2 and c_7 = 8.
+- §11: Lemmas Q2 and Q3 are brute-forced for the (11;7,2,2,2,2) line, and its full Theorem Q certificate is run.
 
 ## Files
 

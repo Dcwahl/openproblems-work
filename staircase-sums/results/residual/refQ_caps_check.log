@@ -1,0 +1,6 @@
+ball [np.int64(1), np.int64(3), np.int64(6), np.int64(10), np.int64(15), np.int64(21), np.int64(28)] E(3,4) [np.int64(1), np.int64(1), np.int64(1), np.int64(2), np.int64(3), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(11)]
+(11;7,2,2,2,2)       nV=2 weights ok True per/vol ok True | mine==lp.dp on [0,400]: True | mine==(2.7) on [0,400]: True | all domains same: True  [1.1s]
+(13;9,2,2,2,2)       nV=4 weights ok True per/vol ok True | mine==lp.dp on [0,500]: True | mine==(2.7) on [0,500]: True | all domains same: True  [2.0s]
+(15;11,2,2,2,2)      nV=4 weights ok True per/vol ok True | mine==lp.dp on [0,780]: True | mine==(2.7) on [0,713]: True | all domains same: True  [8.0s]
+(17;13,4,2,2,2,2)    nV=2 weights ok True per/vol ok True | mine==lp.dp on [0,780]: True | mine==(2.7) on [0,713]: True | all domains same: True  [6.8s]
+(16;10,3,3,3,3)      nV=2 weights ok True per/vol ok True | mine==lp.dp on [0,780]: True | mine==(2.7) on [0,780]: True | all domains same: True  [4.9s]

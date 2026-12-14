@@ -1,0 +1,3 @@
+params 76
+counts {'lim': 6748, 'i': 24750, 'ii': 21120, 'iii': 19838, 'iv': 21981, 'iv_e0': 21981, 'L3': 9120, 'beyond_s0_fail': 111, 'tlt1_fail': 115}
+failures 0 []

@@ -1,0 +1,20 @@
+(6,8): ech_convex K=4000 -> t <= 249; identity agrees: True  (max A used 248 of 1260)  [2.1s]
+B(1)    (1;[]) per 3 vol 1: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+P(1,1)  (2;[1, 1]) per 4 vol 2: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+E(1,2)  (2;[1, 1]) per 4 vol 2: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+E(3,4)  (4;[1, 1, 1, 1]) per 8 vol 12: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+P(1,2)  (3;[2, 1]) per 6 vol 4: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+(3;1)   (3;[1]) per 8 vol 8: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+pent    (3;[1, 1]) per 7 vol 7: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+q1      (4;[1]) per 11 vol 15: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+q2      (4;[2, 2]) per 8 vol 8: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+5H      (6;[5, 1, 1, 1, 1]) per 9 vol 7: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+hex     (6;[3, 1, 1, 1]) per 12 vol 24: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+big     (6;[2, 1]) per 15 vol 31: identity==LP-DP (t<=30): True, identity==ech_convex (t<=120): True
+refl quad (4,4)  (3;[1, 1, 1, 1, 1]) per 4 vol 4: identity==ech_convex for t<=300: True
+(6,8)            (4;[2, 1, 1, 1, 1]) per 6 vol 8: identity==ech_convex for t<=300: True
+(8,16)           (5;[2, 1, 1, 1, 1, 1]) per 8 vol 16: identity==ech_convex for t<=300: True
+(12,36)          (8;[3, 3, 2, 2, 1, 1]) per 12 vol 36: identity==ech_convex for t<=300: True
+tilted1          (6;[3, 2, 1, 1, 1, 1, 1, 1]) per 7 vol 17: identity==ech_convex for t<=300: True
+tilted2          (7;[3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]) per 7 vol 27: identity==ech_convex for t<=300: True
+done [14.6s]

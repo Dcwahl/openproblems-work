@@ -1,0 +1,102 @@
+W( 2,0) = (4;2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/4    L0=15   t1=15
+W( 2,1) = (5;3,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/8    L0=20   t1=20
+W( 2,2) = (6;4,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 1      L0=25   t1=25
+W( 2,3) = (7;5,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/8    L0=31   t1=31
+W( 2,4) = (8;6,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/4    L0=37   t1=37
+W( 2,5) = (9;7,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/8   L0=44   t1=44
+W( 2,6) = (10;8,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/2    L0=50   t1=50
+W( 2,7) = (11;9,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=58   t1=58
+W( 2,8) = (12;10,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=65   t1=65
+W( 3,0) = (5;3,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/8    L0=25   t1=25
+W( 3,1) = (6;4,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 1      L0=32   t1=32
+W( 3,2) = (7;5,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/8    L0=39   t1=39
+W( 3,3) = (8;6,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/4    L0=46   t1=46
+W( 3,4) = (9;7,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/8   L0=54   t1=54
+W( 3,5) = (10;8,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/2    L0=62   t1=62
+W( 3,6) = (11;9,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=71   t1=71
+W( 3,7) = (12;10,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=80   t1=80
+W( 3,8) = (13;11,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=90   t1=90
+W( 4,0) = (6;4,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 1      L0=37   t1=37
+W( 4,1) = (7;5,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/8    L0=45   t1=45
+W( 4,2) = (8;6,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/4    L0=54   t1=54
+W( 4,3) = (9;7,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/8   L0=63   t1=63
+W( 4,4) = (10;8,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/2    L0=73   t1=73
+W( 4,5) = (11;9,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=83   t1=83
+W( 4,6) = (12;10,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=93   t1=93
+W( 4,7) = (13;11,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=104  t1=104
+W( 4,8) = (14;12,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=115  t1=115
+W( 5,0) = (7;5,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/8    L0=51   t1=51
+W( 5,1) = (8;6,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/4    L0=61   t1=61
+W( 5,2) = (9;7,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/8   L0=71   t1=71
+W( 5,3) = (10;8,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/2    L0=82   t1=82
+W( 5,4) = (11;9,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=93   t1=93
+W( 5,5) = (12;10,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=105  t1=105
+W( 5,6) = (13;11,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=117  t1=117
+W( 5,7) = (14;12,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=130  t1=130
+W( 5,8) = (15;13,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=143  t1=143
+W( 6,0) = (8;6,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/4    L0=67   t1=67
+W( 6,1) = (9;7,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/8   L0=79   t1=79
+W( 6,2) = (10;8,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/2    L0=90   t1=90
+W( 6,3) = (11;9,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=103  t1=103
+W( 6,4) = (12;10,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=115  t1=115
+W( 6,5) = (13;11,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=129  t1=129
+W( 6,6) = (14;12,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=143  t1=143
+W( 6,7) = (15;13,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=157  t1=157
+W( 6,8) = (16;14,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/4    L0=172  t1=172
+W( 7,0) = (9;7,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/8   L0=85   t1=85
+W( 7,1) = (10;8,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/2    L0=98   t1=98
+W( 7,2) = (11;9,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=111  t1=111
+W( 7,3) = (12;10,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=125  t1=125
+W( 7,4) = (13;11,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=140  t1=140
+W( 7,5) = (14;12,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=155  t1=155
+W( 7,6) = (15;13,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=170  t1=170
+W( 7,7) = (16;14,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/4    L0=186  t1=186
+W( 7,8) = (17;15,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 19/8   L0=203  t1=203
+W( 8,0) = (10;8,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3/2    L0=105  t1=105
+W( 8,1) = (11;9,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=120  t1=120
+W( 8,2) = (12;10,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=134  t1=134
+W( 8,3) = (13;11,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=150  t1=150
+W( 8,4) = (14;12,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=166  t1=166
+W( 8,5) = (15;13,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=182  t1=182
+W( 8,6) = (16;14,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/4    L0=199  t1=199
+W( 8,7) = (17;15,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 19/8   L0=217  t1=217
+W( 8,8) = (18;16,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/2    L0=235  t1=235
+W( 9,0) = (11;9,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 13/8   L0=127  t1=127
+W( 9,1) = (12;10,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=143  t1=143
+W( 9,2) = (13;11,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=160  t1=160
+W( 9,3) = (14;12,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=176  t1=176
+W( 9,4) = (15;13,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=194  t1=194
+W( 9,5) = (16;14,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/4    L0=212  t1=212
+W( 9,6) = (17;15,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 19/8   L0=231  t1=231
+W( 9,7) = (18;16,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/2    L0=250  t1=250
+W( 9,8) = (19;17,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 21/8   L0=270  t1=270
+W(10,0) = (12;10,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 7/4    L0=151  t1=151
+W(10,1) = (13;11,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=169  t1=169
+W(10,2) = (14;12,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=187  t1=187
+W(10,3) = (15;13,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=205  t1=205
+W(10,4) = (16;14,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/4    L0=224  t1=224
+W(10,5) = (17;15,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 19/8   L0=244  t1=244
+W(10,6) = (18;16,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/2    L0=264  t1=264
+W(10,7) = (19;17,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 21/8   L0=285  t1=285
+W(10,8) = (20;18,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/4   L0=306  t1=306
+W(11,0) = (13;11,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 15/8   L0=177  t1=177
+W(11,1) = (14;12,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=196  t1=196
+W(11,2) = (15;13,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=216  t1=216
+W(11,3) = (16;14,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/4    L0=236  t1=236
+W(11,4) = (17;15,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 19/8   L0=256  t1=256
+W(11,5) = (18;16,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/2    L0=277  t1=277
+W(11,6) = (19;17,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 21/8   L0=299  t1=299
+W(11,7) = (20;18,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/4   L0=322  t1=322
+W(11,8) = (21;19,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 23/8   L0=345  t1=345
+W(12,0) = (14;12,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 2      L0=205  t1=205
+W(12,1) = (15;13,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 17/8   L0=226  t1=226
+W(12,2) = (16;14,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 9/4    L0=247  t1=247
+W(12,3) = (17;15,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 19/8   L0=268  t1=268
+W(12,4) = (18;16,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 5/2    L0=290  t1=290
+W(12,5) = (19;17,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 21/8   L0=313  t1=313
+W(12,6) = (20;18,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 11/4   L0=336  t1=336
+W(12,7) = (21;19,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 23/8   L0=360  t1=360
+W(12,8) = (22;20,2,2,2,2,2,2,2,2,1,1,1,1): (L),(R),(Lt) CERTIFIED; cap == H_p for all t: True; 3      L0=385  t1=385
+
+all certified: True ; cap == H_p identically for all: True
+exceptions: []

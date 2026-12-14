@@ -1,0 +1,16 @@
+(11;7,2,2,2,2) V=[(0, 4), (1, 4), (9, 2), (9, 0)]
+  per: 18
+  vol: 56
+  c: 26
+  delta: 1
+  TD: 359
+  x0: 118
+  L: True
+  viol: []
+  minslack: 0
+  argmin: [0, 1, 2, 3, 4, 5, 6, 7]
+  agree: True
+  R: True
+  Lt: [1, 2, 3]
+  B: True
+  secs: 0.6

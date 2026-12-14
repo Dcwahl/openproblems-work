@@ -1,0 +1,2 @@
+params 64 | limit checks 16640 | B_q checks 16640 | A_q(ii) checks 66560 | A_q(i) checks 30240
+failures: 0 []

@@ -178,4 +178,38 @@ for name, b, bs, p, onset in [('E(3,4) class', 4, [1, 1, 1, 1], 3, 17), ('5 H_{1
     assert int(c[3 * p + 1]) <= 4 * p, name                                                  # (R)
     Lt = [m for m in range(1, 7) if int(c[last_index_N(p, m)]) <= 2 * m]; assert Lt, name   # (Lt)
     print('   %s: (L) on t < x0 + 4p with onset x0 = %d, cap - S is 4p-periodic up to %d, (R) c_%d = %d, (Lt) at m = %d: no staircase' % (name, x0, Tm, 3 * p + 1, int(c[3 * p + 1]), Lt[0]))
+print('10. Theorem G and (6,8) (PROOF_rational.md 3d)')
+from capformula import cap_identity, apriori_onsets, phi_period, C_const, invariants as _inv
+for name, b, bs in [('E(3,4) class', 4, [1, 1, 1, 1]), ('5 H_{1/5}', 5, [1]), ('(6,8), non-monotone', 4, [2, 1, 1, 1, 1]),
+                    ('(11;7,2,2,2,2)', 11, [7, 2, 2, 2, 2])]:
+    c = ech_convex(b, bs, 1500, slack=12); Tm = min(int(c[-1]) - 1, 300)
+    capI, _, _ = cap_identity(b, bs, Tm)
+    assert (capI[:Tm + 1] == cap_from_seq(c, Tm)[:Tm + 1]).all(), name          # Proposition G1 = (2.7)
+    print('   Proposition G1 (cap = max of Q over the orthant) agrees with (2.7) for t <= %d: %s' % (Tm, name))
+b, bs, p = 4, [2, 1, 1, 1, 1], 2
+g0, L0a, t1a = apriori_onsets(b, bs)
+assert (g0, L0a, t1a) == (9, 49, 70)
+per, vol = _inv(b, bs)
+capI, _, _ = cap_identity(b, bs, t1a + vol)
+assert all(capI[t] == H(p, t) for t in range(t1a + vol))                        # cap = H_2 on [0, t1 + vol)
+assert all(H(p, t + vol) - H(p, t) == t + 3 * p + 1 for t in range(400))       # Lemma B
+ph = [x[0] for x in phi_period(b, bs, g0)]
+Cc = C_const(b, bs)
+assert ph == [Fr(1), Fr(9, 16), Fr(1), Fr(5, 16), Fr(1, 2), Fr(9, 16), Fr(1, 2), Fr(5, 16)] and all(Cc - x <= g0 for x in ph)
+assert next(t for t in range(99) if capI[t] >= 2) == 2 and next(t for t in range(99) if capI[t] >= 8) == 8   # c_1 = 2, c_7 = 8
+print('   (6,8): a priori onset t1 = 70 (Theorem G), cap = H_2 on [0, 78), so cap = H_2 for all t; (R) c_7 = 8, (Lt) c_1 = 2: no staircase')
+print('11. Theorem Q, q >= 2 (PROOF_rational.md 3e)')
+import pivq
+from certq import certify as _certq
+pq = (7, 2, 3, 1)                                  # (11;7,2,2,2,2): a0 = 7/2, line (3 + z)/26, delta = 1
+s0 = Fr(1, 24); t1 = 182
+for t in range(0, 260):
+    for s in ([s0, s0 / 3] if t < t1 else [Fr(1, 7), Fr(1, 2), Fr(5, 2), Fr(9)]):
+        assert pivq.ehr_z(*pq, t, Fr(7, 2) + s) >= pivq.H(*pq, t), (t, s)            # Lemma Q2 (iii), (iv)
+for t in range(0, 400):
+    d = (pivq.H(*pq, t + 56) - pivq.H(*pq, t)) - (t + 2 * 7 * 2 + 7 + 2)            # Lemma Q3: H - S gains 0 or 1
+    assert d in ((0,) if t % 2 else (0, 1)), (t, d)
+r = _certq([(0, 4), (1, 4), (9, 2), (9, 0)], 11, [7, 2, 2, 2, 2], 7, 2, 3, 1, 10)
+assert r['L'] and r['R'] and r['Lt'] and r['B'] and r['agree'] and r['delta'] == 1, r
+print('   (11;7,2,2,2,2): Lemma Q2 checked for t < 260, Lemma Q3 for t < 400, certificate (L) (R) (Lt) with onset %d: no staircase' % r['x0'])
 print('ok: all checks passed')

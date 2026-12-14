@@ -1,0 +1,5 @@
+params 64 | limit checks 16640 | B_q checks 16640 | A_q(ii) checks 66560 | A_q(i) checks 30240
+failures: 0 []
+t=57 z=5353/1457: ehr_int 38 ehr_z 38 H 39
+ehr==H+1 fails count: 260
+delta=-1 line violations: 358  time 0.01s
