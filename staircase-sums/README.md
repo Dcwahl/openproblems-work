@@ -42,7 +42,7 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
   - Both theorems were found by Claude (Opus) agents ([`review/theoremG-agent.md`](review/theoremG-agent.md), [`review/theoremQ-agent.md`](review/theoremQ-agent.md)).
   - Each was refereed by a separate Opus instance. Both verdicts were MINOR, and all fixes are applied ([`review/opus-theoremG.md`](review/opus-theoremG.md), [`review/opus-theoremQ.md`](review/opus-theoremQ.md)).
   - The referees re-implemented the capacities independently: a lattice-path DP with no weight expansion for (6,8), and a separate DP plus an exact brute force of the pivot lemmas (about 100k checks).
-  - Not checked by a person.
+  - Not checked by a person. Posted on openproblems.space as a direction on 2026-12-14, linking the checks at commit d77bccc.
 
 **Result (non-integer r, the first proof).** For every non-integer r with r² − 4 not a rational square, S is unbounded above and below. The running maximum and minimum grow at exact logarithmic rates: max_{n≤N} S(n) = c₊ log N + O(1) and min_{n≤N} S(n) = c₋ log N + O(1), with c₊ > 0 > c₋. This is the paper's Conjecture 6.16 for these r. Through the paper's Section 6 reduction, it rules out infinite staircases whenever r = per²/vol − 2 is not an integer and r² − 4 is not a rational square. The proof is in Section 6 and [`PROOF.md`](PROOF.md). It extends to C_α + C_ᾱ for every quadratic irrational α whose trace is rational but not an integer (PROOF.md, Theorem 2). Integer r are excluded because S ≡ 0 there.
 
