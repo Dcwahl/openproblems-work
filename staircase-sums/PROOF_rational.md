@@ -164,7 +164,7 @@ Results:
 - The class (4;1,1,1,1) contains E(3,4) and is settled by Cristofaro-Gardiner (concave into convex, §2.5). c_X depends only on the weights.
 - The special rational values b_i of Magill–McDuff–Weiler are residual classes: (31;11), (179;59), (1045;349), and so on. Magill–Pires–Weiler (arXiv 2308.08065, Thm 1.2.1) exclude their staircases. Their right-hand step is the Cremona reduction showing c = (1 + z)/(3 − b) on a right neighbourhood. The referee checked (31;11): (a) holds at m = 29, (b) fails, and the right-hand line is (1 + a)/82.
 
-With these, **27 classes with per ≤ 20 stay open**, all on the descending side: 25 monotone with q = 1, (6,8), and (11;7,2,2,2,2).
+With these, **27 classes with per ≤ 20 stay open**, all on the descending side: 25 monotone with q = 1, (6,8), and (11;7,2,2,2,2). §3c (Theorem P) then settles all q = 1 classes, leaving (11;7,2,2,2,2) and (6,8).
 
 **The right side: exact pointwise certificates (scripts/experiments/residual/cremona.py, allopen.py).**
 
@@ -182,15 +182,12 @@ For a rational z and a candidate λ, E(1, z) embeds in λX if and only if ⊔B(w
 - Whether a tight index of the type in (a) exists for every residual class.
 
 **Routes.**
-- *The BHM §4.3 pivot (promising for q = 1).* It reduces c(z) ≤ (z + p)/(4p) near p⁺ to a lattice-count inequality between d~(t) = cap_{E(2,2p)}(t) − cap_X(t) and d(t) = ⌈t/(4p)⌉ (t even), 0 (t odd).
-  - Required: d~ ≥ d, except d~ = d − 1 on the residues where a refined pairing bound applies.
-  - Data: in all 27 q = 1 classes, d~ − d ≥ −1, and −1 occurs only on even t with 0 < t mod 4p < 2p. These are exactly the residues where the refined bound is available (review/opus-prop5.md).
-  - Since d~ − d is eventually periodic, this would give a finite check per class.
+- *The BHM §4.3 pivot.* Carried out in §3c (Theorem P). It settles all 27 q = 1 classes with per ≤ 20, and 24 more with per 22–26.
 - *Composing through E(1,p) fails.* E(1,p) is rigid right of p, with c(z) = z/p there (scripts/experiments/residual/ellp.py). So that route only recovers the scaling bound.
 
 ## 3c. Theorem P: integer a0 (q = 1), the pivot argument
 
-This generalises the proof of Bertozzi–Holm–Maw–McDuff–Mwakyoma–Pires–Weiler (arXiv 2010.08567, §4.3, Thm 94) from 5·H_{1/5} (p = 6) to every p ≥ 2.
+This generalises the argument of Bertozzi–Holm–Maw–McDuff–Mwakyoma–Pires–Weiler (arXiv 2010.08567, §4.3, Thm 94) from 5·H_{1/5} (p = 6) to every p ≥ 2. It reduces each q = 1 class to the finite check (L), (R), (Lt) of Corollary P′.
 
 **Setting.**
 - p ≥ 2 is an integer, and X = X_Ω for a primitive monotone lattice convex domain Ω (non-increasing concave boundary off the axes), with per = 2p + 2 and vol = 2·Area(Ω) = 4p. So a0 = p.
@@ -198,21 +195,21 @@ This generalises the proof of Bertozzi–Holm–Maw–McDuff–Mwakyoma–Pires�
 - λ(z) = (z + p)/(4p).
 - ehr_z(t) = #{(m,n) ∈ Z≥0^2 : 4p(m + nz) ≤ t(z + p)}. This is cap of λ(z)^(−1)·E(1, z).
 - ehr_p(t) = #{2m + 2pn ≤ t} = cap_{E(2,2p)}(t).
-- d(t) = [t even]·⌈t/(4p)⌉ and δ(t) = [t even, 0 < t mod 4p < 2p].
-- **H_p(t) = ehr_p(t) − d(t) + δ(t)**, and S(t) = (t^2 + (2p+2)t)/(8p).
+- D(t) = [t even]·⌈t/(4p)⌉ and δ(t) = [t even, 0 < t mod 4p < 2p]. (D is unrelated to the d of §1.)
+- **H_p(t) = ehr_p(t) − D(t) + δ(t)**, and S(t) = (t^2 + (2p+2)t)/(8p).
 
 Published inputs:
-- [CG1] Cristofaro-Gardiner, concave into convex (JDG 2019). Thm 1.2 (sharpness: c_X(z) = sup_k N_k(z)/c_k(X)), the lattice-path formula (Cor. A.5, so the c_k(X) are integers), and Thm A.1 (= CGHMP (2.7)).
+- [CG1] Cristofaro-Gardiner, concave into convex (JDG 2019). Thm 1.2 (sharpness, in the form CGHMP Prop. 2.8 / (2.10): c_X(z) = sup_k N_k(z)/c_k(X); [CG1] Def. 1.1 is the general convex notion, monotone or not), the lattice-path formula (Cor. A.5, so the c_k(X) are integers), and Thm A.1 (= CGHMP (2.7)).
 - [W] Wormleighton, Selecta 2022, Thm 5.11, formula (♣) with its onset criterion.
 - CGHMP Thm 1.13.
 
 **Lemma A (pivot).** For every integer t ≥ 0 and every real z > p, ehr_z(t) ≥ H_p(t).
 
 *Proof.* Put s = z − p, x_p(n) = t/2 − pn and x_z(n) = x_p(n) + s(t/(4p) − n). Row n of ehr_z (resp. ehr_p) counts the m ∈ Z≥0 with m ≤ x_z(n) (resp. ≤ x_p(n)).
-- **Rows n < t/(4p).** Here x_z ≥ x_p > t/4 ≥ 0, and the row gains g(n) − [x_p(n) ∈ Z], where g(n) = #Z ∩ [x_p(n), x_z(n)]. Since x_p(n) ≡ t/2 (mod 1), Σ_{0≤n<t/(4p)} [x_p(n) ∈ Z] = d(t).
-- **Rows n > t/(4p).** These lose ℓ(n) = #Z≥0 ∩ (x_z(n), x_p(n)], which is 0 for n > t/(2p).
-- So ehr_z = ehr_p − d + Σg − Σℓ, and it suffices to show Σℓ ≤ Σg − δ(t).
-- **Pairing.** Let T = ⌊t/(2p)⌋. The map φ(y0) = T − y0 sends the integers in (t/(4p), T] injectively onto [0, T − ⌊t/(4p)⌋ − 1] ⊂ [0, t/(4p)). Put α = y0 − t/(4p) > 0 and β = t/(4p) − φ(y0) = α + {t/(2p)} ≥ α. Then ℓ(y0) ≤ #Z ∩ (A − sα, A] and g(φ(y0)) = #Z ∩ [B, B + sβ], with A ≡ B ≡ t/2 (mod 1).
+- **Rows n < t/(4p).** Here x_z ≥ x_p > t/4 ≥ 0, and the row gains g(n) − [x_p(n) ∈ Z], where g(n) = #Z ∩ [x_p(n), x_z(n)]. Since x_p(n) ≡ t/2 (mod 1), Σ_{0≤n<t/(4p)} [x_p(n) ∈ Z] = D(t).
+- **Rows n > t/(4p).** These lose ℓ(n) = #Z≥0 ∩ (x_z(n), x_p(n)], which is 0 for n > t/(2p). (If t/(4p) ∈ Z, the row n = t/(4p) has x_z = x_p and is unchanged.)
+- So ehr_z = ehr_p − D + Σg − Σℓ, and it suffices to show Σℓ ≤ Σg − δ(t).
+- **Pairing.** Let T = ⌊t/(2p)⌋. The map φ(y0) = T − y0 sends the integers in (t/(4p), T] injectively onto the integers of [0, T − ⌊t/(4p)⌋ − 1] ⊂ [0, t/(4p)) (empty if T = ⌊t/(4p)⌋). Put α = y0 − t/(4p) > 0 and β = t/(4p) − φ(y0) = α + {t/(2p)} ≥ α. Then ℓ(y0) ≤ #Z ∩ (A − sα, A] and g(φ(y0)) = #Z ∩ [B, B + sβ], with A ≡ B ≡ t/2 (mod 1).
   - t even: ℓ ≤ ⌈sα⌉ ≤ ⌊sβ⌋ + 1 = g.
   - t odd: ℓ ≤ max(0, ⌈sα − 1/2⌉) ≤ ⌊sα + 1/2⌋ ≤ ⌊sβ + 1/2⌋ = g.
 - **Unpaired heights.** Write t = 4pQ + r with 0 ≤ r < 4p. The number of unpaired heights in [0, t/(4p)) is ⌈t/(4p)⌉ − (T − ⌊t/(4p)⌋) = [0 < r < 2p]. When it is 1, the unpaired height is Q, and for t even x_p(Q) ∈ Z, so g(Q) ≥ 1.
@@ -220,33 +217,35 @@ Published inputs:
 
 **Lemma B.** H_p(t + 4p) − H_p(t) = S(t + 4p) − S(t) = t + 3p + 1.
 
-*Proof.* Use ehr_p(t + 4p) − ehr_p(t) = t + 3p + 1 + [t even], d(t + 4p) − d(t) = [t even], and the fact that δ is 4p-periodic. ∎
+*Proof.* Use ehr_p(t + 4p) − ehr_p(t) = t + 3p + 1 + [t even], D(t + 4p) − D(t) = [t even], and the fact that δ is 4p-periodic. ∎
 
 **Lemma C.** If ehr_z(t) ≥ cap_X(t) for all integers t ≥ 0, then c_X(z) ≤ λ(z).
 
-*Proof.* The c_k(X) are integers, so cap_X(t) = cap_X(⌊t⌋) ≤ ehr_z(⌊t⌋) ≤ ehr_z(t) for real t. Hence N_k(z)/λ ≤ c_k(X) for every k, and [CG1] Thm 1.2 applies. ∎
+*Proof.* The c_k(X) are integers (lattice-path formula), so cap_X(t) = cap_X(⌊t⌋) ≤ ehr_z(⌊t⌋) ≤ ehr_z(t) for real t. Evaluating at t = c_k(X) gives N_k(z)/λ ≤ c_k(X) for every k. Then CGHMP (2.10), i.e. [CG1] Thm 1.2 via CGHMP Prop. 2.8, gives c_X(z) ≤ λ. ∎
 
-**Lemma D.** N_{3p+1}(z) = z + p for z ∈ [p, p + 1/2], since the 3p + 1 values 0, …, 2p and z, …, z + p − 1 lie below it.
+**Lemma D.** N_{3p+1}(z) = z + p for z ∈ [p, p + 1]. For z > p the 3p + 1 values 0, …, 2p and z, …, z + p − 1 lie strictly below z + p, and the next value is z + p (since 2z > z + p and 2p + 1 ≥ z + p). At z = p the value 2p occurs at indices 3p, 3p + 1 and 3p + 2.
 
 **Theorem P.** Let X be as in the setting.
 - (i) If **(L)** cap_X(t) ≤ H_p(t) for all integers t ≥ 0, then c_X(z) ≤ (z + p)/(4p) for every z > p, and c_X(p) = 1/2.
-- (ii) If moreover **(R)** c_{3p+1}(X) ≤ 4p, then c_X(z) = (z + p)/(4p) on [p, p + 1/2].
+- (ii) If moreover **(R)** c_{3p+1}(X) ≤ 4p, then c_X(z) = (z + p)/(4p) on [p, p + 1].
 - (iii) If moreover **(Lt)** the hypothesis of Proposition 5(a) holds for some m, then c_X ≡ 1/2 on (p − δ, p], and X has no infinite staircase.
 
 *Proof.*
-- (i) Lemmas A and C give the bound. Continuity gives c_X(p) ≤ 1/2, and the volume bound gives equality.
+- (i) Lemmas A and C give the bound. Monotonicity of c_X gives c_X(p) ≤ 1/2, and the volume bound gives equality.
 - (ii) Lemma D and the ECH lower bound.
-- (iii) Proposition 5(a), whose hypothesis c(a0) = 1/2 now comes from (i). Then p is the only non-smooth point in (p − δ, p + 1/2), and CGHMP Thm 1.13 finishes. ∎
+- (iii) Proposition 5(a), whose hypothesis c(a0) = 1/2 now comes from (i). So c_X is constant on (p − δ, p) and affine on (p, p + 1). By packing stability (CGHMP Prop. 2.1(4)), an infinite staircase would have a limit point of singular points. By the proof of CGHMP Thm 1.13 (§4, Steps 3–4, which do not use irrationality of a0), every such limit point equals a0 = p. But p is not such a limit point. ∎
 
-Conversely, (L) is necessary for c_X(z) ≤ λ(z) on any interval (p, p + ε). For each t, ehr_z(t) = H_p(t) once z − p is small enough, because then nothing is gained and each row n > t/(4p) loses exactly its integer endpoint.
+Conversely, (L) is necessary for c_X(z) ≤ λ(z) on any interval (p, p + ε). For each t, ehr_z(t) = H_p(t) once z − p is small enough, because then nothing is gained, for t odd no row loses anything, and for t even each row t/(4p) < n ≤ t/(2p) loses exactly its integer endpoint: Σℓ = [t even]·(T − ⌊t/(4p)⌋) = D − δ.
+
+Lemmas A–D and Theorem P (i)–(iii) do not use monotonicity of Ω; only Corollary P′ (Wormleighton) does.
 
 **Corollary P′ (finite check).** By [W] (♣), cap_X − S is periodic with period the Ω-perimeter 2·Area(Ω) = 4p for t ≥ x0, where x0 satisfies [W] (i) x0 > 2vol(Ω) − ℓ(∂Ω) and (ii) every value in a window of length 2vol(Ω) starting at x0 is attained. By Lemma B, H_p − S is also 4p-periodic. So (L) holds for all t once it holds for 0 ≤ t < x0 + 4p.
-- With vol(Ω) = Area(Ω) = 2p (the reading forced by the leading coefficient of (♣)), the criterion is x0 > 2p − 2 with a window of 4p.
-- The certificates use the stricter doubled reading, x0 ≥ 6p − 1 with a window of 8p, so they hold under either reading.
+- Here ℓ_{Z²}(∂Ω) = per = 2p + 2, including the axis edges. vol(Ω) = Area(Ω) = 2p: this is forced by matching both coefficients of (♣) with S, and by Wormleighton's Weyl law (his Thm 5.13). So the criterion is x0 > 2p − 2 with a window of 4p. The period is the Ω-perimeter ℓ_Ω(∂Ω) = 2·Area = 4p (the axis edges contribute 0).
+- The certificates use the stricter doubled reading, x0 ≥ 6p − 1 with a window of 8p, so they hold under either reading. They also check (L) up to x0 + 8p − 1, so even a doubled period would be covered.
 
-**Proposition Q (computer-assisted).** (L), (R) and (Lt) hold for all 27 primitive monotone q = 1 residual classes with per ≤ 20, and for all 24 with per 22–26. So none of these 51 classes has an infinite staircase, and on each, c_X(z) = (z + p)/(4p) on [p, p + 1/2].
+**Proposition Q (computer-assisted).** (L), (R) and (Lt) hold for all 27 primitive monotone q = 1 residual classes with per ≤ 20, and for all 24 with per 22–26. So none of these 51 classes has an infinite staircase, and on each, c_X(z) = (z + p)/(4p) on [p, p + 1].
 - The 27 with per ≤ 20 include the two classes settled in the literature: (5;1) = 5·H_{1/5}, and (4;1,1,1,1), which contains E(3,4).
-- Capacities are exact: an exhaustive convex-lattice-path DP, agreeing with (2.7).
+- Capacities are exact: an exhaustive convex-lattice-path DP, agreeing with (2.7). For monotone Ω, monotone paths suffice: down-closure preserves ℓ_Ω and does not decrease the lattice count (Hutchings' Ex. 4.16(a), quoted after CGHMP Thm 2.15).
 - The main session independently re-implemented the check: capacities from (2.7), and H_p by direct lattice counting (scripts/experiments/residual/recheck.py).
 - Control: for (5;1) the computation reproduces BHM's onset t0 = 42 and their Claim 97 table exactly.
 - Lemmas A and B were also brute-forced for p = 2…12, t ≤ 40p and 7 values of z (results/residual/pivot_lemma.log).
@@ -261,9 +260,9 @@ Conversely, (L) is necessary for c_X(z) ≤ λ(z) on any interval (p, p + ε). F
 | Open | (11;7,2,2,2,2) and the non-monotone (6,8) |
 
 - **(11;7,2,2,2,2)**, q = 2: the pivot needs modification, because the fractional parts of x_{a0}(n) alternate with n. The Cremona certificates (§3b) indicate c = (z + 3)/26 on the right.
-- **(6,8)**: (L), (R) and (Lt) hold numerically for t ≤ 196. A proof needs a periodicity onset, and the sharpness / lattice-path formula, for non-monotone domains.
+- **(6,8)**: (L), (R) and (Lt) hold numerically for t ≤ 196. Theorem P (i)–(iii) apply as written, since sharpness (CGHMP Prop. 2.8) and the lattice-path formula (CGHMP Thm 2.15) hold for [CG1]'s general convex domains. A proof needs only a computable onset of periodicity for cap_X − S, because Wormleighton's Def. 5.1 requires a non-increasing boundary.
 
-**Conjecture P.** Every primitive monotone q = 1 residual class satisfies (L), (R) and (Lt). For p ≥ 10 the classes found so far are (p+j+2; p+j, 2^j, 1^4), 0 ≤ j ≤ p − 4.
+**Conjecture P.** Every primitive monotone q = 1 residual class satisfies (L), (R) and (Lt). For p = 10, 11, 12 the enumeration with per ≤ 26 finds exactly the classes (p+j+2; p+j, 2^j, 1^4), 0 ≤ j ≤ p − 4.
 
 ## 4. Checks
 
