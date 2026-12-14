@@ -39,7 +39,7 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
 - **Review.**
   - Found by a Claude (Opus) agent ([`review/theoremW-agent.md`](review/theoremW-agent.md)).
   - Refereed by a separate Opus instance (MINOR; all fixes applied; [`review/opus-theoremW.md`](review/opus-theoremW.md)). The referee read [CG1] to pin down the lattice-path convention, which matters for non-monotone domains. It re-implemented everything independently.
-  - Not checked by a person.
+  - Not checked by a person. Posted on openproblems.space as a direction on 2026-12-14, linking the checks at commit 96a5119.
 
 **New (2026-12-14): every small residual class is settled** (PROOF_rational.md §3d–3e). None of the 348 primitive monotone residual classes with perimeter ≤ 26 has an infinite staircase, and neither does the non-monotone (6,8).
 - **Theorem G: periodicity for every convex domain.** The sequence-subtraction formula (2.7) is equivalent to an exact maximum (Proposition G1): cap_X(t) = max{Tri(D) − Σ τ(e_i) : D, e_i ≥ 0, bD − Σ b_i e_i ≤ t}. Here Tri(D) = (D+1)(D+2)/2 and τ(e) = e(e+1)/2, so this is a Riemann–Roch count over the non-negative orthant.
