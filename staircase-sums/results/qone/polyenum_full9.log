@@ -1,0 +1,24 @@
+(H) hyperelliptic classes per i: {2: 45, 3: 79, 4: 126, 5: 188, 6: 267, 7: 365, 8: 484, 9: 626, 10: 793, 11: 987, 12: 1210, 13: 1464} [14.2s]
+2-dim lattice polygons by #lattice points: {3: 1, 4: 3, 5: 6, 6: 13, 7: 21, 8: 41, 9: 67} [14.8s]
+  i=3: non-hyperelliptic total 41; with B=2i+2: 7   [14.9s]
+  i=4: non-hyperelliptic total 85; with B=2i+2: 6   [15.0s]
+  i=5: non-hyperelliptic total 215; with B=2i+2: 2   [15.2s]
+  i=6: non-hyperelliptic total 447; with B=2i+2: 3   [15.8s]
+  i=7: non-hyperelliptic total 658; with B=2i+2: 0   [16.7s]
+  i=8: non-hyperelliptic total 1346; with B=2i+2: 0   [18.8s]
+  i=9: non-hyperelliptic total 2074; with B=2i+2: 0   [22.8s]
+
+Total counts (hyperelliptic + non-hyperelliptic), compare Castryck 2012: i=2:45, 3:120, 4:211, 5:403, 6:714, 7:1023
+  i=2: 45 + 0 = 45
+  i=3: 79 + 41 = 120
+  i=4: 126 + 85 = 211
+  i=5: 188 + 215 = 403
+  i=6: 267 + 447 = 714
+  i=7: 365 + 658 = 1023
+  i=8: 484 + 1346 = 1830
+  i=9: 626 + 2074 = 2700
+
+B = 2i+2:  hyperelliptic per i: {2: 11, 3: 16, 4: 21, 5: 26, 6: 31, 7: 36, 8: 41, 9: 46, 10: 51, 11: 56, 12: 61, 13: 66}
+           non-hyperelliptic per i: {3: 7, 4: 6, 5: 2, 6: 3, 7: 0, 8: 0, 9: 0}
+max layer size 21 [22.8s]
+SAME_JSON

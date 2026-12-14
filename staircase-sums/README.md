@@ -30,6 +30,17 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
   - Theorem P was written by that instance in a second pass ([`review/theoremP-agent.md`](review/theoremP-agent.md)). It was refereed by another, separate Opus instance (MINOR; all fixes applied, [`review/opus-theoremP.md`](review/opus-theoremP.md)). The main session checked its key lemma line by line, and independently re-implemented the certificate for all 51 classes.
   - Not checked by a person. Posted on openproblems.space as a direction on 2026-12-13, linking the checks at commit e1747d6.
 
+**New (2026-12-14, later): integer a₀ is settled in general** (PROOF_rational.md §3f, Theorem 6). No rational convex toric domain in the residual family with integer a₀, monotone or not, has an infinite staircase. So if any rational convex toric domain has a staircase, then either its polygon is a scaling of a reflexive polygon or it is a residual class with non-integer a₀ = p/q.
+- **The setup.** At primitive scale the polygon has p interior and 2p+2 boundary lattice points.
+- **Classification (Theorem C).** Such a polygon either has lattice width 2, or is one of exactly 18 polygons, all with p ≤ 6. The bound uses Haase–Schicho's B ≤ I + 9 for polygons whose interior points are not collinear. Two independent enumerations agree on the 18 polygons.
+- **Width 2 (Theorem H).** The polygon gives a conic bundle: a ruled surface with a divisor of degree 2 on the fibres. There, a Riemann–Roch maximisation (Proposition CB) gives exactly H_p. So the lattice-count condition (L) of Theorem P holds for all of them at once.
+- **The 18 exceptions.** Each is checked directly, both from toric data with no weights and through (2.7).
+- **Theorem W.** The same computation evaluates the capacity counting function of (p+j+2; p+j, 2^j, 1^4) in closed form: it equals H_p for all p and j. This proves Conjecture W.
+- **Review.**
+  - Found by a Claude (Opus) agent ([`review/theoremW-agent.md`](review/theoremW-agent.md)).
+  - Refereed by a separate Opus instance (MINOR; all fixes applied; [`review/opus-theoremW.md`](review/opus-theoremW.md)). The referee read [CG1] to pin down the lattice-path convention, which matters for non-monotone domains. It re-implemented everything independently.
+  - Not checked by a person.
+
 **New (2026-12-14): every small residual class is settled** (PROOF_rational.md §3d–3e). None of the 348 primitive monotone residual classes with perimeter ≤ 26 has an infinite staircase, and neither does the non-monotone (6,8).
 - **Theorem G: periodicity for every convex domain.** The sequence-subtraction formula (2.7) is equivalent to an exact maximum (Proposition G1): cap_X(t) = max{Tri(D) − Σ τ(e_i) : D, e_i ≥ 0, bD − Σ b_i e_i ≤ t}. Here Tri(D) = (D+1)(D+2)/2 and τ(e) = e(e+1)/2, so this is a Riemann–Roch count over the non-negative orthant.
   - From it, cap_X − S is periodic from an explicit point on, for every convex toric domain with integral weights, monotone or not.
@@ -197,7 +208,7 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 
 **Rational a₀ = p/q** (PROOF_rational.md). By Popoviciu's formula, d(T) = LT(1 − 2{LT})/(2pq) + O(1), with L = (p+q)/per. If L has denominator at least 3, d(T) ≤ −cT on a residue class, so there is no staircase. Lattice integrality reduces the remaining cases to per = 4 = vol, which is reflexive, or the residual family per = 2(p+q), vol = 4pq.
 
-**The residual family** (PROOF_rational.md §3b–3e).
+**The residual family** (PROOF_rational.md §3b–3f).
 - **Known cases.** It contains infinitely many ellipsoids, for example E(3,4), E(7,12) and E(16,21), which have no staircases by Cristofaro-Gardiner's classification. It also contains 5·H_{1/5} and the special rational Hirzebruch surfaces.
 - **Local rigidity (Proposition 5).** Full filling at a₀ = p/q means c(a₀) = 1/(2q). If c_k(X) ≤ 2q·v at the last index k of a value v of the E(1, a₀) spectrum, then c is constant just left of a₀ when v ∈ Z, and equal to a/(2p) just right of a₀ when v ∈ a₀N.
 - **The pivot (Theorem P, q = 1).** It compares the lattice counts of λ(z)⁻¹E(1,z) and E(2,2p) row by row as z moves past p. A pairing of the losing rows with the gaining rows gives ehr_z ≥ H_p := ehr_{E(2,2p)} − d + δ.
@@ -212,10 +223,11 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
   | Open | none |
 
   With perimeter ≤ 26 (348 classes): 230 fail (6.3), 62 Proposition 5, 51 Theorem P, 5 Theorem Q, 0 open.
+- **Integer a₀ in general (Theorem 6).** Every q = 1 polygon has width 2, and is then handled by Riemann–Roch on a conic bundle, or is one of 18 polygons checked directly.
 - **Periodicity (Theorem G).** (2.7) is equivalent to maximising a Riemann–Roch count over the orthant. That gives an explicit periodicity onset for every convex domain, and it replaces Wormleighton's theorem in all the certificates.
 - **The pivot for q ≥ 2 (Theorem Q).** Rows are paired within a residue class mod q, and a line with δ = pn′ − qm′ ≥ 1.
 
-**CI** (`verify.py` §7–11):
+**CI** (`verify.py` §7–12):
 - Lemma I.2 is checked against brute force.
 - Two integer-case certificates are recomputed.
 - Lemma R is checked exactly.
@@ -223,6 +235,7 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 - §9: Lemma A of Theorem P is brute-forced for p = 2, 3, 4, and the full Theorem P certificate is run for E(3,4)'s class and 5·H_{1/5}. For 5·H_{1/5} it reproduces BHM's onset 42.
 - §10: Proposition G1 is checked against (2.7) on four domains. For (6,8): the a priori onset t1 = 70, cap = H_2 on [0, 78), the exact φ table, c_1 = 2 and c_7 = 8.
 - §11: Lemmas Q2 and Q3 are brute-forced for the (11;7,2,2,2,2) line, and its full Theorem Q certificate is run.
+- §12: Theorem W is spot-checked against Proposition G1. The referee's polygon enumeration is rerun for p ≤ 6 (width 2 or one of 18), and the 18 exceptions are re-certified.
 
 ## Files
 

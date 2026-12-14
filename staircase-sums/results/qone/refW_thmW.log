@@ -1,0 +1,21 @@
+p=13 j=0: cap == H_p on [0,159]: True  [0.0s]
+p=13 j=1: cap == H_p on [0,159]: True  [0.1s]
+p=13 j=2: cap == H_p on [0,159]: True  [0.1s]
+p=13 j=3: cap == H_p on [0,159]: True  [0.1s]
+p=14 j=0: cap == H_p on [0,171]: True  [0.2s]
+p=14 j=1: cap == H_p on [0,171]: True  [0.2s]
+p=14 j=2: cap == H_p on [0,171]: True  [0.2s]
+p=14 j=3: cap == H_p on [0,171]: True  [0.3s]
+p=15 j=0: cap == H_p on [0,183]: True  [0.3s]
+p=15 j=1: cap == H_p on [0,183]: True  [0.4s]
+p=15 j=2: cap == H_p on [0,183]: True  [0.4s]
+p=15 j=3: cap == H_p on [0,183]: True  [0.5s]
+p=16 j=0: cap == H_p on [0,195]: True  [0.5s]
+p=16 j=1: cap == H_p on [0,195]: True  [0.6s]
+p=16 j=2: cap == H_p on [0,195]: True  [0.6s]
+p=16 j=3: cap == H_p on [0,195]: True  [0.7s]
+Theorem W (G1 knapsack) p=13..16, j=0..3: 2848 values, 0 mismatches
+Lemma 1 (p=2..40, 0<=L<30p): mismatches 0
+Lemma 2 box brute force (p=2..3, j=0..1, 0<=L<4p+4): 56 cases, 0 mismatches
+negative-level orthant points with Q > 0: 0 of 2125010
+[5.8s]

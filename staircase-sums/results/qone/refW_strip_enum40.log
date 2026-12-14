@@ -1,0 +1,20 @@
+w=2 done: raw 22020, classes 6276 [0.8s]
+w=3 done: raw 102209, classes 26493 [4.2s]
+w=4 done: raw 243118, classes 60602 [10.8s]
+w=5 done: raw 430813, classes 91477 [19.9s]
+w=6 done: raw 651453, classes 94778 [30.9s]
+w=7 done: raw 899322, classes 94789 [43.4s]
+w=8 excluded by Makai (3w^2/4 > 40)
+classes with I>=1 and 2A <= 40, by I: {1: 16, 2: 45, 3: 120, 4: 211, 5: 403, 6: 714, 7: 1023, 8: 1830, 9: 2700, 10: 3572, 11: 5837, 12: 7543, 13: 10003, 14: 15049, 15: 16170, 16: 16032, 17: 11065, 18: 2335, 19: 121}
+Castryck (2012) totals: I=1:16, 2:45, 3:120, 4:211, 5:403, 6:714, 7:1023 (complete here iff 2A <= 4I+4 <= A2MAX by Scott)
+B = 2I+2, I>=2:
+  I=2: collinear-interior (width 2) classes 11; non-collinear classes 0
+  I=3: collinear-interior (width 2) classes 16; non-collinear classes 7
+  I=4: collinear-interior (width 2) classes 21; non-collinear classes 6
+  I=5: collinear-interior (width 2) classes 26; non-collinear classes 2
+  I=6: collinear-interior (width 2) classes 31; non-collinear classes 3
+  I=7: collinear-interior (width 2) classes 36; non-collinear classes 0
+  I=8: collinear-interior (width 2) classes 41; non-collinear classes 0
+  I=9: collinear-interior (width 2) classes 46; non-collinear classes 0
+  I=10: collinear-interior (width 2) classes 51; non-collinear classes 0
+[43.5s]

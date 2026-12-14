@@ -1,0 +1,5 @@
+box/dirs (27, 24, 699)
+general LP == H_3 on [0,48]: True
+G1 (9;5,4,4,3,1,1,1) == H_3: True  G1 (5;3,1^4) == H_3: True
+c_1: general LP 2, G1(9;...) 2
+strict-reading 2-point candidates: [(0,0),(1,0)] costs 4 ; [(0,0),(0,1)] costs 5 ; diagonal [(0,0),(1,1)] (allowed by Def 2.11 with x=y=0) costs 2

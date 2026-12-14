@@ -1,0 +1,8 @@
+i=3: pruned == filtered: True;  distribution of B - i over all 41 non-hyperelliptic P: {0: 1, 1: 2, 2: 6, 3: 9, 4: 8, 5: 7, 6: 4, 7: 2, 8: 1, 9: 1}
+i=4: pruned == filtered: True;  distribution of B - i over all 85 non-hyperelliptic P: {0: 3, 1: 8, 2: 21, 3: 18, 4: 16, 5: 9, 6: 6, 7: 2, 8: 2}
+i=5: pruned == filtered: True;  distribution of B - i over all 215 non-hyperelliptic P: {-2: 1, -1: 8, 0: 20, 1: 38, 2: 48, 3: 43, 4: 30, 5: 16, 6: 8, 7: 2, 8: 1}
+i=6: pruned == filtered: True;  distribution of B - i over all 447 non-hyperelliptic P: {-3: 2, -2: 8, -1: 30, 0: 68, 1: 77, 2: 90, 3: 68, 4: 52, 5: 28, 6: 15, 7: 5, 8: 3, 9: 1}
+i=7: pruned == filtered: True;  distribution of B - i over all 658 non-hyperelliptic P: {-3: 11, -2: 40, -1: 93, 0: 115, 1: 127, 2: 105, 3: 78, 4: 47, 5: 26, 6: 11, 7: 3, 8: 2}
+i=8: pruned == filtered: True;  distribution of B - i over all 1346 non-hyperelliptic P: {-5: 2, -4: 21, -3: 67, -2: 165, -1: 220, 0: 252, 1: 210, 2: 177, 3: 110, 4: 71, 5: 31, 6: 15, 7: 3, 8: 2}
+i=9: pruned == filtered: True;  distribution of B - i over all 2074 non-hyperelliptic P: {-6: 3, -5: 21, -4: 85, -3: 204, -2: 297, -1: 366, 0: 329, 1: 274, 2: 202, 3: 141, 4: 81, 5: 44, 6: 18, 7: 7, 8: 2}
+all agree: True

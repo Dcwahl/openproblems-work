@@ -1,0 +1,5 @@
+(a1) 1 + max_k Phi_L(k) == H_p(L), argmax k = floor(L/2p): p=2..40, 0<=L<30p: OK
+(a2) Func^{W(p,j)}(L) (exhaustive, rigorous ball) == H_p(L): p=2..8, j=0..5, 0<=L<4p+3: 966 cases, OK
+(b) explicit orthant point at level L with Q = H_p(L): p=2..30, j=0..10, 0<=L<16p: 81664 cases, OK
+(c) orthant points of negative level have Q <= 0: 9167894 points (p=2..6, j=0..2, box), OK
+[33.1s]

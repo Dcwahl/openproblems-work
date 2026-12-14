@@ -1,0 +1,82 @@
+=== hyperelliptic (width 2), B = 2p+2 ===
+p= 2: 11 classes,  8 with a smooth vertex (= convex toric domains),  0 with a monotone placement; monotone weight vectors: 0 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): True
+p= 3: 16 classes, 12 with a smooth vertex (= convex toric domains),  1 with a monotone placement; monotone weight vectors: 1 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): True
+p= 4: 21 classes, 16 with a smooth vertex (= convex toric domains),  2 with a monotone placement; monotone weight vectors: 1 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): True
+p= 5: 26 classes, 20 with a smooth vertex (= convex toric domains),  3 with a monotone placement; monotone weight vectors: 2 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p= 6: 31 classes, 24 with a smooth vertex (= convex toric domains),  4 with a monotone placement; monotone weight vectors: 3 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p= 7: 36 classes, 28 with a smooth vertex (= convex toric domains),  5 with a monotone placement; monotone weight vectors: 4 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p= 8: 41 classes, 32 with a smooth vertex (= convex toric domains),  6 with a monotone placement; monotone weight vectors: 5 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p= 9: 46 classes, 36 with a smooth vertex (= convex toric domains),  7 with a monotone placement; monotone weight vectors: 6 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p=10: 51 classes, 40 with a smooth vertex (= convex toric domains),  8 with a monotone placement; monotone weight vectors: 7 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p=11: 56 classes, 44 with a smooth vertex (= convex toric domains),  9 with a monotone placement; monotone weight vectors: 8 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p=12: 61 classes, 48 with a smooth vertex (= convex toric domains), 10 with a monotone placement; monotone weight vectors: 9 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+p=13: 66 classes, 52 with a smooth vertex (= convex toric domains), 11 with a monotone placement; monotone weight vectors: 10 distinct, all W(p,j): True ; lattice-path cap <= H_p (t<=20, p<=4): -
+
+=== non-hyperelliptic (width >= 3), B = 2p+2 ===
+p=3 V=[(-1, -1), (2, -1), (-1, 3)] width=3 smooth vertices=1 monotone weights=[(4, (1, 1, 1, 1))] general weights=[(4, (1, 1, 1, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+p=3 V=[(-1, -1), (2, -1), (0, 2), (-1, 2)] width=3 smooth vertices=2 monotone weights=[(4, (1, 1, 1, 1))] general weights=[(4, (1, 1, 1, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+p=3 V=[(-1, -1), (0, -1), (2, 0), (0, 2), (-1, 2)] width=3 smooth vertices=4 monotone weights=[] general weights=[(4, (1, 1, 1, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+p=3 V=[(-1, -1), (2, -1), (1, 1), (-1, 2)] width=3 smooth vertices=1 monotone weights=[(4, (1, 1, 1, 1))] general weights=[(4, (1, 1, 1, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+p=3 V=[(-1, -1), (1, -1), (2, 0), (1, 1), (-1, 2)] width=3 smooth vertices=3 monotone weights=[] general weights=[(4, (1, 1, 1, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+p=3 V=[(-1, -1), (1, -1), (2, 0), (0, 2), (-1, 1)] width=3 smooth vertices=3 monotone weights=[] general weights=[(4, (1, 1, 1, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+p=3 V=[(-1, 0), (0, -1), (2, -1), (1, 1), (0, 2), (-1, 2)] width=3 smooth vertices=5 monotone weights=[] general weights=[(4, (1, 1, 1, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (4;1,1,1,1)                        p=3 per=8 vol=12  C-m=7/8    L0=21   t1=21   (L) on [0,33): holds  cap=H_p at 30/33 t; (R) c_10=12: True; (Lt) m=[2]  -> CERTIFIED [0.0s]
+p=4 V=[(-1, -1), (3, -1), (3, 0), (-1, 2)] width=3 smooth vertices=2 monotone weights=[(5, (2, 2, 1))] general weights=[(5, (2, 2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+p=4 V=[(-1, -1), (4, -1), (1, 1), (-1, 2)] width=3 smooth vertices=2 monotone weights=[(5, (2, 2, 1))] general weights=[(5, (2, 2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+p=4 V=[(-1, 0), (0, -1), (4, -1), (3, 0), (-1, 2)] width=3 smooth vertices=4 monotone weights=[] general weights=[(5, (2, 2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+p=4 V=[(-1, -1), (2, -1), (2, 0), (1, 2), (-1, 2)] width=3 smooth vertices=4 monotone weights=[(5, (2, 2, 1))] general weights=[(5, (2, 2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+p=4 V=[(-1, -1), (1, -1), (2, 0), (2, 1), (1, 2), (-1, 2)] width=3 smooth vertices=6 monotone weights=[] general weights=[(5, (2, 2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+p=4 V=[(-1, -1), (1, -1), (2, 0), (2, 2), (0, 2), (-1, 1)] width=3 smooth vertices=6 monotone weights=[] general weights=[(5, (2, 2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,2,1)                          p=4 per=10 vol=16  C-m=25/32  L0=28   t1=28   (L) on [0,44): holds  cap=H_p at 38/44 t; (R) c_13=16: True; (Lt) m=[3]  -> CERTIFIED [0.0s]
+p=5 V=[(-1, -1), (2, -1), (2, 3), (1, 3), (-1, 1)] width=3 smooth vertices=5 monotone weights=[(5, (2, 1))] general weights=[(5, (2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,1)                            p=5 per=12 vol=20  C-m=9/8    L0=38   t1=38   (L) on [0,58): holds  cap=H_p at 46/58 t; (R) c_16=20: True; (Lt) m=[4]  -> CERTIFIED [0.0s]
+   (5;2,1)                            p=5 per=12 vol=20  C-m=9/8    L0=38   t1=38   (L) on [0,58): holds  cap=H_p at 46/58 t; (R) c_16=20: True; (Lt) m=[4]  -> CERTIFIED [0.0s]
+p=5 V=[(-1, -1), (2, -1), (2, 4), (0, 2), (-1, 0)] width=3 smooth vertices=5 monotone weights=[(5, (2, 1))] general weights=[(5, (2, 1))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;2,1)                            p=5 per=12 vol=20  C-m=9/8    L0=38   t1=38   (L) on [0,58): holds  cap=H_p at 46/58 t; (R) c_16=20: True; (Lt) m=[4]  -> CERTIFIED [0.0s]
+   (5;2,1)                            p=5 per=12 vol=20  C-m=9/8    L0=38   t1=38   (L) on [0,58): holds  cap=H_p at 46/58 t; (R) c_16=20: True; (Lt) m=[4]  -> CERTIFIED [0.0s]
+p=6 V=[(-1, -1), (2, -1), (2, 6), (-1, 0)] width=3 smooth vertices=4 monotone weights=[(7, (4, 3))] general weights=[(7, (4, 3))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (7;4,3)                            p=6 per=14 vol=24  C-m=25/8   L0=26   t1=66   (L) on [0,90): holds  cap=H_p at 42/90 t; (R) c_19=24: True; (Lt) m=[5]  -> CERTIFIED [0.0s]
+   (7;4,3)                            p=6 per=14 vol=24  C-m=25/8   L0=26   t1=66   (L) on [0,90): holds  cap=H_p at 42/90 t; (R) c_19=24: True; (Lt) m=[5]  -> CERTIFIED [0.0s]
+p=6 V=[(-1, -1), (3, -1), (3, 0), (-1, 4)] width=4 smooth vertices=4 monotone weights=[(5, (1,))] general weights=[(5, (1,))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (5;1)                              p=6 per=14 vol=24  C-m=3      L0=65   t1=66   (L) on [0,90): holds  cap=H_p at 41/90 t; (R) c_19=24: True; (Lt) m=[5]  -> CERTIFIED [0.0s]
+   (5;1)                              p=6 per=14 vol=24  C-m=3      L0=65   t1=66   (L) on [0,90): holds  cap=H_p at 41/90 t; (R) c_19=24: True; (Lt) m=[5]  -> CERTIFIED [0.0s]
+p=6 V=[(-1, -1), (3, -1), (3, 2), (-1, 2)] width=3 smooth vertices=4 monotone weights=[(7, (4, 3))] general weights=[(7, (4, 3))]
+   lattice-path DP == Prop 1 cap for t<=20: True
+   (7;4,3)                            p=6 per=14 vol=24  C-m=25/8   L0=26   t1=66   (L) on [0,90): holds  cap=H_p at 42/90 t; (R) c_19=24: True; (Lt) m=[5]  -> CERTIFIED [0.0s]
+   (7;4,3)                            p=6 per=14 vol=24  C-m=25/8   L0=26   t1=66   (L) on [0,90): holds  cap=H_p at 42/90 t; (R) c_19=24: True; (Lt) m=[5]  -> CERTIFIED [0.0s]
+
+all non-hyperelliptic convex toric domains certified: True [1.9s]

@@ -212,4 +212,24 @@ for t in range(0, 400):
 r = _certq([(0, 4), (1, 4), (9, 2), (9, 0)], 11, [7, 2, 2, 2, 2], 7, 2, 3, 1, 10)
 assert r['L'] and r['R'] and r['Lt'] and r['B'] and r['agree'] and r['delta'] == 1, r
 print('   (11;7,2,2,2,2): Lemma Q2 checked for t < 260, Lemma Q3 for t < 400, certificate (L) (R) (Lt) with onset %d: no staircase' % r['x0'])
+print('12. Theorem 6: every q = 1 residual domain (PROOF_rational.md 3f)')
+import subprocess, tempfile, os as _os
+for p in (2, 3, 5, 8):                             # Theorem W: cap_{W(p,j)} = H_p (Proposition G1)
+    for j in (0, 1, 3):
+        b, bs = p + j + 2, [p + j] + [2] * j + [1, 1, 1, 1]
+        capW, _, _ = cap_identity(b, bs, 8 * p)
+        assert all(capW[t] == H(p, t) for t in range(8 * p + 1)), (p, j)
+print('   Theorem W: cap of W(p,j) = H_p for p = 2, 3, 5, 8, j = 0, 1, 3, t <= 8p')
+QD = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'experiments', 'qone')
+with tempfile.TemporaryDirectory() as td:          # Theorem C: referee's strip enumeration, all polygons with 2A <= 24
+    out = subprocess.run([sys.executable, _os.path.join(QD, 'refW', 'strip_enum.py'), '24', '5'], cwd=td,
+                         capture_output=True, text=True, check=True).stdout
+want = {2: (11, 0), 3: (16, 7), 4: (21, 6), 5: (26, 2), 6: (31, 3)}
+for I, (c2, nc) in want.items():
+    assert '  I=%d: collinear-interior (width 2) classes %d; non-collinear classes %d' % (I, c2, nc) in out, I
+assert 'by I: {1: 16, 2: 45, 3: 120, 4: 211, 5: 403,' in out
+print('   Theorem C: polygons with I = p, B = 2p+2, p <= 6: width 2 (5p+1 classes) or one of 7+6+2+3 = 18 (Haase-Schicho gives p <= 6)')
+out = subprocess.run([sys.executable, 'exc.py'], cwd=_os.path.join(QD, 'refW'), capture_output=True, text=True, check=True).stdout
+assert 'all 18: F_unc <= H_p on a period, shift identity, refinement invariance, (Lt) witness: True' in out
+print('   the 18 exceptions: toric F_unc <= H_p on a period, shift identity, refinement invariance, (Lt) witness')
 print('ok: all checks passed')

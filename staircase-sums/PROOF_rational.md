@@ -7,7 +7,7 @@
 - Not checked by a person.
 - Theorem 4 depends on two unpublished proofs, each refereed only by Claude instances: PROOF.md (Conjecture 6.16 for non-integer r) and PROOF_integer.md (Theorem 3).
 - Every other input is published: CGHMP (arXiv:2004.13062) Theorem 1.13, Proposition 2.8 and the sequence-subtraction formula (2.7).
-- §3d (Theorem G and (6,8)) and §3e (Theorem Q and the per ≤ 26 census) were added on 2026-12-14. Each was found by a Claude (Opus) agent and refereed by a separate Opus instance. Both verdicts were MINOR, and all fixes are applied (`review/opus-theoremG.md`, `review/opus-theoremQ.md`).
+- §3d (Theorem G and (6,8)), §3e (Theorem Q and the per ≤ 26 census) and §3f (Theorem 6: every q = 1 domain) were added on 2026-12-14. Each was found by a Claude (Opus) agent and refereed by a separate Opus instance. All three verdicts were MINOR, and all fixes are applied (`review/opus-theoremG.md`, `review/opus-theoremQ.md`, `review/opus-theoremW.md`).
 
 ## 1. The reduction, for every rational convex toric domain
 
@@ -15,7 +15,7 @@
 
   per = 3b − Σ bᵢ,  vol = b² − Σ bᵢ²,  r = per²/vol − 2.
 
-With integral weights, Ω is a lattice polygon; per is its lattice perimeter, including the edges on the axes, and vol is twice its area. Note that vol ≡ per (mod 2).
+With integral weights, Ω is a lattice polygon: Ω contains a relative neighbourhood of 0, so 0 is a smooth vertex with edges on the axes and CGHMP's AGL(2,Z) moves have integral translations, and corner cuts of integral size at smooth lattice vertices keep the vertices integral. CGHMP's "rational" means rational weights, so every rational Ω reaches this form by scaling. Here per is the lattice perimeter of Ω, including the edges on the axes, and vol is twice its area. Note that vol ≡ per (mod 2).
 
 **Theorem 1.13.** If the ellipsoid embedding function has an infinite staircase, then it accumulates at the real root a₀ ≥ 1 of a² − r a + 1 = 0, and c_X(a₀) equals the volume bound. In particular r ≥ 2.
 
@@ -264,7 +264,7 @@ Lemmas A–D and Theorem P (i)–(iii) do not use monotonicity of Ω; only Corol
 
 Both former open cases are now settled. §3e covers all 348 monotone classes with per ≤ 26.
 
-**Conjecture P.** Every primitive monotone q = 1 residual class satisfies (L), (R) and (Lt). For p = 10, 11, 12 the enumeration with per ≤ 26 finds exactly the classes (p+j+2; p+j, 2^j, 1^4), 0 ≤ j ≤ p − 4. Conjecture W (§3d) is the sharper statement cap ≡ H_p for this family.
+**Conjecture P.** Every primitive monotone q = 1 residual class satisfies (L), (R) and (Lt). For p = 10, 11, 12 the enumeration with per ≤ 26 finds exactly the classes (p+j+2; p+j, 2^j, 1^4), 0 ≤ j ≤ p − 4. Conjecture W (§3d) is the sharper statement cap ≡ H_p for this family. Both are now proved, for every q = 1 domain, monotone or not: Theorem 6 and Theorem W (§3f).
 
 ## 3d. Theorem G: the dual of (2.7), eventual periodicity for every convex domain, and (6,8)
 
@@ -364,7 +364,7 @@ Re-certification (scripts/experiments/residual/certify_q1_G.py) uses the sharp o
 
 All 51 monotone q = 1 classes with per ≤ 26, plus (6,8), are certified for (L), (R) and (Lt) for all t, with t1 ≤ 385 (52/52). This re-proves Proposition Q without Wormleighton.
 
-**Conjecture W.** For W(p, j) = (p+j+2; p+j, 2^j, 1^4), with p ≥ 2 and j ≥ 0, cap ≡ H_p. Here cap is the counting function of the (2.7) sequence of the weight vector.
+**Conjecture W (now Theorem W, §3f).** For W(p, j) = (p+j+2; p+j, 2^j, 1^4), with p ≥ 2 and j ≥ 0, cap ≡ H_p. Here cap is the counting function of the (2.7) sequence of the weight vector.
 - 47 of the 52 certified classes satisfy cap ≡ H_p. They are exactly the W(p, j) with j ≤ p − 4, plus (6,8) = W(2,0).
 - The other five have (L) strict somewhere: (4;1,1,1,1), (5;2,2,1), (5;2,1), (7;4,3) and (5;1).
 - PROVED, computer-assisted, for 2 ≤ p ≤ 12 and 0 ≤ j ≤ 8, 99 vectors (family_check.py). Each is proved by Theorem G plus a finite check.
@@ -535,6 +535,158 @@ Scripts (scripts/experiments/residual/; logs in results/residual/):
 - refQ/: the referee's independent re-implementation. It contains lemma2_bf.py (exact brute force of Lemmas Q1–Q3, about 100k checks, 0 failures), caps.py, certQ_indep.py, thmG_check.py and thmG_family.py.
 
 Referee: review/opus-theoremQ.md (verdict MINOR; all fixes applied above).
+
+## 3f. Theorem 6: integer a0 in general
+
+**Theorem 6.** Let X_Ω be a rational convex toric domain, monotone or not, in the residual family with integer a0 = p (q = 1). Then X_Ω has no infinite staircase. Moreover c_X(z) = (z + p)/(4p) on [p, p + 1], and c_X ≡ 1/2 on (p − δ, p] for some δ > 0.
+
+At primitive scale (§1), Ω is a lattice polygon with B = per = 2p + 2 lattice boundary points and 2·Area = vol = 4p. Pick's theorem gives I = p interior lattice points. Also p ≥ 2: p = 1 would give I = 1, and a lattice polygon with one interior point is reflexive. The proof has two cases.
+- Ω has lattice width 2 (Theorem H). A Riemann–Roch maximisation on conic bundles gives (L) for every such polygon at once.
+- Otherwise Ω is one of 18 polygons, all with p ≤ 6 (Theorem C). Each is checked directly.
+
+Theorem P (§3c) then applies. Its parts (i)–(iii) do not use monotonicity.
+
+**Lemma F (the lattice-path formula, convention).** For a convex lattice polygon Λ anywhere in R², possibly a segment or a point, set ℓ_Ω(Λ) = Σ_e len(e)·h_Ω(ν_e). Here len(e) is the lattice length of edge e, ν_e is its primitive outer normal, and h_Ω is the support function of Ω. Then
+
+c_k(X_Ω) = min{ ℓ_Ω(Λ) : Λ a convex lattice polygon with |Λ ∩ Z²| ≥ k + 1 }.
+
+In particular, ℓ_Ω(Λ) = D_Λ·D_Ω (a mixed area), and c_k depends only on the AGL(2,Z) class of Ω.
+
+*Proof.*
+1. [CG1] (arXiv 1409.4378, Def. 1.1) allows non-monotone domains. The paths of [CG1] Def. A.6 run from (0, y(Λ)) to (x(Λ), 0) with x(Λ), y(Λ) ≥ 0, and the case of 0 is allowed. Their edge angles are non-decreasing in (0, 3π/2). So the regions they bound are exactly the convex lattice polygons Λ with 0 ∈ Λ ⊂ R²_{≥0}, and the formula over these regions is [CG1] Cor. A.12, which is CGHMP Thm 2.15.
+2. ℓ_Ω is translation-invariant, since Σ_e len(e)ν_e = 0. Given any Λ, translate it so that min x = min y = 0, and let Λ′ = conv(Λ ∪ {0}).
+   - The edges removed have outer normals in the open third quadrant. They cost 0, because 0 ∈ Ω ⊂ R²_{≥0}.
+   - The edges added lie on the axes, and they also cost 0.
+   - So ℓ_Ω(Λ′) = ℓ_Ω(Λ), Λ′ has at least as many lattice points, and Λ′ is a region of the form in step 1. This is the same truncation as [CG1] Thm A.1, Step 4.
+3. Since c_k is non-decreasing in k, the minimum over |Λ ∩ Z²| ≥ k + 1 is c_k. ∎
+
+The convention matters for non-monotone Ω. For Ω = conv{(0,0), (1,0), (5,4), (4,4), (0,1)} (p = 3, width 2 in the direction x − y), a formula that required a non-degenerate axis segment would give c_1 = 4. Lemma F, (2.7) and the no-expansion DP all give c_1 = 2.
+
+**Lemma W1.** Let L ≥ 0, M = ⌊L/2p⌋, ℓ = ⌊L/2⌋, and P_ℓ(k) = Σ_{n=0}^{k} (ℓ − pn + 1) = (k+1)(2ℓ + 2 − pk)/2 for k ∈ Z. Then:
+- H_p(L) = max_{k∈Z} [P_ℓ(k) − [L even]·⌈k/2⌉], with the maximum at k = M;
+- H_p is non-decreasing;
+- H_p(0) = 1.
+
+*Proof.*
+1. ehr_p(L) = P_ℓ(M). For L odd, D = δ = 0.
+2. For L even, write L = 2pM + ρ with 0 ≤ ρ < 2p. Then D(L) − δ(L) = ⌈M/2⌉.
+3. The increments Ψ(k) − Ψ(k−1) = ℓ + 1 − pk − [L even][k odd] are strictly decreasing.
+4. With ℓ = pM + ρ′ (0 ≤ ρ′ ≤ p − 1), the increment is ≥ 0 at k = M and ≤ 0 at k = M + 1. So the maximum is at k = M.
+5. Monotonicity:
+   - For t odd, H(t+1) − H(t) = ⌊(t+1)/2p⌋ + 1 − ⌈(t+1)/4p⌋ + δ(t+1) ≥ 0.
+   - For t even, H(t+1) − H(t) = ⌈t/4p⌉ − δ(t) ≥ 0. ∎
+
+**Proposition CB (conic bundles).** Let Y be a smooth projective surface with Pic Y = ZS ⊕ ZF ⊕ ⊕_i ZE_i, where:
+- S² = −a with a ≥ 0, S·F = 1, F² = 0, E_i² = −1, and all other products are 0;
+- K = −2S − (a + 2)F + ΣE_i.
+
+This is F_a blown up repeatedly at points in fibres, with E_i the total transforms. Let w = 2S + kF − Σβ_iE_i with β_i ∈ {0, 1, 2}, w² = 4p and −K·w = 2p + 2. Then:
+- exactly four β_i equal 1, and k = p + 1 + a + #{i : β_i = 2};
+- max{χ(A) : A ∈ Pic Y, A·w = L} = H_p(L) for every L ≥ 0.
+
+*Proof.*
+1. Write n_b = #{β_i = b}. Then w² = −4a + 4k − n_1 − 4n_2 and −K·w = −2a + 2k + 4 − n_1 − 2n_2. Eliminating k gives n_1 = 4, and then the value of k.
+2. For A = xS + yF − Σe_iE_i:
+   - A·w = (k − 2a)x + 2y − Σβ_ie_i;
+   - χ(A) = 1 + (−ax² + (2 − a)x)/2 + (x + 1)y − Στ(e_i).
+3. Solve the level equation for y. The coordinates then separate:
+   - a coordinate with β = 0 contributes at most 0;
+   - a coordinate with β = 2 contributes e(2x + 1 − e)/2 ≤ x(x+1)/2;
+   - a coordinate with β = 1 contributes e(x − e)/2 ≤ ⌊x²/4⌋/2.
+4. Integrality of y is the parity condition L − (p+1+a+n_2)x + Σ_{β=1} e_i ≡ 0. For x odd, the optimal e ∈ {(x ± 1)/2} have both parities. For x even and L odd, one β = 1 coordinate must move off x/2, which costs 1/2.
+5. The a-terms and the n_2-terms cancel. What remains is 1 + Φ_L(x), with Φ_L(x) = [(x+1)(L − px) + x]/2 − ε, where ε = 0 if x and L are both even and ε = 1/2 otherwise.
+6. As polynomial identities in x:
+   - L even: 1 + Φ_L(x) = P_ℓ(x) − ⌈x/2⌉;
+   - L odd: 1 + Φ_L(x) = P_ℓ(x).
+   Lemma W1 finishes the proof. ∎
+
+Reduction lemma, used in Theorem H. Let Σ be a smooth complete fan containing the rays ±(0,1). Then the toric surface Y_Σ is F_a, for some a ≥ 0, blown up at torus-fixed points. Proof: on a side of the fan with at least two rays, take a ray u_i with maximal first coordinate. The relation u_{i−1} + u_{i+1} = b_iu_i forces b_i ∈ {1, 2}, and b_i = 1 at the end of a maximal run. So that ray is a (−1)-curve and can be blown down. Total transforms then give the basis above.
+
+**Theorem H (width-2 polygons).** Let Ω be a lattice polygon of lattice width 2, with B = 2p + 2 and 2·Area = 4p. Then:
+- |Λ ∩ Z²| ≤ H_p(ℓ_Ω(Λ)) for every convex lattice polygon Λ;
+- hence (L) cap_X ≤ H_p holds for X = X_Ω, monotone or not;
+- (R) c_{3p+1}(X) ≤ 4p;
+- (Lt) holds with m = 1: c_1(X) ≤ 2.
+
+*Proof.*
+1. Put Ω in the strip −1 ≤ y ≤ 1. Given Λ, let Y be the toric surface of a smooth fan that refines the normal fans of Ω and Λ and contains ±(0,1). By the reduction lemma, Y is F_a blown up at fixed points, and the projection (n_x, n_y) ↦ n_x is a toric P¹-fibration with fibre F.
+2. For w = D_Ω:
+   - w·F = Σ_{ρ_x > 0} ρ_x·len_ρ(Ω), which is the height of Ω, namely 2;
+   - w² = 2·Area = 4p and −K·w = B = 2p + 2;
+   - 0 ≤ β_i = w·E_i ≤ w·F = 2, since w is nef and E_i and F − E_i are effective.
+3. Pick's theorem gives χ(D_Λ) = (D_Λ² − K·D_Λ)/2 + 1 = Area(Λ) + B(Λ)/2 + 1 = |Λ ∩ Z²|, with no vanishing theorem needed. Also D_Λ·D_Ω = ℓ_Ω(Λ).
+4. Proposition CB and monotonicity of H_p give |Λ ∩ Z²| ≤ H_p(ℓ_Ω(Λ)). Lemma F turns this into (L).
+5. (R): take Λ = Ω, which has I + B = 3p + 2 lattice points and ℓ_Ω(Ω) = 2·Area = 4p.
+6. (Lt): take Λ = a primitive lattice segment orthogonal to the width direction. It has 2 lattice points and ℓ_Ω(Λ) = width = 2, so c_1 ≤ 2. For a0 = p ≥ 2, the last index of value 1 in N(a0) is k = 1, so this is Proposition 5(a) with m = 1. ∎
+
+**Lemma S.** For a lattice polygon with I ≥ 2, the following are equivalent: the interior lattice points are collinear; the polygon has lattice width 2.
+
+*Proof.*
+1. Suppose the interior points are collinear, placed on y = 0 and including (1,0) and (2,0). If a vertex v had |v_y| ≥ 2, the triangle conv((1,0), (2,0), v) would have area ≥ 1. By Pick it would contain a fourth lattice point. That point is a convex combination with positive weight on interior points, so it lies in int P, and it has y ≠ 0. This is a contradiction, so P lies in −1 ≤ y ≤ 1.
+2. Conversely, width 2 in a direction u puts every interior point on the middle line. ∎
+
+**Theorem C (classification; computer-assisted).** A lattice polygon with I = p ≥ 2 and B = 2p + 2 either has lattice width 2, or is one of exactly 18 polygons, distributed 7, 6, 2, 3 over p = 3, 4, 5, 6. Their weight vectors are (4;1^4) (7 polygons), (5;2,2,1) (6), (5;2,1) (2), (7;4,3) (2) and (5;1) (1).
+
+*Proof.*
+1. If the interior points are not collinear, the interior hull P^(1) is 2-dimensional. Then B ≤ B(P^(1)) + 9 ≤ I + 9, by Haase–Schicho (Amer. Math. Monthly 2009, Lemma 11, which also says equality holds iff P is a multiple of the standard triangle). With B = 2I + 2 this gives I ≤ 7. Equality at I = 7 would make P = kΔ, but (k−1)(k−2)/2 ≠ 7. So I ≤ 6.
+2. Two independent exact enumerations of all lattice polygons with 2·Area ≤ 24 find the same 18 classes after normal form.
+   - **The agent's enumeration** (enum2.py, run to I ≤ 17) grows polygons by one lattice point at a time within the layer Q(−1); that is Haase–Schicho Lemma 8.
+   - **The referee's enumeration** (refW/strip_enum.py) puts the lattice-width direction vertical and pairs the left and right boundary chains by area. It uses no growth lemma.
+   - Both reproduce Castryck's totals of polygons with I interior points (16, 45, 120, 211, 403, 714, 1023, 1830, 2700 for I = 1, …, 9), and find no non-collinear examples for 7 ≤ I ≤ 10 (the agent's run: none for 7 ≤ I ≤ 17). ∎
+
+**The 18 polygons.** (L), (R) and (Lt) hold for each, by two independent routes.
+- **Weight-free route (toric.py, refW/exc.py).**
+  - Let Y be the minimal smooth resolution of Ω's normal fan, w = D_Ω, and F_unc(L) = max{χ(A) : A·w = L}.
+  - Further blow-ups do not change F_unc, since χ(π*A − eE) = χ(A) − τ(e). So F_unc bounds |Λ ∩ Z²| for every Λ with ℓ_Ω(Λ) = L, as in Theorem H.
+  - χ(A + w) = χ(A) + A·w + 3p + 1, and H_p satisfies the same shift (Lemma B). So F_unc − H_p is 4p-periodic, and F_unc ≤ H_p on [0, 4p) gives (L) for all t.
+  - An explicit Λ with p lattice points and ℓ_Ω(Λ) = 2(p − 1) gives (Lt) with m = p − 1, and Λ = Ω gives (R).
+  - The F_unc search uses a floating-point Fincke–Pohst bound with a safety margin.
+- **Weight route (classify.py), exact arithmetic throughout:** Proposition G1 and Theorem G (Corollary G′) for the weights of every smooth-vertex placement.
+
+**Proof of Theorem 6.**
+1. By Theorem C, Ω has width 2 or is one of the 18 polygons.
+2. In the first case Theorem H gives (L), (R) and (Lt). In the second case the certificates above give them.
+3. Theorem P (i)–(iii) gives the conclusion. Its inputs are Lemma C (via Lemma F) and Proposition 5(a), and CGHMP Prop 2.1(4) and Thm 1.13; none of them uses monotonicity. ∎
+
+**Theorem W (the (2.7) route; not needed for Theorem 6).** For W(p,j) = (p+j+2; p+j, 2^j, 1^4), cap ≡ H_p for all p ≥ 2, j ≥ 0, t ≥ 0. Here cap is the counting function of Proposition G1 for the weight vector, whether or not it is realised. This settles Conjecture W of §3d.
+
+*Proof.* Put k = D − e_0. Then the level is 2D + (p+j)k − 2Σf_a − Σg_i, and Tri(D) − τ(D − k) = (k+1)D + 1 − k(k−1)/2. Solving for D splits Q into the same one-variable maximisations as Proposition CB, with a = 1 and n_2 = j. So the unconstrained level maximum is F(L) = 1 + max_k Φ_L(k) = H_p(L) for L ≥ 0. It remains to show the orthant maximum equals F.
+1. **Negative levels.**
+   - If k < 0, then Q ≤ Tri(D) − τ(D+1) = 0.
+   - If k ≥ 0, a negative level gives (k+1)D < (k+1)(Σf + Σg/2 − (p+j)k/2). Using max_f[(k + 1/2)f − f²/2] = k(k+1)/2 and (kg − g²)/2 ≤ k²/8, this yields Q < 1 + k/2 − pk(k+1)/2 ≤ 1.
+   So every orthant point of negative level has Q ≤ 0.
+2. **Upper bound.** Orthant points at levels 0 ≤ L ≤ t have Q ≤ F(L) = H_p(L) ≤ H_p(t), and negative levels give Q ≤ 0.
+3. **Attainment.** The orthant point with k = M, f_a = M, g_i ∈ {⌊M/2⌋, ⌈M/2⌉} (adjusted for parity), D = (t − pM + jM + Σg)/2 and e_0 = D − M has level t. It satisfies e_0 ≥ (pM − 2)/2 ≥ 0 and Q = H_p(t). ∎
+
+So for W(p,j), cap(0) = 1, c_1 = 2 and c_{3p+1} = 4p, since H_p(2) = 2, H_p(4p−1) = 3p and H_p(4p) = 3p + 2. Every width-2 placement checked (p ≤ 13) has a weight expansion of the form W(p,j). The monotone ones are exactly those with j ≤ max(0, p − 4).
+
+**What this leaves of Conjecture 1.23.** Theorems 4 and 6 and Proposition 5 together give the following. If a rational convex toric domain has an infinite staircase, then:
+- its moment polygon is a scaling of a reflexive polygon; or
+- it is in the residual family with non-integer a0 = p/q (q ≥ 2).
+
+By §3e, no monotone class of the second kind with per ≤ 26 has a staircase.
+
+**Status.**
+- Found by a Claude (Opus) agent (review/theoremW-agent.md).
+- Refereed by a separate Opus instance, verdict MINOR, all fixes applied (review/opus-theoremW.md).
+- The referee re-implemented the following from scratch:
+  - Theorem W (p = 13–16);
+  - Proposition CB (21,000 cases);
+  - toric F_unc on all width-2 classes with p ≤ 5;
+  - the enumeration;
+  - the 18 exceptions.
+  It also read [CG1] for the convention in Lemma F.
+- Not checked by a person.
+
+Scripts are in scripts/experiments/qone/, with logs in results/qone/:
+- wclosed.py: Lemma W1 and Theorem W.
+- conic.py: Proposition CB.
+- polylib.py, polyenum.py, enum2.py, filtercheck.py: the classification.
+- toric.py, toric_check.py: the weight-free F_unc.
+- classify.py: the weight route for the 18 polygons.
+- lt_check.py: (R) and (Lt).
+- hyper_extra.py: width-2 weight expansions.
+- refW/: the referee's independent code, namely thmW.py, cb.py, width2.py, strip_enum.py, exc.py and diag.py.
 
 ## 4. Checks
 

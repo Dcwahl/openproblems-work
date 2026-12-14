@@ -1,0 +1,34 @@
+p= 2: general-position weight vectors 1 distinct, all Cremona-reduce to W(p,0)=(4;2,1,1,1,1): True
+      vectors: [(4, (2, 1, 1, 1, 1))]
+      lattice-path cap == H_p on [0,20] for 8/8 domains; strict cap < H_p at small t for: []
+p= 3: general-position weight vectors 1 distinct, all Cremona-reduce to W(p,0)=(5;3,1,1,1,1): True
+      vectors: [(5, (3, 1, 1, 1, 1))]
+      lattice-path cap == H_p on [0,20] for 12/12 domains; strict cap < H_p at small t for: []
+p= 4: general-position weight vectors 2 distinct, all Cremona-reduce to W(p,0)=(6;4,1,1,1,1): True
+      vectors: [(6, (4, 1, 1, 1, 1)), (7, (5, 2, 1, 1, 1, 1))]
+      lattice-path cap == H_p on [0,20] for 16/16 domains; strict cap < H_p at small t for: []
+p= 5: general-position weight vectors 3 distinct, all Cremona-reduce to W(p,0)=(7;5,1,1,1,1): True
+      vectors: [(7, (5, 1, 1, 1, 1)), (8, (6, 2, 1, 1, 1, 1)), (9, (7, 2, 2, 1, 1, 1, 1))]
+p= 6: general-position weight vectors 4 distinct, all Cremona-reduce to W(p,0)=(8;6,1,1,1,1): True
+p= 7: general-position weight vectors 5 distinct, all Cremona-reduce to W(p,0)=(9;7,1,1,1,1): True
+p= 8: general-position weight vectors 6 distinct, all Cremona-reduce to W(p,0)=(10;8,1,1,1,1): True
+p= 9: general-position weight vectors 7 distinct, all Cremona-reduce to W(p,0)=(11;9,1,1,1,1): True
+p=10: general-position weight vectors 8 distinct, all Cremona-reduce to W(p,0)=(12;10,1,1,1,1): True
+p=11: general-position weight vectors 9 distinct, all Cremona-reduce to W(p,0)=(13;11,1,1,1,1): True
+p=12: general-position weight vectors 10 distinct, all Cremona-reduce to W(p,0)=(14;12,1,1,1,1): True
+p=13: general-position weight vectors 11 distinct, all Cremona-reduce to W(p,0)=(15;13,1,1,1,1): True
+[1.4s]
+
+(iii) general-position weight vectors are W(p,j):
+  p= 2: all W(p,j): True, j in [0]
+  p= 3: all W(p,j): True, j in [0]
+  p= 4: all W(p,j): True, j in [0, 1]
+  p= 5: all W(p,j): True, j in [0, 1, 2]
+  p= 6: all W(p,j): True, j in [0, 1, 2, 3]
+  p= 7: all W(p,j): True, j in [0, 1, 2, 3, 4]
+  p= 8: all W(p,j): True, j in [0, 1, 2, 3, 4, 5]
+  p= 9: all W(p,j): True, j in [0, 1, 2, 3, 4, 5, 6]
+  p=10: all W(p,j): True, j in [0, 1, 2, 3, 4, 5, 6, 7]
+  p=11: all W(p,j): True, j in [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  p=12: all W(p,j): True, j in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  p=13: all W(p,j): True, j in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
