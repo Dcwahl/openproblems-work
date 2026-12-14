@@ -1,0 +1,12 @@
+p= 2: Lemma A (7 values of z), A' and B checked for t <= 80
+p= 3: Lemma A (7 values of z), A' and B checked for t <= 120
+p= 4: Lemma A (7 values of z), A' and B checked for t <= 160
+p= 5: Lemma A (7 values of z), A' and B checked for t <= 200
+p= 6: Lemma A (7 values of z), A' and B checked for t <= 240
+p= 7: Lemma A (7 values of z), A' and B checked for t <= 280
+p= 8: Lemma A (7 values of z), A' and B checked for t <= 320
+p= 9: Lemma A (7 values of z), A' and B checked for t <= 360
+p=10: Lemma A (7 values of z), A' and B checked for t <= 400
+p=11: Lemma A (7 values of z), A' and B checked for t <= 440
+p=12: Lemma A (7 values of z), A' and B checked for t <= 480
+failures: 0

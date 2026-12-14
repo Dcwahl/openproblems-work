@@ -2,7 +2,8 @@
 1. walk.py's exact integer formula for q*S(n) agrees with 60-digit decimal arithmetic.
 2. For several r, the certified recursions predict max/min of S(q t) over t <= h_j (h_j = length of the walk's
    excursion at the j-th period); these agree exactly with a brute-force walk.
-3. Certificates for a set of r: unbounded above and below with lam+ > 0 > lam-."""
+3. Certificates for a set of r: unbounded above and below with lam+ > 0 > lam-.
+... 9. The residual family: Lemma A of Theorem P, and its certificate for two classes known from the literature."""
 import sys, decimal, numpy as np
 from fractions import Fraction as Fr
 from walk import qS_chunk
@@ -152,4 +153,29 @@ for name, b, bs, uv, holds in [('(6,8) residual, non-monotone', 4, [2, 1, 1, 1, 
     cE = N_ell(uv[0], uv[1], 1500)
     assert bool((cE <= c).all()) == holds, name                          # (6.3), c_k(E(u,v)) <= c_k(X) for k < 1500
     print('   %s: weights (%d; %s), per %d, vol %d: Lemma E bound <= cap, LB - S(T) >= %s; (6.3) %s' % (name, b, ','.join(map(str, bs)), per, vol, g1, 'holds' if holds else 'fails'))
+print('9. residual family: Proposition 5 and Theorem P (PROOF_rational.md 3b, 3c)')
+sys.path.insert(0, 'experiments/residual')
+from certify_q1_helpers import H, ehr_p, last_index_N
+from math import floor as _fl
+for p in (2, 3, 4):                          # Lemma A: ehr_z(t) >= H_p(t), brute force, exact
+    for z in (Fr(p) + Fr(1, 7), Fr(p) + Fr(1, 2), Fr(p) + Fr(3, 2), Fr(3 * p) + Fr(1, 7)):
+        for t in range(0, 20 * p):
+            ez = sum(_fl(Fr(t) * (z + p) / (4 * p) - n * z) + 1 for n in range(int(Fr(t) * (z + p) / (4 * p * z)) + 1))
+            assert ehr_p(p, t) == sum(t // 2 - p * n + 1 for n in range(t // (2 * p) + 1)) and ez >= H(p, t), (p, z, t)
+    z = Fr(p) + Fr(1, 10 ** 6)                # Lemma A': equality for z close to p
+    for t in range(0, 20 * p):
+        assert sum(_fl(Fr(t) * (z + p) / (4 * p) - n * z) + 1 for n in range(int(Fr(t) * (z + p) / (4 * p * z)) + 1)) == H(p, t)
+print('   Lemma A (ehr_z >= H_p) and its sharpness checked for p = 2, 3, 4, t < 20p')
+# Theorem P's certificate (L), (R), (Lt) with the Wormleighton onset (doubled reading), for the two literature controls
+for name, b, bs, p, onset in [('E(3,4) class', 4, [1, 1, 1, 1], 3, 17), ('5 H_{1/5} (BHMMMPW Thm 94)', 5, [1], 6, 42)]:
+    c = ech_convex(b, bs, 1500, slack=12); Tm = int(c[-1]) - 1; cap = cap_from_seq(c, Tm)
+    att = set(int(x) for x in c)
+    x0 = next(x for x in range(6 * p - 1, Tm) if all((x + i) in att for i in range(8 * p)))
+    assert x0 == onset and x0 + 8 * p < Tm, (name, x0)
+    assert all(cap[t] <= H(p, t) for t in range(0, x0 + 4 * p)), name                       # (L) on the finite window
+    S = lambda t: Fr(t * t + (2 * p + 2) * t, 8 * p)
+    assert all(cap[t] - S(t) == cap[t + 4 * p] - S(t + 4 * p) for t in range(x0, Tm - 4 * p)), name  # periodicity beyond x0
+    assert int(c[3 * p + 1]) <= 4 * p, name                                                  # (R)
+    Lt = [m for m in range(1, 7) if int(c[last_index_N(p, m)]) <= 2 * m]; assert Lt, name   # (Lt)
+    print('   %s: (L) on t < x0 + 4p with onset x0 = %d, cap - S is 4p-periodic up to %d, (R) c_%d = %d, (Lt) at m = %d: no staircase' % (name, x0, Tm, 3 * p + 1, int(c[3 * p + 1]), Lt[0]))
 print('ok: all checks passed')

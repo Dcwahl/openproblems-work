@@ -1,0 +1,6 @@
+window M = 30000: lower bound for l >= M is 281.0 > max c_k = 197: True  (so the (2.7) values are exact)
+(L) for t <= 196: True []
+(R) c_7 <= 8: True (c_7 = 8)
+(Lt) m: [1]
+cap - S periodic mod 8 from t = 0 up to 196 (numerical)
+min H - cap: 0

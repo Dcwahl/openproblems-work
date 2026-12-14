@@ -20,6 +20,16 @@ The paper shows that a staircase forces S to be bounded above along the integers
 
 The two new proofs were refereed by separate Claude (Opus) instances, AI models ([`review/opus-integer.md`](review/opus-integer.md), [`review/opus-rational.md`](review/opus-rational.md)). The second referee found the one major gap, that Wormleighton's theorem does not cover non-monotone domains, and supplied Lemma E. Not checked by a person. Posted on openproblems.space as a direction on 2026-12-13, linking the checks at commit 777e001.
 
+**New (2026-12-13, later): the residual family** (PROOF_rational.md §3b–3c). This settles all but two of the 72 small residual classes (perimeter ≤ 20), plus 24 more q = 1 classes with perimeter 22–26.
+- **Proposition 5.** If the embedding function is fully filled at a₀ and one specific ECH capacity of X is tight, then c_X is locally constant to the left of a₀. A second tight capacity makes it locally linear to the right. This settles 16 classes with non-integer a₀.
+- **Theorem P.** For integer a₀ = p, a lattice-count condition (L) implies c_X(z) ≤ (z+p)/(4p) for every z > p. With two tightness conditions, X then has no staircase. The proof generalises the pivot argument of Bertozzi–Holm–Maw–McDuff–Mwakyoma–Pires–Weiler for 5·H_{1/5} (arXiv 2010.08567, Thm 94) from p = 6 to every p. By Wormleighton's periodicity, (L) is a finite check. It passes for all 27 q = 1 classes with perimeter ≤ 20 and all 24 with perimeter 22–26. Two of these classes were already known to have no staircase: 5·H_{1/5} and the class of E(3,4).
+- **Still open with perimeter ≤ 20:** (11;7,2,2,2,2), with a₀ = 7/2, and the non-monotone (6,8). Both pass every numerical test.
+- **Exact Cremona certificates (Conjecture R).** In every open class, c_X is a single line just right of a₀, certified at 1160 rational points. The residual family also contains the special rational Hirzebruch surfaces of Magill–McDuff–Weiler, whose lack of staircases Magill–Pires–Weiler proved (arXiv 2308.08065).
+- **Review.**
+  - Proposition 5 was refereed by a separate Claude (Opus) instance, an AI model ([`review/opus-prop5.md`](review/opus-prop5.md)).
+  - Theorem P was written by that instance in a second pass ([`review/theoremP-agent.md`](review/theoremP-agent.md)). The main session checked its key lemma line by line, and independently re-implemented the certificate for all 51 classes.
+  - Not checked by a person.
+
 **Result (non-integer r, the first proof).** For every non-integer r with r² − 4 not a rational square, S is unbounded above and below. The running maximum and minimum grow at exact logarithmic rates: max_{n≤N} S(n) = c₊ log N + O(1) and min_{n≤N} S(n) = c₋ log N + O(1), with c₊ > 0 > c₋. This is the paper's Conjecture 6.16 for these r. Through the paper's Section 6 reduction, it rules out infinite staircases whenever r = per²/vol − 2 is not an integer and r² − 4 is not a rational square. The proof is in Section 6 and [`PROOF.md`](PROOF.md). It extends to C_α + C_ᾱ for every quadratic irrational α whose trace is rational but not an integer (PROOF.md, Theorem 2). Integer r are excluded because S ≡ 0 there.
 
 The proof has three parts:
@@ -173,13 +183,27 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 
 **Rational a₀ = p/q** (PROOF_rational.md). By Popoviciu's formula, d(T) = LT(1 − 2{LT})/(2pq) + O(1), with L = (p+q)/per. If L has denominator at least 3, d(T) ≤ −cT on a residue class, so there is no staircase. Lattice integrality reduces the remaining cases to per = 4 = vol, which is reflexive, or the residual family per = 2(p+q), vol = 4pq.
 
-**The residual family.** It contains infinitely many ellipsoids, for example E(3,4), E(7,12) and E(16,21), and these have no staircases by Cristofaro-Gardiner's ellipsoid classification. In the referee's exact check, 22 of the 30 small residual classes pass (6.3), so they need a local analysis of the embedding function near a₀.
+**The residual family** (PROOF_rational.md §3b–3c).
+- **Known cases.** It contains infinitely many ellipsoids, for example E(3,4), E(7,12) and E(16,21), which have no staircases by Cristofaro-Gardiner's classification. It also contains 5·H_{1/5} and the special rational Hirzebruch surfaces.
+- **Local rigidity (Proposition 5).** Full filling at a₀ = p/q means c(a₀) = 1/(2q). If c_k(X) ≤ 2q·v at the last index k of a value v of the E(1, a₀) spectrum, then c is constant just left of a₀ when v ∈ Z, and equal to a/(2p) just right of a₀ when v ∈ a₀N.
+- **The pivot (Theorem P, q = 1).** It compares the lattice counts of λ(z)⁻¹E(1,z) and E(2,2p) row by row as z moves past p. A pairing of the losing rows with the gaining rows gives ehr_z ≥ H_p := ehr_{E(2,2p)} − d + δ.
+- **Status with perimeter ≤ 20.**
 
-**CI** (`verify.py` §7–8):
+  | Outcome | Classes |
+  |---|---|
+  | Fail (6.3) | 28 |
+  | Proposition 5 | 16 |
+  | Theorem P | 27 |
+  | Open | (11;7,2,2,2,2), and the non-monotone (6,8) |
+
+  Theorem P also covers the 24 q = 1 classes with perimeter 22–26.
+
+**CI** (`verify.py` §7–9):
 - Lemma I.2 is checked against brute force.
 - Two integer-case certificates are recomputed.
 - Lemma R is checked exactly.
 - Lemma E's bound is checked against exact ECH capacities on three domains, two of them non-monotone, and (6.3) is checked on the same three.
+- §9: Lemma A of Theorem P is brute-forced for p = 2, 3, 4, and the full Theorem P certificate is run for E(3,4)'s class and 5·H_{1/5}. For 5·H_{1/5} it reproduces BHM's onset 42.
 
 ## Files
 
@@ -192,8 +216,9 @@ The exact certificates in `results/int_table44.jsonl` cover all 70 Pick-admissib
 - `PROOF_integer.md`, `PROOF_rational.md`: the integer case, rational a₀ and Theorem 4. `review/opus-integer.md`, `review/opus-rational.md`: their referee reports.
 - `scripts/intcase.py`: the step functions F_j and per-class certificates (`python intcase.py 6/4`). `scripts/experiments/int_table.py`: the integer-case table, saved as `results/int_table44.jsonl` and `.log`. `scripts/experiments/tau_check.py`: F_j^τ = −F_j. `scripts/experiments/exact_d.py` and `lemma31.py`: the referee's exact d(T) and its check of the all-T Cesàro identity.
 - `scripts/experiments/conj123/`: ECH capacities of convex toric domains, Lemma E, Lemma R, the residual family (see its README).
+- `scripts/experiments/residual/`: Proposition 5, Theorem P and the Cremona certificates (see its README). Outputs are in `results/residual/`. `review/opus-prop5.md` and `review/theoremP-agent.md` are the reports.
 - `scripts/mean_drift.py`: the drift μ of the average (Section 6).
-- `scripts/verify.py`: the CI check, about half a minute. It also checks the Cesàro sums (§5), the mean reciprocity (§6), the integer case (§7) and rational a₀ / Lemma E (§8).
+- `scripts/verify.py`: the CI check, about half a minute. It also checks the Cesàro sums (§5), the mean reciprocity (§6), the integer case (§7) and rational a₀ / Lemma E (§8) and the residual family (§9).
 - `scripts/experiments/`: the Section 5 experiments. `gen_test.py` covers general (α, t), `galois_test.py` Galois pairs of any norm, and `duality_test.py` the τ-duality. `brute_gen.py` is an exact brute-force walk for general (α, t). The checks behind PROOF.md: `mean_all.py` computes μ for every table entry, `mean_contrast.py` covers generic shifts and Galois pairs, `econj.py` checks E(α) + E(ᾱ) = 0, `beck_exact.py` compares Beck's E with the means, and `lemmaB_check.py` checks the mean reciprocity. The hooks `renorm.GEN` and `renorm.GEN2` select these cases; both default to the staircase sums.
 - `results/table_q12_r10_all.jsonl` and `results/TABLE.md`: all 349 certificates. `results/table_refereed.jsonl`: the 68 refereed certificates (identical in the larger table). `results/gen_test.log`, `results/galois.log`, `results/duality.log`: outputs of the experiments. `results/table_q12_r10.jsonl`: the original run (it reached q = 6 before it was stopped), including the timeouts. `results/verify.log`: the output of verify.py.
 - `review/carbon.md`: the referee report, unedited. `review/NOTE.md`: our responses.
