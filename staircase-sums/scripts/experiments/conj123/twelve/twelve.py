@@ -278,7 +278,6 @@ if __name__ == '__main__':
         for i in sm:
             W = place(V, i)
             # W ccw starting at origin: origin, then along x-axis ... back along y-axis. Upper boundary from (0,y0) to (x0,0):
-            up = [W[0]] + W[1:][::-1]   # origin, then vertices in cw order
             # curve from (0, y0) down to (x0, 0): reverse ccw list without origin
             curve = W[1:][::-1]
             b, bs = convex_weights(curve)
@@ -292,8 +291,7 @@ if __name__ == '__main__':
             extra.append(sorted(ws)[0])
             continue
         # every placement has the same cap (AGL(2,Z)-invariance, Lemma AG): check it to t = 60
-        caps = [tuple(int(c) for c in cap_identity(b, list(bs), 60)[0]) if bs else None for b, bs, per, vol, W in ws]
-        caps = [c if c is not None else tuple(int(x) for x in cap_identity(b, [], 60)[0]) for c, (b, bs, per, vol, W) in zip(caps, sorted(ws))]
+        caps = [tuple(int(c) for c in cap_identity(b, list(bs), 60)[0]) for b, bs, per, vol, W in sorted(ws)]
         assert len(set(caps)) == 1, ('placements differ', V)
         b0, bs0 = sorted(ws)[0][0], sorted(ws)[0][1]
         cands = [v for v in lst if 3 * v[0] - sum(v[1:]) == B and v[0] ** 2 - sum(x * x for x in v[1:]) == B]
@@ -308,7 +306,8 @@ if __name__ == '__main__':
               % (v, T, '' if any((b,) + bs == v for b, bs, per, vol, W in ws) else '   [no placement has these [CG1] weights]'))
         twelve_ok.append((V, v))
     assert len(extra) == 1 and len(twelve_ok) == 12
-    print('\nall 12 polygons with B >= 5 have a placement whose [CG1] weights are in Theorem 1.19\'s list')
+    print('\n11 of the 12 polygons with B >= 5 have a placement whose [CG1] weights are in Theorem 1.19\'s list (not the hexagon);'
+          '\nall 12 have cap_X equal for all t to the (2.7) counting function of a Theorem 1.19 vector')
     b, bs, per, vol, W = extra[0]
     assert per == 4 and vol == 4
     print('\nThe one reflexive polygon outside CGHMP\'s twelve that is a moment polygon: Omega =', list(W))

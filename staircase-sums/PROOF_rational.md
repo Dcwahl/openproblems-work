@@ -12,7 +12,7 @@
 - **§3h (2026-12-15): Theorem T proves Conjecture T, hence Theorem 8: no residual class with q ≥ 2 has a staircase. With Theorems 4 and 6, every rational convex toric domain with an infinite staircase has a moment polygon that is a scaling of a reflexive polygon (CGHMP Conjecture 1.23), assuming PROOF.md and PROOF_integer.md.** The proof was written by Gemini (PROOF_T.md), checked by hand on its critical path by the main session, and refereed by a separate Opus instance with independent code (MINOR, fixes applied; `review/opus-T.md`).
 - §3i (2026-12-15): an end-to-end audit of the chain by a separate Opus instance found no MAJOR gap; its clarifications and the full dependency list of Theorem 8 are in §3i (`review/opus-chain-audit.md`).
 - A second referee (separate Opus instance) then checked the three critical-path steps the audit flagged as single-refereed: Theorem F(iii)'s flip certificate, the reduction lemma before Theorem H with Proposition CB, and the Haase–Schicho lemma behind Theorem C. All three ACCEPT, with presentation fixes applied in place (`review/opus-critical.md`).
-- §3j (2026-12-15): the converse. Of CGHMP's four leftover reflexive polygons, three have no smooth vertex and so are no moment polygon; the fourth, Ω₄, has c_X(z) = (z + 1)/4 on [1, 2] (Theorem P at p = 1). With Theorem 8: a rational convex toric domain has a staircase iff its moment polygon is a scaling of one of CGHMP's twelve (Corollary 10). Not yet refereed.
+- §3j (2026-12-15): the converse. Of CGHMP's four leftover reflexive polygons, three have no smooth vertex and so are no moment polygon; the fourth, Ω₄, has c_X(z) = (z + 1)/4 on [1, 2] (Theorem P at p = 1). With Theorem 8: a rational convex toric domain has a staircase iff its moment polygon is, up to scaling and AGL(2, Z), one of CGHMP's twelve (Corollary 10). Refereed by Gemini: MINOR, fixes applied (`review/gemini-3j.md`).
 
 ## 1. The reduction, for every rational convex toric domain
 
@@ -905,14 +905,14 @@ Since PA_i is even with 0 < PA_i < 4pq, both bounds are at least 1/4p + 1/(4p(2p
 
 ## 3j. The converse: exactly CGHMP's twelve polygons
 
-*Added 2026-12-15.* After Conjecture 1.23, CGHMP note that the conjecture would identify the domains with a staircase as those of their Theorem 1.19, once the four remaining reflexive polygons (their Figure 5.22) are ruled out. Their Remark 5.21 rules out one of the four by Theorem 1.13 and only sketches the rest ("we omit the modified argument for brevity"). This section gives a complete version. Script: `scripts/experiments/conj123/twelve/twelve.py` (about 3 s, verify.py §16).
+*Added 2026-12-15. Refereed by Gemini (gemini-4-neon-xhigh): MINOR REVISION, no mathematical gap; fixes applied (review/gemini-3j.md).* After Conjecture 1.23, CGHMP note that the conjecture would identify the domains with a staircase as those of their Theorem 1.19, once the four remaining reflexive polygons (their Figure 5.22) are ruled out. Their Remark 5.21 rules out one of the four by Theorem 1.13 and only sketches the rest ("we omit the modified argument for brevity"). This section gives a complete version. Script: `scripts/experiments/conj123/twelve/twelve.py` (about 3 s, verify.py §16).
 
 **Lemma AG (placement does not matter).** Let X_Ω and X_Ω′ be convex toric domains with Ω′ = AΩ + c for some A ∈ GL(2, Z) and c ∈ R². Then c_k(X_Ω) = c_k(X_Ω′) for every k, so c_{X_Ω} = c_{X_Ω′}.
 
 *Proof.*
-1. By CGHMP Theorem 2.15 ([CG1] Cor. A.5), cap_X(t) is the largest number of lattice points of a convex lattice polygon P with 0 ∈ P ⊂ R²≥0 and ℓ_Ω(P) ≤ t. Here ℓ_Ω(P) = Σ_e h_Ω(n_e), the sum over the edges e of P, where n_e is the outward normal of e with the same lattice length and h_Ω is the support function of Ω.
-2. The condition 0 ∈ P ⊂ R²≥0 can be dropped. ℓ_Ω(P) is translation invariant, because Σ_e n_e = 0. So translate P into the quadrant, touching both axes. Then conv(P ∪ {0}) has at least as many lattice points as P. The edges it removes and the axis edges it adds all have normals in the closed third quadrant, where h_Ω = 0, because 0 ∈ Ω ⊂ R²≥0. So ℓ_Ω is unchanged.
-3. So cap_X(t) is a maximum over all convex lattice polygons. For A ∈ GL(2, Z), AP has as many lattice points as P, and the outward normals of AP are A^(−T)n_e, with the same lattice lengths. Since h_{AΩ+c}(A^(−T)n) = h_Ω(n) + ⟨A^(−T)n, c⟩ and the second terms sum to 0, ℓ_{AΩ+c}(AP) = ℓ_Ω(P). ∎
+1. By CGHMP Theorem 2.15 ([CG1] Cor. A.12 in the arXiv version; CGHMP cite it as Cor. A.5), for every real t ≥ 0, cap_X(t) is the largest number of lattice points of a convex lattice polygon P with 0 ∈ P ⊂ R²≥0 and ℓ_Ω(P) ≤ t. Here P may be degenerate: a point or a segment, the latter with two opposite edges. Here ℓ_Ω(P) = Σ_e h_Ω(n_e), the sum over the edges e of P, where n_e is the outward normal of e with the same lattice length and h_Ω is the support function of Ω.
+2. The condition 0 ∈ P ⊂ R²≥0 can be dropped. ℓ_Ω(P) depends only on the edge vectors of P, so it does not change when P is translated by a lattice vector. So translate P into the quadrant, touching both axes. Then conv(P ∪ {0}) has at least as many lattice points as P. It replaces the chain of ∂P facing the origin, which runs from the y-axis down to the x-axis, by axis segments, possibly extending existing axis edges. The edges of that chain go right and down, so their outward normals lie in the closed third quadrant, and so do those of the axis edges. There h_Ω = 0, because 0 ∈ Ω ⊂ R²≥0. So ℓ_Ω is unchanged.
+3. So cap_X(t) is a maximum over all convex lattice polygons. For A ∈ GL(2, Z), AP has as many lattice points as P, and the outward normals of AP are A^(−T)n_e, with the same lattice lengths. This holds for det A = −1 too, since ⟨A^(−T)n, Ap⟩ = ⟨n, p⟩ for every p, so A^(−T) maps the outward normal of P at an edge to the outward normal of AP there. Since h_{AΩ+c}(A^(−T)n) = h_Ω(n) + ⟨A^(−T)n, c⟩, and the second terms sum to 0 over the edges (Σ_e n_e = 0), ℓ_{AΩ+c}(AP) = ℓ_Ω(P). ∎
 
 **Lemma R16 (which reflexive polygons occur).**
 - Up to AGL(2, Z) there are 16 reflexive polygons. This is classical; twelve.py re-enumerates them and finds B = 3, 4, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 8, 8, 8, 9.
@@ -921,7 +921,7 @@ Since PA_i is even with 0 < PA_i < 4pq, both bounds are at least 1/4p + 1/(4p(2p
 
   Ω₄ = conv{(0,0), (1,0), (2,2), (0,1)},
 
-  which is unique up to AGL(2, Z) and the swap (x, y) ↦ (y, x).
+  which is unique up to AGL(2, Z). It has a single smooth vertex and is symmetric under (x, y) ↦ (y, x), so it is the only moment polygon in its AGL(2, Z) class at a given scale.
 - The B = 3 triangle and the other two B = 4 polygons have vertex determinants (3, 3, 3), (2, 2, 4) and (2, 2, 2, 2). So no convex toric domain has them as moment polygon, at any scale. (The B = 3 triangle is CGHMP's (3;1,1,1,1,1,1). It is also excluded by Theorem 1.13, since r = 1 < 2.)
 
 **Proposition 9 (Ω₄ has no staircase).** Let X = X_{Ω₄}. Then c_X(z) = (z + 1)/4 on [1, 2], and X has no infinite staircase.
@@ -930,28 +930,27 @@ Since PA_i is even with 0 < PA_i < 4pq, both bounds are at least 1/4p + 1/(4p(2p
 1. **Invariants.** per = vol = 4, so r = 2, and the only root of (1.14) is a0 = 1. Ω₄ is non-monotone. Its [CG1] expansion is (4; 2,2,1,1,1,1); CGHMP's is (3;1,1,1,1,1).
 2. **Theorem P at p = 1.** The proofs of Lemmas A–D and of Theorem P (i)–(ii) do not use p ≥ 2. For Lemma D at p = 1: for z ∈ (1, 2], the values 0, 1, 2 and z lie below z + 1, and the next value is z + 1, so N₄(z) = z + 1. twelve.py brute-forces Lemma A and its sharp form at p = 1.
 3. **The hypotheses hold.**
-   - (L) cap_X ≤ H₁ for all t. This is checked by Corollary G′: the Theorem G onset is t1 = 10, the period is 4, and (L) is checked on [0, 64). In fact cap_X = H₁ there.
+   - (L) cap_X ≤ H₁ for all t. This is checked by the argument of Corollary G′, which is stated for p ≥ 2 but uses only Theorem G and Lemma B, both valid at p = 1. The Theorem G onset is t1 = 10, the period is 4, and (L) is checked on [0, 64). In fact cap_X = H₁ there.
    - (R) c₄(X) = 4.
    - Two cross-checks: the weight-free lattice-polygon DP (`residual/lp_general.py`) gives the same cap_X for t ≤ 40, and CGHMP's footnote 9 formula cap_X(T) = T²/8 + T/2 + Γ_(T mod 4) (Γ = 1, 3/8, 1/2, 3/8) holds for T < 65.
-4. **Conclusion.** Theorem P gives c_X(z) = (z + 1)/4 on [1, 2]; at z = 1 this uses monotonicity and the volume bound. So c_X has no singular point in (1, 2), and a0 = 1 is not a limit of singular points. An infinite staircase would have such a limit point (packing stability, CGHMP Prop. 2.1(4)), and by Lemma Z (§3i) it would equal a0. ∎
+4. **Conclusion.** Theorem P gives c_X(z) = (z + 1)/4 on [1, 2]; at z = 1 this uses monotonicity and the volume bound. c_X is defined on [1, ∞), so a limit of singular points at a0 = 1 would have to come from the right. But c_X has no singular point in (1, 2), so a0 = 1 is not such a limit. An infinite staircase would have such a limit point (packing stability, CGHMP Prop. 2.1(4)), and by Lemma Z (§3i) it would equal a0. ∎
 
 This is the statement CGHMP's Remark 5.21 sketches: c_X(a) = (a + 1)/4 for a ≥ 1 close to 1.
 
 **The twelve, in every placement.**
 - CGHMP's Theorem 1.19 is stated by negative weight expansion: (3), (3;1), (3;1,1), (3;1,1,1), (3;1,1,1,1) and (4;2,2).
-- For each of the twelve polygons P, twelve.py checks that the (2.7) counting function of the matching vector v_P equals the true cap_{X_P} for every t. The true cap comes from P's [CG1] expansion, by [CG1] Thm A.1. Both functions are S plus a vol-periodic function from their Theorem G onsets on, and they agree on an interval of length onset + vol.
-- For eleven of the twelve, some smooth-vertex placement of P has v_P as its [CG1] expansion. So Theorem 1.19 applies to that placement as stated, and Lemma AG carries it to every placement.
+- For eleven of the twelve polygons P, some smooth-vertex placement of P has the matching vector v_P as its [CG1] expansion. So Theorem 1.19 applies to that placement as stated, and Lemma AG carries it to every placement. twelve.py checks this, and that all placements of P have the same cap up to t = 60, as Lemma AG predicts.
 - The exception is the hexagon. Every placement of it is non-monotone, with [CG1] expansion (4;2,2,1,1) (audit issue 1).
-  - The B = 6 triangle conv{(0,0), (2,0), (0,3)} has [CG1] expansion (3;1,1,1), so Theorem 1.19 applies to it as stated.
-  - The hexagon has the same ECH capacities as this triangle: both equal the (2.7) values of (3;1,1,1), for every t.
+  - The B = 6 triangle conv{(0,0), (2,0), (0,3)} (or its swap) has [CG1] expansion (3;1,1,1), so Theorem 1.19 applies to it as stated.
+  - The hexagon has the same ECH capacities as this triangle: both equal the (2.7) values of (3;1,1,1), for every t. For the hexagon this is the one place Theorem G is needed. (4;2,2,1,1) and (3;1,1,1) are both primitive with per = vol = 6, so both counting functions are S plus a 6-periodic function from their Theorem G onsets on. They agree on [0, 19), which covers the larger onset plus a period. The true cap of the hexagon comes from its [CG1] expansion, by [CG1] Thm A.1.
   - Since c_X is a function of the ECH capacities of X (CGHMP Prop. 2.8, [CG1] Thm 1.2), the hexagon has the triangle's ellipsoid embedding function, staircase included.
   - All four B = 6 polygons share this function.
 
-**Corollary 10 (classification).** Assume PROOF.md and PROOF_integer.md. A rational convex toric domain has an infinite staircase if and only if its moment polygon is, up to scaling and AGL(2, Z), one of the twelve reflexive polygons of CGHMP Figure 1.10, the ones with B ≥ 5.
+**Corollary 10 (classification).** Assume PROOF.md and PROOF_integer.md. A rational convex toric domain (CGHMP Def. 1.9) has an infinite staircase if and only if its moment polygon is, up to positive scaling and AGL(2, Z), one of the twelve reflexive polygons of CGHMP Figure 1.10, the ones with B ≥ 5.
 
 *Proof.*
-- (⇒) By Theorem 8, Ω is a scaling of a reflexive polygon. By Lemma R16 that polygon is one of the twelve or Ω₄, and Proposition 9 excludes Ω₄.
-- (⇐) Use CGHMP Theorem 1.19, with the paragraph above for the other placements and the hexagon. Scaling preserves staircases, since c_{λX} = λc_X. ∎
+- (⇒) By Theorem 8, Ω is a scaling of a reflexive polygon. By Lemma R16 that polygon is one of the twelve or Ω₄. Proposition 9 excludes Ω₄, in its only placement (Lemma R16) and at every scale.
+- (⇐) Use CGHMP Theorem 1.19, with the paragraph above for the other placements and the hexagon. Scaling preserves staircases, since c_{λX} = λ⁻¹c_X for λ > 0. ∎
 
 So Conjecture 1.23, together with this section, gives what CGHMP say it would ("the only rational convex toric domains whose ellipsoid embedding function has an infinite staircase are indeed the ones from Theorem 1.19 or any scaling of those"). The (⇐) direction is CGHMP's own theorem; we add only the placement and hexagon remarks.
 

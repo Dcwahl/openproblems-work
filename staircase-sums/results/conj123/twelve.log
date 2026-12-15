@@ -62,7 +62,8 @@ with a smooth vertex: 13; their B: [4, 5, 5, 6, 6, 6, 6, 7, 7, 8, 8, 8, 9]
   B=9 at vertex -> Omega=[(0, 0), (3, 0), (0, 3)] weights (3;) per=9 vol=9
      -> cap of the Theorem 1.19 vector (3,) equals the true cap_X for ALL t (Theorem G; checked to t = 2)
 
-all 12 polygons with B >= 5 have a placement whose [CG1] weights are in Theorem 1.19's list
+11 of the 12 polygons with B >= 5 have a placement whose [CG1] weights are in Theorem 1.19's list (not the hexagon);
+all 12 have cap_X equal for all t to the (2.7) counting function of a Theorem 1.19 vector
 
 The one reflexive polygon outside CGHMP's twelve that is a moment polygon: Omega = [(0, 0), (1, 0), (2, 2), (0, 1)]
 r = per^2/vol - 2 = 2, so a0 = 1 (the double root of a^2 - 2a + 1)
