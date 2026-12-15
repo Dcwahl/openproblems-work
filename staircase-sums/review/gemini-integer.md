@@ -1,6 +1,6 @@
 # Gemini referee report on PROOF_integer.md (2026-12-15)
 
-> Repo note: by gemini-4-neon-xhigh, run independently of the earlier Claude report (it compared with it only at the end). Line numbers refer to PROOF_integer.md before the fixes; issues 1-6, 8 and 9 are applied there. Issue 7 (state X in N in Lemma III.1, and |A_u(M)| = O(log M) for bounded-type u) is a wording point not yet edited. The simplification it proposes (eps * floor(a{eta - x}) = 0) is not adopted.
+> Repo note: by gemini-4-neon-xhigh, run independently of the earlier Claude report (it compared with it only at the end). Line numbers refer to PROOF_integer.md before the fixes; all nine issues are applied there. The simplification it proposes (eps * floor(a{eta - x}) = 0) is not adopted.
 
 **Verdict: MINOR REVISION**
 

@@ -122,7 +122,7 @@ In particular:
 
 ## Step III. The average over all T: Σ_j μ_j = 0
 
-**Lemma III.1.** Let M₁ = ⌊X/u⌋ and M₂ = ⌊X/v⌋. Then
+**Lemma III.1.** Let X ∈ N be large (so that M₂ ≥ 1), M₁ = ⌊X/u⌋ and M₂ = ⌊X/v⌋. Then
 
   Σ_{T=0}^{X} d(T) = (X/per)·(A_u(M₁) − A_u(M₂)) + O(X).
 
@@ -148,7 +148,7 @@ In particular:
    - The (1/2)·C_u terms are O(log X).
    - The main terms are (1/per)[Σ_{k≤M₁} (X − k u)ψ(k u) − Σ_{l≤M₂} (X − l v)ψ(l u)]. Note u·M₁ = X + O(1) and v·M₂ = X + O(1).
      - Σ_{k≤M} (M − k)ψ(ku) = Σ_{N<M} C_u(N) = M·A_u(M) − C_u(M).
-     - Hence the main terms equal (X/per)(A_u(M₁) − A_u(M₂)) + O(log X). ∎
+     - Hence the main terms equal (X/per)(A_u(M₁) − A_u(M₂)) + O(log X). This uses |C_u(M)|, |A_u(M)| = O(log M), which holds because u is a quadratic irrational, so of bounded type. ∎
 
 C_u depends only on {u}, so u > 1 is harmless.
 
