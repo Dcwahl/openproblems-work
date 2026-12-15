@@ -93,8 +93,7 @@ def certify(p, q, maxlev=4000, max_iter=3000, debug=False):
     B = (A2 > 0).astype(np.int64)
     for _ in range(max(1, math.ceil(math.log2(nc * nc)))): B = ((B @ B) > 0).astype(np.int64)
     primitive = bool(B.all())
-    rho_exact = QD(1)
-    for _ in range(P): rho_exact = rho_exact / scale
+    rho_exact = QD(1) / scale                            # scale already covers all L*P steps of the lengthened period
     rho = float(rho_exact)
     ok = primitive and lp > 0 > lm and rho > 1
     return {'r': '%d/%d' % (p, q), 'D': QD.D, 'status': 'certified' if ok else 'computed, no conclusion',

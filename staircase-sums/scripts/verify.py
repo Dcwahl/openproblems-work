@@ -255,6 +255,12 @@ print('   controls: the test fails for two one-sided contrast sums and passes fo
 out = _run(['check_table.py', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'results', 'table_q12_r10_all.jsonl')])
 assert 'rows 349 mismatches 0' in out
 print('   all 349 table rows: 2q cells, n0 = 0, period = Rauzy period of delta, Perron root = 1/eps0 (selfsimilarity.md, Thms 2.2, 4.1)')
+out = _run(['galois_ref/engine_rates.py'])
+_rows = [_json.loads(l) for l in out.split('\n') if l.strip()]
+assert len(_rows) == 12 and all(d['lam'][1] == '-' + d['lam'][0] and d['primitive'] for d in _rows)
+_r3 = [d for d in _rows if d['D'] == 3 and d['u'] == '1/4' and d['v'] == '1/4'][0]
+assert abs(_r3['c'][0] - 0.18983) < 1e-4, _r3      # brute force to 10^8 agrees (results/symmetry/galois/brute_growth.log)
+print('   Galois pairs of other norms (symmetry/galois.md): lam- = -lam+ for 12 pairs; rate for alpha = (1+sqrt3)/4 is 0.18983 (the P >= 2 rate bug is fixed)')
 print('14. the fibre frame: Lemma F, Theorem F, Proposition FAM, Conjecture T (A)-(B) (PROOF_rational.md 3g)')
 FB = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'experiments', 'residual', 'fibre')
 def _runf(args):

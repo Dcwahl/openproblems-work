@@ -80,6 +80,7 @@
    det(xI - A(y)) = det(xI - A(1/y)) (mod 2^61 - 1, 3 random y) for r = 29/12, 43/20, 27/13
    controls: the test fails for two one-sided contrast sums and passes for a Galois pair
    all 349 table rows: 2q cells, n0 = 0, period = Rauzy period of delta, Perron root = 1/eps0 (selfsimilarity.md, Thms 2.2, 4.1)
+   Galois pairs of other norms (symmetry/galois.md): lam- = -lam+ for 12 pairs; rate for alpha = (1+sqrt3)/4 is 0.18983 (the P >= 2 rate bug is fixed)
 14. the fibre frame: Lemma F, Theorem F, Proposition FAM, Conjecture T (A)-(B) (PROOF_rational.md 3g)
    Lemma F: (6.3) <=> W Cremona-reduces to F, on all 817 census classes with q >= 2 and per <= 32 (690 negative entry, 127 fibre)
    Theorem F: kappa+ = census line slope, kappa- = 0, on all 127 classes with (6.3)

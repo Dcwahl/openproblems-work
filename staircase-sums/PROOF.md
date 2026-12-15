@@ -289,4 +289,4 @@ So (1/M) Σ_{n≤M} S(n) = O(1), μ = 0, and Step 6 gives c₊ > 0 > c₋. ∎
   - μ for all 349 certified r: `results/mean_drift_all.log` (|μ|/λ₊ < 3·10⁻¹⁶).
   - Galois pairs C_α + C_ᾱ of any norm: μ = 0 in 60/60 tests, as Theorem 2 predicts.
 - **Beck numerically.** For r = 43/7, 48/5, 57/7 (even periods, |E| ≈ 0.5), the means of C_a and C_{1/a} up to 2·10⁶ track +E log M and −E log M within O(1), and the mean of S stays O(1) (`scripts/experiments/beck_exact.py`).
-- **Symmetry.** λ₋ = −λ₊ is proved in Step 7 (Theorem S); the τ(x) = −x̄ duality is the mechanism. For general Galois pairs (Theorem 2) it is still open, though observed in 120 of 120 cases.
+- **Symmetry.** λ₋ = −λ₊ is proved in Step 7 (Theorem S); the τ(x) = −x̄ duality is the mechanism. For general Galois pairs (Theorem 2, any norm) it is proved in symmetry/galois.md, Theorem 2 (Gemini; Opus referee: holds, MINOR), by reduction to the norm-1 machinery: block size Mq, a bounded coboundary, and a power of the fundamental unit fixing the marked points. Checked: characteristic-polynomial symmetry for 343 Galois pairs of various norms (results/symmetry/galois/gal_sym.log).
