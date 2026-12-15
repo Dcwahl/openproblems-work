@@ -11,6 +11,7 @@
 - §3g (the fibre frame: Lemma F, Theorem F, Proposition FAM, Theorem 7 for per ≤ 42, Conjecture T) was added on 2026-12-14 (night). Found by a Claude (Opus) agent, refereed by a separate Opus instance with independent code, verdict MINOR on every part, fixes applied (`review/opus-fibre.md`).
 - **§3h (2026-12-15): Theorem T proves Conjecture T, hence Theorem 8: no residual class with q ≥ 2 has a staircase. With Theorems 4 and 6, every rational convex toric domain with an infinite staircase has a moment polygon that is a scaling of a reflexive polygon (CGHMP Conjecture 1.23), assuming PROOF.md and PROOF_integer.md.** The proof was written by Gemini (PROOF_T.md), checked by hand on its critical path by the main session, and refereed by a separate Opus instance with independent code (MINOR, fixes applied; `review/opus-T.md`).
 - §3i (2026-12-15): an end-to-end audit of the chain by a separate Opus instance found no MAJOR gap; its clarifications and the full dependency list of Theorem 8 are in §3i (`review/opus-chain-audit.md`).
+- A second referee (separate Opus instance) then checked the three critical-path steps the audit flagged as single-refereed: Theorem F(iii)'s flip certificate, the reduction lemma before Theorem H with Proposition CB, and the Haase–Schicho lemma behind Theorem C. All three ACCEPT, with presentation fixes applied in place (`review/opus-critical.md`).
 
 ## 1. The reduction, for every rational convex toric domain
 
@@ -603,7 +604,14 @@ This is F_a blown up repeatedly at points in fibres, with E_i the total transfor
    - L odd: 1 + Φ_L(x) = P_ℓ(x).
    Lemma W1 finishes the proof. ∎
 
-Reduction lemma, used in Theorem H. Let Σ be a smooth complete fan containing the rays ±(0,1). Then the toric surface Y_Σ is F_a, for some a ≥ 0, blown up at torus-fixed points. Proof: on a side of the fan with at least two rays, take a ray u_i with maximal first coordinate. The relation u_{i−1} + u_{i+1} = b_iu_i forces b_i ∈ {1, 2}, and b_i = 1 at the end of a maximal run. So that ray is a (−1)-curve and can be blown down. Total transforms then give the basis above.
+Reduction lemma, used in Theorem H. Let Σ be a smooth complete fan containing the rays ±(0,1). Then the toric surface Y_Σ is F_a, for some a ≥ 0, blown up at torus-fixed points. The projection (x, y) ↦ x induces a toric P¹-fibration, which is the composite of the blow-downs and the ruling of F_a. *Proof* (written out by the second referee, review/opus-critical.md §2.1):
+- Each open half-plane x > 0, x < 0 contains a ray, since cone((0,−1),(0,1)) is not strictly convex.
+- On the right side, list v_0 = (0,−1), v_1, …, v_k, v_{k+1} = (0,1) counter-clockwise, with first coordinates x_i ≥ 1 for 1 ≤ i ≤ k. Smoothness gives v_{i−1} + v_{i+1} = b_iv_i, so x_{i−1} + x_{i+1} = b_ix_i.
+- If k = 1 then v_1 = (1, c). If k ≥ 2, let j be the last index with x_j = max x_i. Then b_j·x_j = x_{j−1} + x_{j+1} lies in (0, 2x_j), so b_j = 1. Note: an arbitrary ray of maximal x can have b = 2, as for the middle ray of (0,−1), (1,0), (1,1), (1,2), (0,1).
+- So D_j is a (−1)-curve. Deleting v_j leaves the smooth cone cone(v_{j−1}, v_{j+1}) (determinant b_j = 1), keeps ±(0,1), and commutes with the projection. The left side is the mirror image.
+- After finitely many steps each side has one ray, (1, c) and (−1, c′). A shear (x, y) ↦ (x, y − cx), and if needed y ↦ −y, gives the fan of F_a with a = |c + c′|.
+- Since every step commutes with the projection, the fibre class is the pull-back of the ruling of F_a, and the blown-up points lie on fibres. Total transforms then give the basis above. ∎
+(redlemma_check.py, by the referee, reduces all 2413 smooth half-fans with k ≤ 8 and coordinates ≤ 9 this way.)
 
 **Theorem H (width-2 polygons).** Let Ω be a lattice polygon of lattice width 2, with B = 2p + 2 and 2·Area = 4p. Then:
 - |Λ ∩ Z²| ≤ H_p(ℓ_Ω(Λ)) for every convex lattice polygon Λ;
@@ -620,7 +628,7 @@ Reduction lemma, used in Theorem H. Let Σ be a smooth complete fan containing t
 3. Pick's theorem gives χ(D_Λ) = (D_Λ² − K·D_Λ)/2 + 1 = Area(Λ) + B(Λ)/2 + 1 = |Λ ∩ Z²|, with no vanishing theorem needed. Also D_Λ·D_Ω = ℓ_Ω(Λ).
 4. Proposition CB and monotonicity of H_p give |Λ ∩ Z²| ≤ H_p(ℓ_Ω(Λ)). Lemma F turns this into (L).
 5. (R): take Λ = Ω, which has I + B = 3p + 2 lattice points and ℓ_Ω(Ω) = 2·Area = 4p.
-6. (Lt): take Λ = a primitive lattice segment orthogonal to the width direction. It has 2 lattice points and ℓ_Ω(Λ) = width = 2, so c_1 ≤ 2. For a0 = p ≥ 2, the last index of value 1 in N(a0) is k = 1, so this is Proposition 5(a) with m = 1. ∎
+6. (Lt): take Λ = a primitive lattice segment parallel to the lines y = const, e.g. [(0,0), (1,0)], so that ℓ_Ω(Λ) = h_Ω(0,1) + h_Ω(0,−1) is the width in the strip direction. It has 2 lattice points and ℓ_Ω(Λ) = width = 2, so c_1 ≤ 2. For a0 = p ≥ 2, the last index of value 1 in N(a0) is k = 1, so this is Proposition 5(a) with m = 1. ∎
 
 **Lemma S.** For a lattice polygon with I ≥ 2, the following are equivalent: the interior lattice points are collinear; the polygon has lattice width 2.
 
@@ -631,7 +639,7 @@ Reduction lemma, used in Theorem H. Let Σ be a smooth complete fan containing t
 **Theorem C (classification; computer-assisted).** A lattice polygon with I = p ≥ 2 and B = 2p + 2 either has lattice width 2, or is one of exactly 18 polygons, distributed 7, 6, 2, 3 over p = 3, 4, 5, 6. Their weight vectors are (4;1^4) (7 polygons), (5;2,2,1) (6), (5;2,1) (2), (7;4,3) (2) and (5;1) (1).
 
 *Proof.*
-1. If the interior points are not collinear, the interior hull P^(1) is 2-dimensional. Then B ≤ B(P^(1)) + 9 ≤ I + 9, by Haase–Schicho (Amer. Math. Monthly 2009, Lemma 11, which also says equality holds iff P is a multiple of the standard triangle). With B = 2I + 2 this gives I ≤ 7. Equality at I = 7 would make P = kΔ, but (k−1)(k−2)/2 ≠ 7. So I ≤ 6.
+1. If the interior points are not collinear, the interior hull P^(1) is 2-dimensional. Then B ≤ B(P^(1)) + 9 ≤ I + 9, by Haase–Schicho ("Lattice polygons and the number 2i + 7", Amer. Math. Monthly 116 (2009) 151–165, arXiv:math/0406224, Lemma 11, whose proof needs P^(1) 2-dimensional, as here; the lemma also says equality holds iff P is a multiple of the standard triangle). With B = 2I + 2 this gives I ≤ 7. Equality at I = 7 would make P = kΔ, but (k−1)(k−2)/2 ≠ 7. So I ≤ 6.
 2. Two independent exact enumerations of all lattice polygons with 2·Area ≤ 24 find the same 18 classes after normal form.
    - **The agent's enumeration** (enum2.py, run to I ≤ 17) grows polygons by one lattice point at a time within the layer Q(−1); that is Haase–Schicho Lemma 8.
    - **The referee's enumeration** (refW/strip_enum.py) puts the lattice-width direction vertical and pairs the left and right boundary chains by area. It uses no growth lemma.
@@ -752,11 +760,11 @@ So for each class, (6.3) and (iv) are decided by an exact finite computation wit
 - (i) Each row is the image under Φ⁻¹ of an exceptional class, hence exceptional (Karshon–Kessler Lemma 2.16). c_μ = E·A ≥ 0 because A ∈ C̄ (Traynor's trick and Lemma F's argument). A row with c_μ = 0 has c_s ≥ 0, since otherwise no λ would work. So each row with c_μ > 0 gives λ ≥ 1/2q + (−c_s/c_μ)s.
 - (ii) The tail row gives ±1/4p; the bounds 1/2p and 0 come from scaling (c_X(z)/z non-increasing) and monotonicity, with c_X(a0) = 1/2q.
 - (iii), right side; first for rational z (then by continuity of c_X). Take μ = κs with κ = κ+, and write U = (β + φ; β, x_i) with φ = 4pqκs and β = 1/2q + O(s).
-  1. Every row inequality holds, so x_i ∈ [0, φ] for the head entries; the first tail entry is qs ∈ [φ/2, φ].
-  2. Enlarge the tail to n copies of qs (n = n_t + 1 or n_t + 2, chosen for parity). This only makes packing harder: the tail balls WE(qs, r′) pack into E(r′, qs) ⊂ B(qs) ([CG1] Thm A.5 and Traynor).
-  3. The reflection in L − E_{i1} − E_a − E_b acts by (a, b) ↦ (φ − b, φ − a), β ↦ β + φ − a − b, and fixes φ. Pair up the entries larger than φ/2 and flip each pair. If their number is odd (this happens exactly when κ+ = 1/2p, where every tail entry equals φ/2, i.e. in every class settled by Proposition 5(b)), pair the last one, a, with a tail entry φ/2: (a, φ/2) ↦ (φ/2, φ − a). Afterwards every entry is ≤ φ/2 and β_f ≥ (4pκ − 1)/2q − O(s) > φ/2.
-  4. The final vector is reduced and non-negative, with square s(4pκ − 1) + O(s²) > 0. A reduced non-negative vector v with v² ≥ 0 lies in C̄: write v = Σ_k (m_k − m_{k+1})G_k + (d − m_1 − m_2 − m_3)L with G_1 = L − E_1, G_2 = 2L − E_1 − E_2 and G_k = 3L − E_1 − … − E_k for k ≥ 3. For k ≥ 3, G_k·E ≥ 3d_E − Σa_i = 1 for every exceptional E other than the E_i; G_1, G_2 and L are nef (L − E_i is nef; Karshon–Kessler Lemma 3.10).
-  5. By Lemma F's (b)⇒(a) argument applied to E(1, z), c_X(a0 + s) ≤ 1/2q + κs; with (i) this is equality.
+  1. Every row inequality holds, so x_i ∈ [0, φ] for the head entries. The first tail entry is qs ∈ [φ/2, φ]: qs ≤ φ is the tail row, and qs ≥ φ/2 is κ+ ≤ 1/2p, part (ii).
+  2. Enlarge the tail to n copies of qs (n = n_t + 1 or n_t + 2, chosen for parity). This only makes packing harder: the tail balls WE(qs, r′) pack into E(r′, qs) ⊂ B(qs) ([CG1] Thm A.5 and Traynor), so a packing for the enlarged vector, whose extra copy of qs stands for that B(qs), gives one for the true vector. The comparison is used only through packings; C̄-membership of the true vector is never needed.
+  3. The reflection in L − E_{i1} − E_a − E_b acts by (a, b) ↦ (φ − b, φ − a), β ↦ β + φ − a − b, and fixes φ. Pair up the entries larger than φ/2 and flip each pair. If their number is odd (this can happen only when κ+ = 1/2p, where every tail entry equals φ/2), pair the last one, a, with a tail entry φ/2: (a, φ/2) ↦ (φ/2, φ − a). Afterwards every entry is ≤ φ/2 and β_f ≥ (4pκ − 1)/2q − K·s > φ/2, with an explicit K depending only on the head data (review/opus-critical.md §1.2), not on the tail length n_t ≈ 1/(q²s). So there is an explicit s_0 > 0 that works for all z, which is what makes "rational z, then continuity" valid.
+  4. The final vector is reduced and non-negative, with square ≥ s(4pκ − 1) + s²(4pqκ² − 2q²) > 0 for s < s_0. A reduced non-negative vector v with v² ≥ 0 lies in C̄: write v = Σ_k (m_k − m_{k+1})G_k + (d − m_1 − m_2 − m_3)L with G_1 = L − E_1, G_2 = 2L − E_1 − E_2 and G_k = 3L − E_1 − … − E_k for k ≥ 3. For k ≥ 3, G_k·E ≥ 3d_E − Σa_i = 1 for every exceptional E (in Karshon–Kessler's sense, E ∈ E_K) other than the E_i, using a_i ≥ 0; G_1, G_2 and L are nef (L − E_i is nef; Karshon–Kessler Lemma 3.10).
+  5. The enlarged vector has only positive entries, so adding εdL puts it in the open cone directly. By Lemma F's (b)⇒(a) argument applied to E(1, z), c_X(a0 + s) ≤ 1/2q + κs; with (i) this is equality.
   Left side: the same, with φ = 2qs(1 + 2pκ), β_f ≥ (1 + 4pκ)/2q − O(s) and U² = s(1 + 4pκ) + O(s²).
 - (iv) c_X is affine on a left and on a right neighbourhood of a0. Conclude as in Theorem P(iii): by packing stability (CGHMP Prop 2.1(4)) an infinite staircase has a limit point of singular points, and by the proof of CGHMP Thm 1.13 that limit point is a0. ∎
 
@@ -884,7 +892,7 @@ Since PA_i is even with 0 < PA_i < 4pq, both bounds are at least 1/4p + 1/(4p(2p
   - CGHMP (Theorem 1.13 as Lemma Z, Propositions 2.1(4) and 2.8, formula (2.7)), and Buse–Hind–Opshtein inside Proposition 2.1(4);
   - [CG1] (Theorems 1.2, 2.1, A.1, A.5, Corollary A.3);
   - Karshon–Kessler (with Li–Li and Li–Liu), McDuff–Schlenk, and McDuff's ball-packing sharpness;
-  - Haase–Schicho (Amer. Math. Monthly 2009, Lemma 11: B(P) ≤ B(P⁽¹⁾) + 9), which makes Theorem C finite. The auditor could not check this one against the paper.
+  - Haase–Schicho (Amer. Math. Monthly 116 (2009), arXiv:math/0406224, Lemma 11: B(P) ≤ B(P⁽¹⁾) + 9 when P⁽¹⁾ is 2-dimensional), which makes Theorem C finite. The second referee read it in the paper and checked its use (review/opus-critical.md).
 
 **The critical path of Theorem 8, in one place.**
 1. §1: Lemma E and the reduction.

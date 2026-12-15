@@ -1,0 +1,2 @@
+reduction lemma: half-fans enumerated: 2413  max k: 8  all reduced to one ray by the b_j=1 rule; total blow-downs 14976
+Theorem H: width-2 polygons 60  (p range 2..10)  tests 18000  violations 0  tight 2800
