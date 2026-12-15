@@ -90,4 +90,7 @@
 15. Theorem T: Conjecture T, hence no residual class with q >= 2 has a staircase (PROOF_rational.md 3h, PROOF_T.md)
    Gemini's checker: Lemma 1 on 1778 pairs (p, q); Lemmas 2-5, D, D_L and Theorem T on 322 residual and 2056 abstract classes
    the referee's checker (own Cremona reduction): D, D_L, every identity and kappa_+ > 1/4p, kappa_- = 0 on all 127 classes with (6.3), per <= 32
+16. The converse: exactly CGHMP's twelve polygons carry staircases (PROOF_rational.md 3j)
+   16 reflexive polygons, 13 with a smooth vertex; Omega_4 = conv{(0,0),(1,0),(2,2),(0,1)}: cap_X = H_1, c_4 = 4, so c_X = (z+1)/4 on [1,2];
+   each of the twelve: the Theorem 1.19 vector has the true capacities for all t (Theorem G), hexagon included
 ok: all checks passed

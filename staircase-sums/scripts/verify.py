@@ -289,4 +289,14 @@ out = _runf(['conjT/refcheck.py', 'out.jsonl', _os.path.join(FB, '..', 'classes2
 _nf = sum(int(l.split()[-1]) for l in out.split('\n') if l.startswith('(') and ', True)' in l)
 assert _nf == 127 and 'min_gapR 1/1300' in out, out[-400:]
 print("   the referee's checker (own Cremona reduction): D, D_L, every identity and kappa_+ > 1/4p, kappa_- = 0 on all 127 classes with (6.3), per <= 32")
+
+print('16. The converse: exactly CGHMP\'s twelve polygons carry staircases (PROOF_rational.md 3j)')
+_tw = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'experiments', 'conj123', 'twelve', 'twelve.py')
+with tempfile.TemporaryDirectory() as td:
+    out = subprocess.run([sys.executable, _tw], cwd=td, capture_output=True, text=True, check=True).stdout
+assert 'reflexive polygons up to AGL(2,Z): 16' in out and 'with a smooth vertex: 13' in out, out[-400:]
+assert out.count('equals the true cap_X for ALL t') == 12 and "(L) cap_X <= H_1 on [0,64): holds; (R) c_4 = 4 <= 4: True" in out, out[-400:]
+assert 'footnote 9' in out and 'equals the (2.7) values: True' in out and 'RESULT: c_X(z) = (z + 1)/4 on [1, 2]' in out, out[-400:]
+print('   16 reflexive polygons, 13 with a smooth vertex; Omega_4 = conv{(0,0),(1,0),(2,2),(0,1)}: cap_X = H_1, c_4 = 4, so c_X = (z+1)/4 on [1,2];')
+print('   each of the twelve: the Theorem 1.19 vector has the true capacities for all t (Theorem G), hexagon included')
 print('ok: all checks passed')

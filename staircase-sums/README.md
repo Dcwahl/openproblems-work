@@ -30,6 +30,13 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
   - Theorem P was written by that instance in a second pass ([`review/theoremP-agent.md`](review/theoremP-agent.md)). It was refereed by another, separate Opus instance (MINOR; all fixes applied, [`review/opus-theoremP.md`](review/opus-theoremP.md)). The main session checked its key lemma line by line, and independently re-implemented the certificate for all 51 classes.
   - Not checked by a person. Posted on openproblems.space as a direction on 2026-12-13, linking the checks at commit e1747d6.
 
+**New (2026-12-15, later): the converse, so a full classification** (PROOF_rational.md §3j, not yet refereed). CGHMP said that once Conjecture 1.23 holds, ruling out the four reflexive polygons outside their twelve would show that the twelve are the only staircases. Their Remark 5.21 only sketched that step. Completed here:
+- Three of the four have no smooth vertex, so they are not the moment polygon of any convex toric domain.
+- The fourth, Ω₄ = conv{(0,0), (1,0), (2,2), (0,1)} (a₀ = 1), has c_X(z) = (z + 1)/4 on [1, 2], by Theorem P at p = 1. This is CGHMP's own sketched claim.
+- Each of the twelve has a staircase in every placement. For the hexagon, whose weight expansion is not the one CGHMP's Theorem 1.19 uses, we show that its ECH capacities equal those of a domain the theorem covers as stated.
+
+**Corollary 10.** Assuming PROOF.md and PROOF_integer.md: **a rational convex toric domain has an infinite staircase if and only if its moment polygon is, up to scaling and AGL(2, Z), one of CGHMP's twelve reflexive polygons.** Script: `scripts/experiments/conj123/twelve/twelve.py` (verify.py §16).
+
 **New (2026-12-15): Conjecture 1.23 for rational convex toric domains, assuming PROOF.md and PROOF_integer.md (computer-assisted)** ([`PROOF_T.md`](PROOF_T.md); PROOF_rational.md §3h). Conjecture T below is proved, so no residual class with a₀ = p/q, q ≥ 2, has an infinite staircase (Theorem 8). With Theorem 4 (everything outside the residual family) and Theorem 6 (integer a₀): **if the ellipsoid embedding function of a rational convex toric domain has an infinite staircase, its moment polygon is a scaling of a reflexive polygon.**
 - **The proof.** Work in the Cremona frame where W = F (§3g). The images G^(j) of the weight classes of a₀ are exceptional classes with 0 ≤ G^(j)·E_i ≤ G^(j)·F. The last one, G, is a 2-section with exactly five coordinates equal to 1.
   - A test class D is built from the last block of the continued fraction of a₀: D = Φ(E_a − E_b) or Φ(E_c − Σ E_j). It satisfies D·F = 0, D·Φ(A) = 0, D·Φ(B₊) = q and G·D = 1.
