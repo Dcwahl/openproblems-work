@@ -2,6 +2,7 @@
 
 *Claude (main session), 2026-12-13.*
 - Refereed by a separate Claude (Opus) instance: correct, with minor gaps. The fixes are applied here; the report is in [`review/opus-integer.md`](review/opus-integer.md).
+- Refereed again on 2026-12-15 by Gemini (gemini-4-neon-xhigh), independently: MINOR REVISION, "Theorem 3 is true and its proof architecture is sound". It found two wrong justifications (the claims are true) and some imprecisions; the fixes are applied here. The report is in [`review/gemini-integer.md`](review/gemini-integer.md).
 - Not refereed by humans.
 
 ## Setting
@@ -25,7 +26,9 @@ Put u = √(vol/a₀) and v = √(a₀ vol), where a₀ > 1 solves a² − r a +
 
 **Theorem 3.** Let per ∈ N and let vol > 0 with r = per²/vol − 2 ∈ Z, r ≥ 3. Suppose β = per/vol ∉ Z. Then there is c > 0 with
 
-  min_{T ≤ X} d(T) ≤ −c log X  and  max_{T ≤ X} d(T) ≥ c log X  for all large X.
+  min_{T ≤ X} d(T) ≤ −c log X  and  max_{T ≤ X} d(T) ≥ c log X  for all large X (T ranging over the positive integers).
+
+Here per·β = per²/vol = r + 2 ∈ Z, so β = (r + 2)/per is a positive rational, and β ∉ Z forces per ≥ 2.
 
 **Remarks on Theorem 3.**
 - d(T) = O(log T) by Hardy–Littlewood (it also follows from (4) below), so d is optimally ±O(log T) on the integers.
@@ -34,9 +37,9 @@ Put u = √(vol/a₀) and v = √(a₀ vol), where a₀ > 1 solves a² − r a +
 **Corollary.** Let X_Ω be a rational convex toric domain with an infinite staircase whose accumulation point a₀ is irrational. Then its moment polygon is a scaling of a reflexive polygon. The proof:
 - Scale Ω to primitive integral weights; staircases are invariant under scaling.
 - Apply the reduction above, [PROOF.md](PROOF.md) (r ∉ Z) and Theorem 3 (r ∈ Z, β ∉ N) at that scale. Theorem 3 needs only per ∈ N.
-- What remains is r ∈ Z with β ∈ N, where Pick's theorem applies at the same scale.
+- What remains is r ∈ Z with β ∈ N. Then βΩ is a lattice polygon (Ω is one at the primitive scale) with area per²/(2vol) and per²/vol boundary lattice points, so by Pick's theorem it has exactly one interior lattice point: it is reflexive.
 
-It depends on PROOF.md, which, like this file, has been refereed only by Claude instances.
+It depends on PROOF.md, which, like this file, has been refereed only by AI instances, and on PROOF_rational.md §1 (Lemma E), which replaces Wormleighton's theorem for non-monotone domains.
 
 This is Conjecture 1.23 for irrational a₀. Rational a₀, which CGHMP set aside in Assumption 6.5, is treated in [PROOF_rational.md](PROOF_rational.md).
 
@@ -92,15 +95,15 @@ The properties of F_j for 1 ≤ j ≤ per − 1:
 - **Discontinuities.** They lie in the finite set X_j ⊂ 𝕂 ∩ [0, 1), consisting of 1 − δ, {η}, {−γ − δ}, {η − δ}, and {η − i/a − δ} for 1 ≤ i ≤ r − 1.
   - F_j is continuous at 0 on the circle: the jumps of w and ⌊η − y⌋ cancel there.
   - Some jumps are left-continuous. These come from the floors of η − y, η − x and a{η − x}.
-  - Let F_j⁺ be the right-continuous version. It takes the same values and agrees with F_j off X_j.
-- **Orbit of 0.** For t ≥ 0 the point {t a} never meets X_j, since each point of X_j differs from a multiple of a by an irrational amount. (For j = 0 this fails: {(i − 1)a} ∈ X₀.) Hence F_j({ta}) = F_j⁺({ta}) for all t ≥ 0. In what follows F_j means F_j⁺.
+  - Let F_j⁺ be the right-continuous version. It takes values in Z − jβ and agrees with F_j off X_j.
+- **Orbit of 0.** For t ≥ 0 the point {t a} never meets X_j. Write points of 𝕂 as x + y·a with x, y ∈ Q. Since η = (j/per)(r + 1) − (j/per)a and γ = j/per + (j/per)a, and 1/a = r − a, every point of X_j other than 1 − δ has a-coefficient ≡ −j/per (mod 1), which is not an integer for 1 ≤ j ≤ per − 1; {ta} has integer a-coefficient t, so the two differ by an irrational number. For 1 − δ = r − a ≡ −a: {ta} = {−a} would need (t + 1)a ∈ Z, which is impossible. (For j = 0 this fails: {(i − 1)a} ∈ X₀.) Hence F_j({ta}) = F_j⁺({ta}) for all t ≥ 0. In what follows F_j means F_j⁺.
 - **Mean zero.** F_j is Riemann integrable and the rotation is uniquely ergodic (Weyl). So the Birkhoff averages along the orbit of 0 converge to ∫F_j. These averages equal (d(n·per + j) − d(j))/n, which tends to 0 since d(T) = o(T) (Cristofaro-Gardiner–Li–Stanley, Lemma 2.1; or Hardy–Littlewood). Hence ∫F_j = 0. It is also checked exactly in `intcase.py`.
 
 ## Step II. Renormalisation (PROOF.md Steps 1–4)
 
 Let X = {0} ∪ ⋃_{j≥1} X_j and apply PROOF.md Steps 1–4 to the rotation by δ with marked set X, so that there is one graph G for all j. The functions F_j⁺ are right-continuous with discontinuities in X, as PROOF.md Step 1 assumes.
 - Lemma 1 (finitely many normalised states) and Lemma 2 (primitivity) use only X ⊂ 𝕂 and δ ∈ 𝕂 of bounded type.
-- **Lemma 3.** Excursion sums of F_j over an excursion of length h lie in Z − hjβ ⊂ (1/den β)·Z. This is a discrete set, and the sums are bounded (Denjoy–Koksma, using ∫F_j = 0, and Slater). So they are eventually periodic. Lengthen the period to a common one for all j.
+- **Lemma 3.** Excursion sums of F_j over an excursion of length h lie in Z − hjβ ⊂ (1/den β)·Z. This is a discrete set, and the sums are bounded (Denjoy–Koksma, using ∫F_j = 0, and Slater). So they are eventually periodic. Advance n₀ past the common preperiod and lengthen the period to a common one for all j, so that every s_j repeats.
 - Lemmas 4–6 do not depend on the particular F.
 
 Then, for each j, Lemmas 4, 5 and 6 hold with:
@@ -165,10 +168,10 @@ Numerically, A_u(M₁) and A_u(M₂) each drift like log X, but their difference
 
 *Proof.* Suppose it is bounded.
 
-1. **The Cantor model.** Pass to the Cantor (Sturmian) model of the rotation: double each point of the R-orbits of X, giving a compact metric space Ω̂. On it:
+1. **The Cantor model.** Pass to the Cantor (Sturmian) model of the rotation: double each point of the full Z-orbits of X under R, giving a compact metric space Ω̂. On it:
    - the rotation R̂ is a minimal homeomorphism;
    - F_j lifts to a continuous F̂_j;
-   - the orbit of 0⁺ realises the walk, since F̂_j(0⁺) = F_j(0) (F_j is continuous at 0) and the later orbit points are not doubled.
+   - the orbit of 0⁺ realises the walk: R̂^t(0⁺) = {ta}⁺ for t ≥ 0, and at a doubled point p the lift satisfies F̂_j(p⁺) = F_j⁺(p). Since {ta} ∉ X_j for t ≥ 0 (Step I), F̂_j(R̂^t(0⁺)) = F_j⁺({ta}) = F_j({ta}). (The orbit of 0 is itself doubled, because 0 ∈ X; this does not matter.)
 2. **A continuous coboundary.** Use the Gottschalk–Hedlund theorem in its forward-sum form (Katok–Hasselblatt, Theorem 2.9.4): for a minimal homeomorphism of a compact metric space, if the forward Birkhoff sums of a continuous function are bounded at one point, the function is a continuous coboundary. Sketch: take a minimal set of the skew product (x, s) ↦ (R̂x, s + F̂_j(x)) inside the compact closure of the forward orbit of (0⁺, 0). Translation invariance in s forces this minimal set to be the graph of a continuous function. So F̂_j = ĝ − ĝ∘R̂ with ĝ continuous.
 3. **Push down.** This gives F_j = g − g∘R with g bounded and measurable, defined off a countable set.
 4. **The eigenvalue.** Then e(g)∘R = e(g)·e(−F_j) = e(g)·e(jβ), where e(t) = exp(2πit) and we used F_j ∈ Z − jβ. So e(jβ) is an L² eigenvalue of the irrational rotation by δ.
@@ -179,7 +182,7 @@ Numerically, A_u(M₁) and A_u(M₂) each drift like log X, but their difference
 
 By Lemma III.3 there are two cases.
 
-1. **Some μ_j < 0.** Then λ₋^{(j)} ≤ μ_j < 0. By (4), min_{n<H_k} d(n·per + j) ≤ λ₋^{(j)} k + O(1) → −∞.
+1. **Not all μ_j = 0.** Since Σ_j μ_j = 0 (Lemma III.3), some μ_j < 0 (and some μ_j′ > 0, which is used for the upper bound). Then λ₋^{(j)} ≤ μ_j < 0. By (4), min_{n<H_k} d(n·per + j) ≤ λ₋^{(j)} k + O(1) → −∞.
 2. **All μ_j = 0.** Take j = 1; then jβ = β ∉ Z. Suppose λ₋^{(1)} = μ_1. Then by (6) the walk is bounded, which contradicts Lemma IV.1. So λ₋^{(1)} < 0, and we conclude as in case 1.
 
 The same argument with max gives the upper bound. Logarithmic rates follow from H_k = Θ(ρ^k), as in PROOF.md Step 6.

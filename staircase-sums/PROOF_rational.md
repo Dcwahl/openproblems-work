@@ -10,6 +10,7 @@
 - §3d (Theorem G and (6,8)), §3e (Theorem Q and the per ≤ 26 census) and §3f (Theorem 6: every q = 1 domain) were added on 2026-12-14. Each was found by a Claude (Opus) agent and refereed by a separate Opus instance. All three verdicts were MINOR, and all fixes are applied (`review/opus-theoremG.md`, `review/opus-theoremQ.md`, `review/opus-theoremW.md`).
 - §3g (the fibre frame: Lemma F, Theorem F, Proposition FAM, Theorem 7 for per ≤ 42, Conjecture T) was added on 2026-12-14 (night). Found by a Claude (Opus) agent, refereed by a separate Opus instance with independent code, verdict MINOR on every part, fixes applied (`review/opus-fibre.md`).
 - **§3h (2026-12-15): Theorem T proves Conjecture T, hence Theorem 8: no residual class with q ≥ 2 has a staircase. With Theorems 4 and 6, every rational convex toric domain with an infinite staircase has a moment polygon that is a scaling of a reflexive polygon (CGHMP Conjecture 1.23), assuming PROOF.md and PROOF_integer.md.** The proof was written by Gemini (PROOF_T.md), checked by hand on its critical path by the main session, and refereed by a separate Opus instance with independent code (MINOR, fixes applied; `review/opus-T.md`).
+- §3i (2026-12-15): an end-to-end audit of the chain by a separate Opus instance found no MAJOR gap; its clarifications and the full dependency list of Theorem 8 are in §3i (`review/opus-chain-audit.md`).
 
 ## 1. The reduction, for every rational convex toric domain
 
@@ -856,6 +857,42 @@ Since PA_i is even with 0 < PA_i < 4pq, both bounds are at least 1/4p + 1/(4p(2p
 - verify_T.py (Gemini) checks every identity above, and Theorem T(1)–(2), on 1778 pairs (p, q), on the 127 classes with (6.3) and per ≤ 32 and the 195 with per 36–42, and on 2056 abstract classes with W ~ F.
 - The referee's refcheck.py (its own Cremona reduction, weight expansions and rows) builds D and D_L in each class and checks every identity and bound: 727 classes with (6.3) at per 36–54 (min(κ_+ − 1/4p) = 1/4900, κ_− = 0 throughout, κ_± equal to frame.constraints), 6564 members of the family (p+2q; p, q⁴) with p ≤ 260, and abstract classes with three weights. lemma4_coeffs.py checks Lemma 4 of PROOF_T.md for all 48278 coprime pairs with p ≤ 400.
 - The census agrees: tcheck.py on all 39922 classes with q ≥ 2 and per 44–54 (classes_stream.py) finds 638 with (6.3). All have κ_+ > 1/4p and κ_− = 0, with min(κ_+ − 1/4p) = 1/4900, attained by (29;25,2,2,2,2). That class is in the family (p+2q; p, q⁴), where κ_+ = 1/(2(qM + p)) = 1/98.
+
+## 3i. End-to-end audit, and what Theorem 8 rests on
+
+*Added 2026-12-15. A separate Claude (Opus) instance audited the whole chain against CGHMP, [CG1], Karshon–Kessler and McDuff–Schlenk (review/opus-chain-audit.md). Its verdict: the chain proves Conjecture 1.23 exactly as CGHMP state it, for every rational convex toric domain in their sense, monotone or not, conditional on PROOF.md and PROOF_integer.md. It found no MAJOR gap at any join, and it notes that the proof is computer-assisted. Its clarifications follow.*
+
+**1. The weight expansion.** Throughout, A = (b; b_1, …, b_n) means [CG1]'s expansion (§2.2): the standard triangle {x + y ≤ b} at the origin, with b = max(x + y) over Ω, and the concave expansions of its two corner regions. [CG1] Theorems A.1 and 2.1, which are CGHMP (2.7) and (2.18), are proved for this expansion. CGHMP's own definition uses the smallest AGL(2,Z) triangle, and the two can differ: for conv{(0,0),(1,0),(2,1),(0,1)} they give (2;1) and (3;2,1,1). The code has always used [CG1]'s expansion (`conj123/ech.py`, `convex_weights`). per = 3b − Σb_i and vol = b² − Σb_i² are intrinsic either way. Lemma E, Proposition G1, Theorem G, Lemma F, Theorem F and Theorem T use only integrality, b_i ≥ 0, A² = vol, c_1(A) = per and A ∈ C̄, so they hold as stated for [CG1]'s expansion. In Theorem 6, the exact route for the 18 polygons uses standard-position weights.
+
+**2. Primitive scale.** At [CG1]'s expansion of a lattice polygon placed at the origin, every edge has a primitive integral direction and an integral lattice length, and lengths are sums and differences of b and the b_i. So a lattice polygon has integral weights. Conversely, a polygon whose weights have gcd g is g times a lattice polygon. So gcd = 1 iff Ω is primitive, which is what Lemma E (step 6) and Lemma G3 use.
+
+**3. (6.3).** (6.3) is stated for T ∈ N. It is equivalent to c_k(E(u, v)) ≤ c_k(X) for all k, because every c_k(X) is an integer (lattice-path formula): take T = c_k(X).
+
+**4. Lemma Z (the form of CGHMP Theorem 1.13 that is used).** If z∞ ≥ 1 is a limit of singular points of c_X, then z∞ = a0 and c_X(z∞) = √(a0/vol). This is CGHMP §4, Step 0 (a limit of singular points lies on the volume curve) and Step 4 (any such limit equals a0). CGHMP omit the right-hand limit as "completely analogous", and their argument does not use irrationality of a0. Theorem P(iii), Theorem Q and Theorem F(iv) use exactly this: an infinite staircase gives, by packing stability (CGHMP Prop. 2.1(4)), a limit point of singular points, which must be a0. If c_X is affine on both sides of a0, there is none.
+
+**5. The left side in Theorem 8.** Theorem F(iii) treats the left side "the same" as the right. Theorem 8 does not need that construction. Theorem T(2) gives κ_− = 0, so Theorem F(i) gives c_X(a0 − s) ≥ 1/2q, and monotonicity gives c_X(a0 − s) ≤ c_X(a0) = 1/2q. So c_X is constant just left of a0. (T(2) uses Theorem F(ii), which uses only F(i) and monotonicity, so this is not circular.) The right side uses Theorem F(iii) with Theorem T(1).
+
+**6. What Theorem 8 rests on.**
+- Our proofs, refereed only by AI instances:
+  - PROOF.md (Conjecture 6.16 for non-integer r);
+  - PROOF_integer.md (Theorem 3), refereed by one Claude and one Gemini instance;
+  - this file, §1–§3h, with PROOF_T.md.
+- Computer verification:
+  - Theorem C's two exact enumerations (§3f), which give "exactly 18 polygons";
+  - the certificates for those 18. The weight route is exact arithmetic; the weight-free route uses a floating-point Fincke–Pohst bound with a safety margin.
+- Published results:
+  - CGHMP (Theorem 1.13 as Lemma Z, Propositions 2.1(4) and 2.8, formula (2.7)), and Buse–Hind–Opshtein inside Proposition 2.1(4);
+  - [CG1] (Theorems 1.2, 2.1, A.1, A.5, Corollary A.3);
+  - Karshon–Kessler (with Li–Li and Li–Liu), McDuff–Schlenk, and McDuff's ball-packing sharpness;
+  - Haase–Schicho (Amer. Math. Monthly 2009, Lemma 11: B(P) ≤ B(P⁽¹⁾) + 9), which makes Theorem C finite. The auditor could not check this one against the paper.
+
+**The critical path of Theorem 8, in one place.**
+1. §1: Lemma E and the reduction.
+2. Theorem 4, with PROOF.md and PROOF_integer.md: a staircase forces a reflexive polygon (up to scaling) or a residual class.
+3. Theorem 6 (§3f), for integer a0. It needs Theorems C and H, Proposition CB and the 18 certificates.
+4. For a0 = p/q with q ≥ 2:
+   - if (6.3) fails, CGHMP Theorem 1.13 and Proposition 2.8 rule out a staircase;
+   - otherwise use Lemma F, Theorem F(i)–(iii) on the right, Theorem T(1) and T(2), item 5 above on the left, and Lemma Z.
 
 ## 4. Checks
 

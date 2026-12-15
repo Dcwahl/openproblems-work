@@ -1,7 +1,7 @@
 """The integer case of CGHMP Conjecture 6.14: r = per^2/vol - 2 an integer >= 3, beta = per/vol not an integer.
 
 d(T) = #{(m, n) >= 0 : m u + n v <= T} - (T^2 + per T)/(2 vol),  u + v = per,  u v = vol,  a = v/u,  a + 1/a = r.
-For T = n per + j (PROOF.md, Theorem 3, Lemma I.2):
+For T = n per + j (PROOF_integer.md, Theorem 3, Lemma I.2):
     d((n+1) per + j) - d(n per + j) = F_j({n a}),
     F_j(y) = w + floor(eta - y) + floor(x + gamma) + eps (1 + floor(a {eta - x})) - beta j,
     x = {y + delta}, delta = {a} = 1 - 1/a, w = [y + delta >= 1], gamma = j (1 + a)/per, eta = gamma/a,

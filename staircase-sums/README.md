@@ -30,7 +30,7 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
   - Theorem P was written by that instance in a second pass ([`review/theoremP-agent.md`](review/theoremP-agent.md)). It was refereed by another, separate Opus instance (MINOR; all fixes applied, [`review/opus-theoremP.md`](review/opus-theoremP.md)). The main session checked its key lemma line by line, and independently re-implemented the certificate for all 51 classes.
   - Not checked by a person. Posted on openproblems.space as a direction on 2026-12-13, linking the checks at commit e1747d6.
 
-**New (2026-12-15): Conjecture 1.23 for rational convex toric domains, assuming PROOF.md and PROOF_integer.md** ([`PROOF_T.md`](PROOF_T.md); PROOF_rational.md §3h). Conjecture T below is proved, so no residual class with a₀ = p/q, q ≥ 2, has an infinite staircase (Theorem 8). With Theorem 4 (everything outside the residual family) and Theorem 6 (integer a₀): **if the ellipsoid embedding function of a rational convex toric domain has an infinite staircase, its moment polygon is a scaling of a reflexive polygon.**
+**New (2026-12-15): Conjecture 1.23 for rational convex toric domains, assuming PROOF.md and PROOF_integer.md (computer-assisted)** ([`PROOF_T.md`](PROOF_T.md); PROOF_rational.md §3h). Conjecture T below is proved, so no residual class with a₀ = p/q, q ≥ 2, has an infinite staircase (Theorem 8). With Theorem 4 (everything outside the residual family) and Theorem 6 (integer a₀): **if the ellipsoid embedding function of a rational convex toric domain has an infinite staircase, its moment polygon is a scaling of a reflexive polygon.**
 - **The proof.** Work in the Cremona frame where W = F (§3g). The images G^(j) of the weight classes of a₀ are exceptional classes with 0 ≤ G^(j)·E_i ≤ G^(j)·F. The last one, G, is a 2-section with exactly five coordinates equal to 1.
   - A test class D is built from the last block of the continued fraction of a₀: D = Φ(E_a − E_b) or Φ(E_c − Σ E_j). It satisfies D·F = 0, D·Φ(A) = 0, D·Φ(B₊) = q and G·D = 1.
   - These force D_i ∈ {0, ±1}, and they give Σ_{D_i=1} Y_i + Σ_{D_i=−1} (4pq − Y_i) = 0 for Y = Φ(A) + 4p·Φ(B₊).
@@ -42,7 +42,11 @@ The two new proofs were refereed by separate Claude (Opus) instances, AI models 
   - Gemini's checker covers 2056 abstract classes;
   - the capacity-free census of all 39922 classes with q ≥ 2 at perimeter 44–54 agrees.
   - verify.py §15 runs both checkers.
-- **What this rests on.** Two of our proofs, refereed only by Claude instances (PROOF.md, PROOF_integer.md), and the published results cited in PROOF_rational.md (CGHMP, Cristofaro-Gardiner, Karshon–Kessler, McDuff–Schlenk).
+- **Audit.** A separate Opus instance audited the whole chain end to end, against the papers ([`review/opus-chain-audit.md`](review/opus-chain-audit.md)). It found no MAJOR gap at any join. It confirmed that the statement proved is exactly CGHMP's Conjecture 1.23, for monotone and non-monotone domains. Its clarifications are in PROOF_rational.md §3i. The main one: the weight expansion must be [CG1]'s standard-position expansion, which is what the code has always used. PROOF_integer.md was also re-refereed independently by Gemini: MINOR, fixes applied ([`review/gemini-integer.md`](review/gemini-integer.md)).
+- **What this rests on** (PROOF_rational.md §3i):
+  - our proofs PROOF.md and PROOF_integer.md, refereed only by AI instances;
+  - the computer-assisted classification in Theorem C and the certificates for its 18 polygons;
+  - published results: CGHMP, Cristofaro-Gardiner, Karshon–Kessler, McDuff–Schlenk, Buse–Hind–Opshtein and Haase–Schicho.
 - Posted on openproblems.space as a direction on 2026-12-15, linking the checks at commit 5e2a3ab.
 
 **New (2026-12-14, night): non-integer a₀ reduced to a lattice-polygon statement, and settled for perimeter ≤ 42** (PROOF_rational.md §3g).
