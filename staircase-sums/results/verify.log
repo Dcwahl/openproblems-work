@@ -62,4 +62,28 @@
    Lemma A (ehr_z >= H_p) and its sharpness checked for p = 2, 3, 4, t < 20p
    E(3,4) class: (L) on t < x0 + 4p with onset x0 = 17, cap - S is 4p-periodic up to 185, (R) c_10 = 12, (Lt) at m = 2: no staircase
    5 H_{1/5} (BHMMMPW Thm 94): (L) on t < x0 + 4p with onset x0 = 42, cap - S is 4p-periodic up to 261, (R) c_19 = 24, (Lt) at m = 5: no staircase
+10. Theorem G and (6,8) (PROOF_rational.md 3d)
+   Proposition G1 (cap = max of Q over the orthant) agrees with (2.7) for t <= 185: E(3,4) class
+   Proposition G1 (cap = max of Q over the orthant) agrees with (2.7) for t <= 261: 5 H_{1/5}
+   Proposition G1 (cap = max of Q over the orthant) agrees with (2.7) for t <= 151: (6,8), non-monotone
+   Proposition G1 (cap = max of Q over the orthant) agrees with (2.7) for t <= 300: (11;7,2,2,2,2)
+   (6,8): a priori onset t1 = 70 (Theorem G), cap = H_2 on [0, 78), so cap = H_2 for all t; (R) c_7 = 8, (Lt) c_1 = 2: no staircase
+11. Theorem Q, q >= 2 (PROOF_rational.md 3e)
+   (11;7,2,2,2,2): Lemma Q2 checked for t < 260, Lemma Q3 for t < 400, certificate (L) (R) (Lt) with onset 118: no staircase
+12. Theorem 6: every q = 1 residual domain (PROOF_rational.md 3f)
+   Theorem W: cap of W(p,j) = H_p for p = 2, 3, 5, 8, j = 0, 1, 3, t <= 8p
+   Theorem C: polygons with I = p, B = 2p+2, p <= 6: width 2 (5p+1 classes) or one of 7+6+2+3 = 18 (Haase-Schicho gives p <= 6)
+   the 18 exceptions: toric F_unc <= H_p on a period, shift identity, refinement invariance, (Lt) witness
+13. symmetry lam- = -lam+ (PROOF.md, Step 7)
+   A_P(y) (engine) = A(y) (orbits of eps0 * I_c), exactly, for r = 7/2, 9/4, 13/5, 11/5, 17/5; (A3) at all cell midpoints;
+   tr A(y)^n palindromic for n <= 2q; trace formula for n <= 6; Karp cycle means = table lam+, lam- = -lam+
+   det(xI - A(y)) = det(xI - A(1/y)) (mod 2^61 - 1, 3 random y) for r = 29/12, 43/20, 27/13
+   controls: the test fails for two one-sided contrast sums and passes for a Galois pair
+   all 349 table rows: 2q cells, n0 = 0, period = Rauzy period of delta, Perron root = 1/eps0 (selfsimilarity.md, Thms 2.2, 4.1)
+14. the fibre frame: Lemma F, Theorem F, Proposition FAM, Conjecture T (A)-(B) (PROOF_rational.md 3g)
+   Lemma F: (6.3) <=> W Cremona-reduces to F, on all 817 census classes with q >= 2 and per <= 32 (690 negative entry, 127 fibre)
+   Theorem F: kappa+ = census line slope, kappa- = 0, on all 127 classes with (6.3)
+   the referee's independent code agrees: Lemma F, kappa+ > 1/4p and kappa- > -1/4p strictly, on all 127
+   Conjecture T (A) Y-box <=> kappa+, (B) both identities, Z = Y - 4pq G, on all 127
+   Proposition FAM: W ~ F, kappa+ = 1/(2(qM+p)) > 1/4p with binding class E_R, kappa- = 0, for all 121 members with q <= 5, p <= 60
 ok: all checks passed

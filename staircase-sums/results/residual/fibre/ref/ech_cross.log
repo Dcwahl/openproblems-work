@@ -1,0 +1,331 @@
+(11;7,2,2,2,2) a0=7/2 status=thmQ kR=1/26 kL=0 K=3311 time=5.7
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=10 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=10 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=10 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(13;9,2,2,2,2) a0=9/2 status=thmQ kR=1/34 kL=0 K=2591 time=4.7
+  side +1 s=1/1009 ECH=17155/68612 pred=17155/68612 equal=True EXCEEDS=False k=13 c_k=34
+  side +1 s=1/10007 ECH=170121/680476 pred=170121/680476 equal=True EXCEEDS=False k=13 c_k=34
+  side +1 s=1/100003 ECH=1700053/6800204 pred=1700053/6800204 equal=True EXCEEDS=False k=13 c_k=34
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(16;10,3,3,3,3) a0=10/3 status=thmQ kR=1/38 kL=0 K=1566 time=2.9
+  side +1 s=1/1009 ECH=9587/57513 pred=9587/57513 equal=True EXCEEDS=False k=10 c_k=38
+  side +1 s=1/10007 ECH=95068/570399 pred=95068/570399 equal=True EXCEEDS=False k=10 c_k=38
+  side +1 s=1/100003 ECH=950030/5700171 pred=950030/5700171 equal=True EXCEEDS=False k=10 c_k=38
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(15;11,2,2,2,2) a0=11/2 status=thmQ kR=1/42 kL=0 K=2133 time=4.0
+  side +1 s=1/1009 ECH=21191/84756 pred=21191/84756 equal=True EXCEEDS=False k=16 c_k=42
+  side +1 s=1/10007 ECH=210149/840588 pred=210149/840588 equal=True EXCEEDS=False k=16 c_k=42
+  side +1 s=1/100003 ECH=2100065/8400252 pred=2100065/8400252 equal=True EXCEEDS=False k=16 c_k=42
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(17;13,4,2,2,2,2) a0=11/2 status=thmQ kR=1/42 kL=0 K=2133 time=4.1
+  side +1 s=1/1009 ECH=21191/84756 pred=21191/84756 equal=True EXCEEDS=False k=16 c_k=42
+  side +1 s=1/10007 ECH=210149/840588 pred=210149/840588 equal=True EXCEEDS=False k=16 c_k=42
+  side +1 s=1/100003 ECH=2100065/8400252 pred=2100065/8400252 equal=True EXCEEDS=False k=16 c_k=42
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(17;11,3,3,3,3) a0=11/3 status=thmQ kR=1/40 kL=0 K=1428 time=3.0
+  side +1 s=1/1009 ECH=20183/121080 pred=20183/121080 equal=True EXCEEDS=False k=10 c_k=40
+  side +1 s=1/10007 ECH=200143/1200840 pred=200143/1200840 equal=True EXCEEDS=False k=10 c_k=40
+  side +1 s=1/100003 ECH=2000063/12000360 pred=2000063/12000360 equal=True EXCEEDS=False k=10 c_k=40
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(17;13,2,2,2,2) a0=13/2 status=thmQ kR=1/50 kL=0 K=1817 time=3.5
+  side +1 s=1/1009 ECH=25227/100900 pred=25227/100900 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/10007 ECH=250177/1000700 pred=250177/1000700 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/100003 ECH=2500077/10000300 pred=2500077/10000300 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(19;15,4,2,2,2,2) a0=13/2 status=thmQ kR=1/50 kL=0 K=1817 time=3.7
+  side +1 s=1/1009 ECH=25227/100900 pred=25227/100900 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/10007 ECH=250177/1000700 pred=250177/1000700 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/100003 ECH=2500077/10000300 pred=2500077/10000300 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(21;17,4,4,2,2,2,2) a0=13/2 status=thmQ kR=1/50 kL=0 K=1817 time=3.4
+  side +1 s=1/1009 ECH=25227/100900 pred=25227/100900 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/10007 ECH=250177/1000700 pred=250177/1000700 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/100003 ECH=2500077/10000300 pred=2500077/10000300 equal=True EXCEEDS=False k=19 c_k=50
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(19;13,3,3,3,3) a0=13/3 status=thmQ kR=1/50 kL=0 K=1213 time=2.4
+  side +1 s=1/1009 ECH=12614/75675 pred=12614/75675 equal=True EXCEEDS=False k=13 c_k=50
+  side +1 s=1/10007 ECH=125089/750525 pred=125089/750525 equal=True EXCEEDS=False k=13 c_k=50
+  side +1 s=1/100003 ECH=1250039/7500225 pred=1250039/7500225 equal=True EXCEEDS=False k=13 c_k=50
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(12;8,4,2,1,1,1,1) a0=7/2 status=prop5 kR=1/14 kL=0 K=3311 time=5.7
+  side +1 s=1/1009 ECH=7065/28252 pred=7065/28252 equal=True EXCEEDS=False k=4 c_k=14
+  side +1 s=1/10007 ECH=70051/280196 pred=70051/280196 equal=True EXCEEDS=False k=4 c_k=14
+  side +1 s=1/100003 ECH=700023/2800084 pred=700023/2800084 equal=True EXCEEDS=False k=4 c_k=14
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(16;12,2,1,1,1,1) a0=13/2 status=prop5 kR=1/26 kL=0 K=1818 time=3.7
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(18;12,3,3,2,1,1) a0=13/3 status=prop5 kR=1/26 kL=0 K=1216 time=2.6
+  side +1 s=1/1009 ECH=6560/39351 pred=6560/39351 equal=True EXCEEDS=False k=14 c_k=52
+  side +1 s=1/10007 ECH=65047/390273 pred=65047/390273 equal=True EXCEEDS=False k=14 c_k=52
+  side +1 s=1/100003 ECH=650021/3900117 pred=650021/3900117 equal=True EXCEEDS=False k=14 c_k=52
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(18;12,4,2,1,1,1,1) a0=13/3 status=prop5 kR=1/26 kL=0 K=1216 time=2.6
+  side +1 s=1/1009 ECH=6560/39351 pred=6560/39351 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/10007 ECH=65047/390273 pred=65047/390273 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/100003 ECH=650021/3900117 pred=650021/3900117 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(20;14,6,2,2,1,1,1,1) a0=13/3 status=prop5 kR=1/26 kL=0 K=1216 time=2.1
+  side +1 s=1/1009 ECH=6560/39351 pred=6560/39351 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/10007 ECH=65047/390273 pred=65047/390273 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/100003 ECH=650021/3900117 pred=650021/3900117 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(8;2,1,1,1,1) a0=7/2 status=prop5 kR=1/14 kL=0 K=3311 time=5.4
+  side +1 s=1/1009 ECH=7065/28252 pred=7065/28252 equal=True EXCEEDS=False k=4 c_k=14
+  side +1 s=1/10007 ECH=70051/280196 pred=70051/280196 equal=True EXCEEDS=False k=4 c_k=14
+  side +1 s=1/100003 ECH=700023/2800084 pred=700023/2800084 equal=True EXCEEDS=False k=4 c_k=14
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=2 c_k=8
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=2 c_k=8
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=2 c_k=8
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(12;8,2,1,1,1,1) a0=9/2 status=prop5 kR=1/18 kL=0 K=2593 time=4.4
+  side +1 s=1/1009 ECH=9083/36324 pred=9083/36324 equal=True EXCEEDS=False k=5 c_k=18
+  side +1 s=1/10007 ECH=90065/360252 pred=90065/360252 equal=True EXCEEDS=False k=5 c_k=18
+  side +1 s=1/100003 ECH=900029/3600108 pred=900029/3600108 equal=True EXCEEDS=False k=5 c_k=18
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(8;4,2,1,1,1,1) a0=5/2 status=prop5 kR=1/10 kL=0 K=4606 time=7.2
+  side +1 s=1/1009 ECH=5047/20180 pred=5047/20180 equal=True EXCEEDS=False k=3 c_k=10
+  side +1 s=1/10007 ECH=50037/200140 pred=50037/200140 equal=True EXCEEDS=False k=3 c_k=10
+  side +1 s=1/100003 ECH=500017/2000060 pred=500017/2000060 equal=True EXCEEDS=False k=3 c_k=10
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(14;7,3,3,3) a0=10/3 status=prop5 kR=1/20 kL=0 K=1566 time=2.6
+  side +1 s=1/1009 ECH=10093/60540 pred=10093/60540 equal=True EXCEEDS=False k=11 c_k=40
+  side +1 s=1/10007 ECH=100073/600420 pred=100073/600420 equal=True EXCEEDS=False k=11 c_k=40
+  side +1 s=1/100003 ECH=1000033/6000180 pred=1000033/6000180 equal=True EXCEEDS=False k=11 c_k=40
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=3 c_k=18
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=3 c_k=18
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=3 c_k=18
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(9;2,2,1) a0=9/2 status=prop5 kR=1/18 kL=0 K=2592 time=4.3
+  side +1 s=1/1009 ECH=9083/36324 pred=9083/36324 equal=True EXCEEDS=False k=5 c_k=18
+  side +1 s=1/10007 ECH=90065/360252 pred=90065/360252 equal=True EXCEEDS=False k=5 c_k=18
+  side +1 s=1/100003 ECH=900029/3600108 pred=900029/3600108 equal=True EXCEEDS=False k=5 c_k=18
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=4 c_k=16
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=4 c_k=16
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=4 c_k=16
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(19;15,3,3,3,2,1) a0=13/2 status=prop5 kR=1/26 kL=0 K=1818 time=3.1
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(19;15,4,4,3,2,1,1,1) a0=11/2 status=prop5 kR=1/22 kL=0 K=2135 time=3.4
+  side +1 s=1/1009 ECH=11101/44396 pred=11101/44396 equal=True EXCEEDS=False k=6 c_k=22
+  side +1 s=1/10007 ECH=110079/440308 pred=110079/440308 equal=True EXCEEDS=False k=6 c_k=22
+  side +1 s=1/100003 ECH=1100035/4400132 pred=1100035/4400132 equal=True EXCEEDS=False k=6 c_k=22
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(18;14,4,3,3,2,1,1) a0=11/2 status=prop5 kR=1/22 kL=0 K=2135 time=3.4
+  side +1 s=1/1009 ECH=11101/44396 pred=11101/44396 equal=True EXCEEDS=False k=6 c_k=22
+  side +1 s=1/10007 ECH=110079/440308 pred=110079/440308 equal=True EXCEEDS=False k=6 c_k=22
+  side +1 s=1/100003 ECH=1100035/4400132 pred=1100035/4400132 equal=True EXCEEDS=False k=6 c_k=22
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(17;11,4,3,3,1,1) a0=11/3 status=prop5 kR=1/22 kL=0 K=1428 time=2.5
+  side +1 s=1/1009 ECH=5551/33297 pred=5551/33297 equal=True EXCEEDS=False k=4 c_k=22
+  side +1 s=1/10007 ECH=55040/330231 pred=55040/330231 equal=True EXCEEDS=False k=4 c_k=22
+  side +1 s=1/100003 ECH=550018/3300099 pred=550018/3300099 equal=True EXCEEDS=False k=4 c_k=22
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=1 c_k=6
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(22;18,4,4,4,2,1,1,1,1) a0=13/2 status=prop5 kR=1/26 kL=0 K=1818 time=3.0
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(19;12,7,2,2,2) a0=13/3 status=prop5 kR=1/26 kL=0 K=1216 time=2.0
+  side +1 s=1/1009 ECH=6560/39351 pred=6560/39351 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/10007 ECH=65047/390273 pred=65047/390273 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/100003 ECH=650021/3900117 pred=650021/3900117 equal=True EXCEEDS=False k=5 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=4 c_k=24
+  side -1 s=1/10007 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=4 c_k=24
+  side -1 s=1/100003 ECH=1/6 pred=1/6 equal=True EXCEEDS=False k=4 c_k=24
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(18;14,4,2,1,1,1,1) a0=13/2 status=prop5 kR=1/26 kL=0 K=1818 time=3.3
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(24;20,4,4,4,3,3,2,1,1) a0=13/2 status=prop5 kR=1/26 kL=0 K=1818 time=3.1
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(21;17,4,3,3,3,2,1) a0=13/2 status=prop5 kR=1/26 kL=0 K=1818 time=3.2
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+(22;18,4,4,3,3,2,1,1) a0=13/2 status=prop5 kR=1/26 kL=0 K=1818 time=3.3
+  side +1 s=1/1009 ECH=13119/52468 pred=13119/52468 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/10007 ECH=130093/520364 pred=130093/520364 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/100003 ECH=1300041/5200156 pred=1300041/5200156 equal=True EXCEEDS=False k=7 c_k=26
+  side +1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side +1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/1009 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/10007 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/100003 ECH=1/4 pred=1/4 equal=True EXCEEDS=False k=1 c_k=4
+  side -1 s=1/1009 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+  side -1 s=1/10007 packs(pred)=(True, True) packs(pred - s^2/1000)=(False, False) ok=True
+FAILS []

@@ -1,0 +1,817 @@
+{"key": "(6;2,2,1,1,1,1)", "p": 3, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/6", "kRrow": "E9", "kL": "0", "kLrow": "E1", "census_slope": "1/6", "agree": true, "strictR": true, "strictL": true, "gapR": "1/12", "gapL": "1/12", "N": 9, "nops": 3}
+{"key": "(8;2,2,2,1,1,1,1)", "p": 4, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/8", "kRrow": "E3", "kL": "0", "kLrow": "E1", "census_slope": "1/8", "agree": true, "strictR": true, "strictL": true, "gapR": "1/16", "gapL": "1/16", "N": 11, "nops": 4}
+{"key": "(8;3,1,1,1,1,1,1,1)", "p": 4, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(9;5,1,1,1,1,1,1,1,1)", "p": 4, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(10;7,2,1,1,1,1,1,1,1)", "p": 5, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(7;2,1,1,1,1,1)", "p": 5, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(8;3,3,2,1,1)", "p": 5, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/10", "kRrow": "E9", "kL": "0", "kLrow": "E2", "census_slope": "1/10", "agree": true, "strictR": true, "strictL": true, "gapR": "1/20", "gapL": "1/20", "N": 9, "nops": 4}
+{"key": "(8;4,2,1,1,1,1)", "p": 5, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/10", "kRrow": "E10", "kL": "0", "kLrow": "E1", "census_slope": "1/10", "agree": true, "strictR": true, "strictL": true, "gapR": "1/20", "gapL": "1/20", "N": 10, "nops": 3}
+{"key": "(9;5,3,2,1,1,1)", "p": 5, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/10", "kRrow": "E10", "kL": "0", "kLrow": "E4", "census_slope": "1/10", "agree": true, "strictR": true, "strictL": true, "gapR": "1/20", "gapL": "1/20", "N": 10, "nops": 4}
+{"key": "(10;5,2,2,2,1,1,1)", "p": 5, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(10;5,3,1,1,1,1,1,1)", "p": 5, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(11;7,2,1,1,1,1,1,1,1,1)", "p": 5, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(9;3,2,2,1,1,1,1)", "p": 5, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(10;2,2,2,2,1,1,1,1)", "p": 5, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/10", "kRrow": "E10", "kL": "0", "kLrow": "E1", "census_slope": "1/10", "agree": true, "strictR": true, "strictL": true, "gapR": "1/20", "gapL": "1/20", "N": 13, "nops": 5}
+{"key": "(10;3,2,1,1,1,1,1,1,1)", "p": 5, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(11;4,4,2,1,1,1,1,1)", "p": 5, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(11;5,2,2,2,1,1,1,1)", "p": 5, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(11;5,3,1,1,1,1,1,1,1)", "p": 5, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(12;7,2,2,1,1,1,1,1,1,1)", "p": 5, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;10,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 5, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(10;5,4,1,1,1)", "p": 7, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(10;6,2,1,1,1,1)", "p": 7, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E11", "kL": "0", "kLrow": "E1", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 11, "nops": 4}
+{"key": "(11;6,5,1,1,1,1)", "p": 7, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(11;7,2,2,2,2)", "p": 7, "q": 2, "status": "thmQ", "lemF": "F", "kR": "1/26", "kRrow": "F-E6", "kL": "0", "kLrow": "E7", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/364", "gapL": "1/28", "N": 10, "nops": 5}
+{"key": "(11;7,3,2,1,1,1)", "p": 7, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E11", "kL": "0", "kLrow": "E1", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 11, "nops": 4}
+{"key": "(12;8,3,3,2,1,1)", "p": 7, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E11", "kL": "0", "kLrow": "E3", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 11, "nops": 5}
+{"key": "(12;8,4,2,1,1,1,1)", "p": 7, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E12", "kL": "0", "kLrow": "E1", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 12, "nops": 4}
+{"key": "(13;10,2,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(8;2,1,1,1,1)", "p": 7, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E10", "kL": "0", "kLrow": "E6", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 10, "nops": 3}
+{"key": "(9;4,2,2,1)", "p": 7, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E9", "kL": "0", "kLrow": "E2", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 9, "nops": 4}
+{"key": "(10;2,2,2,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(10;3,1,1,1,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(11;4,3,2,2,2)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(11;4,3,3,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(11;4,4,1,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(11;5,2,2,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(12;5,5,2,2,1,1)", "p": 7, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E4", "kL": "0", "kLrow": "E2", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 11, "nops": 5}
+{"key": "(12;6,3,3,2,1,1)", "p": 7, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "F-E3", "kL": "0", "kLrow": "E1", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 11, "nops": 4}
+{"key": "(12;6,4,2,1,1,1,1)", "p": 7, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E3", "kL": "0", "kLrow": "E1", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 12, "nops": 4}
+{"key": "(12;7,2,1,1,1,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(13;7,5,2,2,1,1,1)", "p": 7, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E4", "kL": "0", "kLrow": "E5", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 12, "nops": 5}
+{"key": "(13;8,2,2,2,2,2,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(13;8,3,2,2,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;10,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;11,3,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(12;2,2,2,2,2,1,1,1,1)", "p": 6, "q": 5, "status": "prop5", "lemF": "F", "kR": "1/12", "kRrow": "E5", "kL": "0", "kLrow": "E1", "census_slope": "1/12", "agree": true, "strictR": true, "strictL": true, "gapR": "1/24", "gapL": "1/24", "N": 15, "nops": 6}
+{"key": "(12;3,2,2,1,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;4,4,3,2,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;5,3,2,2,2,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;5,3,3,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;5,4,1,1,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;6,2,1,1,1,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,5,2,2,2,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;7,3,2,2,2,2,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;7,3,3,2,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;7,4,2,1,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;8,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;9,2,2,2,2,2,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;9,3,2,2,1,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;10,3,3,3,2,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;11,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 6, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(12;3,3,2,2,2,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(12;3,3,3,1,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(12;4,2,2,2,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(12;4,3,1,1,1,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;5,4,2,2,2,2)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;5,4,3,2,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;5,5,1,1,1,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;6,2,2,2,2,2,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;6,3,2,2,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;8,2,2,2,2,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;8,3,2,1,1,1,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;10,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;11,2,2,2,2,1,1,1,1,1,1,1)", "p": 7, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(11;3,2,2,2,2)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(11;3,3,2,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(11;4,2,1,1,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(12;5,3,3,2,1)", "p": 8, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/16", "kRrow": "E2", "kL": "0", "kLrow": "E1", "census_slope": "1/16", "agree": true, "strictR": true, "strictL": true, "gapR": "1/32", "gapL": "1/32", "N": 10, "nops": 4}
+{"key": "(12;5,4,2,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(12;6,2,2,1,1,1,1)", "p": 8, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/16", "kRrow": "E2", "kL": "0", "kLrow": "E1", "census_slope": "1/16", "agree": true, "strictR": true, "strictL": true, "gapR": "1/32", "gapL": "1/32", "N": 12, "nops": 4}
+{"key": "(13;6,5,2,2,2)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(13;7,3,3,2,1,1)", "p": 8, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/16", "kRrow": "E2", "kL": "0", "kLrow": "E7", "census_slope": "1/16", "agree": true, "strictR": true, "strictL": true, "gapR": "1/32", "gapL": "1/32", "N": 11, "nops": 4}
+{"key": "(13;7,4,2,1,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(13;8,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;8,5,2,2,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;9,2,2,2,2,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;9,3,2,1,1,1,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;10,3,2,2,2,2,2)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;10,3,3,2,2,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;12,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(10;5,1,1,1)", "p": 9, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(11;6,3,2)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E9", "kL": "0", "kLrow": "E2", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 9, "nops": 5}
+{"key": "(12;8,2,1,1,1,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E12", "kL": "0", "kLrow": "E1", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 12, "nops": 4}
+{"key": "(13;8,4,4,1)", "p": 9, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(13;8,5,2,2)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E10", "kL": "0", "kLrow": "E3", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 10, "nops": 5}
+{"key": "(13;9,2,2,2,2)", "p": 9, "q": 2, "status": "thmQ", "lemF": "F", "kR": "1/34", "kRrow": "E11", "kL": "0", "kLrow": "E6", "census_slope": "1/34", "agree": true, "strictR": true, "strictL": true, "gapR": "1/612", "gapL": "1/36", "N": 11, "nops": 5}
+{"key": "(13;9,3,2,1,1,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E12", "kL": "0", "kLrow": "E4", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 12, "nops": 5}
+{"key": "(14;10,3,3,2,1,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "F-E3", "kL": "0", "kLrow": "E7", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 12, "nops": 5}
+{"key": "(14;10,4,2,1,1,1,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E13", "kL": "0", "kLrow": "E1", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 13, "nops": 5}
+{"key": "(14;9,5,4,1,1)", "p": 9, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(15;11,3,3,3,2,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E12", "kL": "0", "kLrow": "F-E5", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 12, "nops": 6}
+{"key": "(15;11,4,3,2,1,1,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E13", "kL": "0", "kLrow": "E1", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 13, "nops": 5}
+{"key": "(16;12,4,3,3,2,1,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E13", "kL": "0", "kLrow": "E2", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 13, "nops": 6}
+{"key": "(16;12,4,4,2,1,1,1,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E14", "kL": "0", "kLrow": "E1", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 14, "nops": 5}
+{"key": "(16;13,2,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(17;14,2,2,2,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(9;2,2,1)", "p": 9, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E9", "kL": "0", "kLrow": "E1", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 9, "nops": 4}
+{"key": "(13;3,2,2,2,2,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;3,3,2,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;4,2,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;5,4,2,2,2,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;5,4,3,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,2,2,2,2,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,3,2,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,6,2,2,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,4,2,2,2,2,2)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,4,3,2,2,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,5,2,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;8,2,2,2,2,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;8,3,2,1,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;10,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,3,3,3,2,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,4,2,2,2,2,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,4,3,2,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,5,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,2,2,2,2,2,2,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,3,2,2,2,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,4,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;2,2,2,2,2,2,1,1,1,1)", "p": 7, "q": 6, "status": "prop5", "lemF": "F", "kR": "1/14", "kRrow": "E12", "kL": "0", "kLrow": "E1", "census_slope": "1/14", "agree": true, "strictR": true, "strictL": true, "gapR": "1/28", "gapL": "1/28", "N": 17, "nops": 7}
+{"key": "(14;3,2,2,2,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(14;3,3,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(14;4,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(15;4,4,4,2,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,3,3,2,2,2,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,3,3,3,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,4,2,2,2,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,4,3,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,2,2,2,2,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,3,2,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,5,3,3,2,2,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,5,4,2,2,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,6,2,2,2,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,6,3,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,3,3,3,3,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,4,3,2,2,2,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,4,3,3,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,4,4,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,5,2,2,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,2,2,2,2,2,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,3,2,2,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,2,2,2,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,3,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,4,2,2,2,2,2,2)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,4,3,2,2,2,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,4,3,3,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,4,4,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,5,2,2,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,3,2,2,2,2,2,2,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,3,3,2,2,2,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,3,3,3,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,4,2,2,2,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,3,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 7, "q": 6, "status": "fails63", "lemF": "neg"}
+{"key": "(14;3,3,2,2,2,2,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;3,3,3,2,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;4,2,2,2,2,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;4,3,2,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(14;5,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,4,3,3,2,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,4,4,2,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,5,2,2,2,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,5,3,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,3,2,2,2,2,2)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,3,3,2,2,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,4,2,2,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,2,2,1,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,5,3,3,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,6,2,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,3,3,2,2,2,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,3,3,3,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,4,2,2,2,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,4,3,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,2,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,2,2,2,2,2,2,2,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,3,2,2,2,2,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,3,3,2,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,4,2,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,5,4,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,3,3,3,3,2,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,4,3,3,2,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,2,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,2,2,2,2,2,2,2,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,3,2,2,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;2,2,2,2,2,2,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;3,2,2,2,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;3,3,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;4,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;4,4,3,3,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;4,4,4,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;5,3,3,2,2,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;5,4,2,2,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,2,2,2,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,3,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,5,3,3,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,5,4,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,6,2,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,3,3,3,2,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,4,2,2,2,2)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,4,3,2,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,5,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;8,2,2,2,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;8,3,1,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;10,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,7,2,2,2,1,1)", "p": 9, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E10", "kL": "0", "kLrow": "E2", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 13, "nops": 6}
+{"key": "(16;8,5,3,3,2,1)", "p": 9, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E12", "kL": "0", "kLrow": "E1", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 12, "nops": 5}
+{"key": "(16;8,6,2,2,1,1,1,1)", "p": 9, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E11", "kL": "0", "kLrow": "E1", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 14, "nops": 5}
+{"key": "(16;9,3,3,2,2,2,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,3,3,3,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,4,2,2,2,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,4,3,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,4,3,3,3,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,4,4,2,2,2,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,4,4,3,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,5,2,2,2,2,2)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,6,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,2,2,2,2,2,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,3,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,7,2,2,2,1,1,1)", "p": 9, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/18", "kRrow": "E11", "kL": "0", "kLrow": "E4", "census_slope": "1/18", "agree": true, "strictR": true, "strictL": true, "gapR": "1/36", "gapL": "1/36", "N": 14, "nops": 6}
+{"key": "(18;11,5,5,2,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,3,3,2,2,2,2,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,3,3,3,2,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,4,2,2,2,2,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,4,3,2,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,5,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,3,3,3,3,3,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,2,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(12;3,3,2,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "F-E2", "kL": "0", "kLrow": "E6", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 11, "nops": 4}
+{"key": "(12;4,2,1,1,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E2", "kL": "0", "kLrow": "E7", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 12, "nops": 4}
+{"key": "(13;4,4,4,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E10", "kL": "0", "kLrow": "E1", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 10, "nops": 4}
+{"key": "(13;5,4,2,2)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(13;6,2,2,2,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E4", "kL": "0", "kLrow": "E2", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 11, "nops": 5}
+{"key": "(13;6,3,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,6,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;7,3,3,3)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "F-E5", "kL": "0", "kLrow": "E3", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 10, "nops": 5}
+{"key": "(14;7,4,3,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;8,2,2,1,1,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E3", "kL": "0", "kLrow": "E1", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 13, "nops": 5}
+{"key": "(15;8,4,4,3)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "F-E4", "kL": "0", "kLrow": "E2", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 10, "nops": 5}
+{"key": "(15;8,6,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;9,3,3,2,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "F-E7", "kL": "0", "kLrow": "E2", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 12, "nops": 5}
+{"key": "(15;9,4,2,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;10,3,3,3,3)", "p": 10, "q": 3, "status": "thmQ", "lemF": "F", "kR": "1/38", "kRrow": "E3", "kL": "0", "kLrow": "E5", "census_slope": "1/38", "agree": true, "strictR": true, "strictL": true, "gapR": "1/760", "gapL": "1/40", "N": 11, "nops": 6}
+{"key": "(16;10,4,3,3,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "F-E4", "kL": "0", "kLrow": "E1", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 12, "nops": 5}
+{"key": "(16;10,4,4,1,1,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E8", "kL": "0", "kLrow": "E2", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 13, "nops": 5}
+{"key": "(16;10,5,2,2,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;11,2,2,1,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,6,3,3,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,7,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,7,3,3,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,5,4,2,1,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E4", "kL": "0", "kLrow": "E1", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 13, "nops": 5}
+{"key": "(17;12,2,2,2,2,2,2,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;12,3,2,2,2,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;12,3,3,1,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;12,4,1,1,1,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,5,5,2,2,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E5", "kL": "0", "kLrow": "E3", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 13, "nops": 6}
+{"key": "(18;12,6,4,2,1,1,1,1)", "p": 10, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/20", "kRrow": "E4", "kL": "0", "kLrow": "E1", "census_slope": "1/20", "agree": true, "strictR": true, "strictL": true, "gapR": "1/40", "gapL": "1/40", "N": 14, "nops": 5}
+{"key": "(18;13,3,3,2,2,2,2,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;13,3,3,3,2,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;13,4,2,2,2,2,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;13,4,3,2,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,3,3,3,3,2,2,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;15,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;16,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;16,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 10, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(13;8,4,1)", "p": 11, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(14;10,2,1,1,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E13", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 13, "nops": 5}
+{"key": "(14;9,5,1,1)", "p": 11, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(15;11,2,2,2,2)", "p": 11, "q": 2, "status": "thmQ", "lemF": "F", "kR": "1/42", "kRrow": "F-E6", "kL": "0", "kLrow": "E7", "census_slope": "1/42", "agree": true, "strictR": true, "strictL": true, "gapR": "1/924", "gapL": "1/44", "N": 12, "nops": 6}
+{"key": "(15;11,3,2,1,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E13", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 13, "nops": 5}
+{"key": "(16;12,3,3,2,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E13", "kL": "0", "kLrow": "E3", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 13, "nops": 6}
+{"key": "(16;12,4,2,1,1,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E14", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 14, "nops": 5}
+{"key": "(17;13,3,3,3,2,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "F-E3", "kL": "0", "kLrow": "E4", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 13, "nops": 6}
+{"key": "(17;13,4,2,2,2,2)", "p": 11, "q": 2, "status": "thmQ", "lemF": "F", "kR": "1/42", "kRrow": "E13", "kL": "0", "kLrow": "E2", "census_slope": "1/42", "agree": true, "strictR": true, "strictL": true, "gapR": "1/924", "gapL": "1/44", "N": 13, "nops": 6}
+{"key": "(17;13,4,3,2,1,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E14", "kL": "0", "kLrow": "E2", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 14, "nops": 6}
+{"key": "(18;14,3,3,3,3,2)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E13", "kL": "0", "kLrow": "E5", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 13, "nops": 7}
+{"key": "(18;14,4,3,3,2,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "F-E4", "kL": "0", "kLrow": "E2", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 14, "nops": 6}
+{"key": "(18;14,4,4,2,1,1,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E15", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 15, "nops": 6}
+{"key": "(19;15,4,3,3,3,2,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E14", "kL": "0", "kLrow": "E2", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 14, "nops": 7}
+{"key": "(19;15,4,4,3,2,1,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E15", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 15, "nops": 6}
+{"key": "(19;16,2,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(20;16,4,4,3,3,2,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E15", "kL": "0", "kLrow": "E2", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 15, "nops": 7}
+{"key": "(20;16,4,4,4,2,1,1,1,1)", "p": 11, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E16", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 16, "nops": 6}
+{"key": "(20;17,2,2,2,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(20;17,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(21;18,2,2,2,2,2,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(14;2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;4,3,2,2,2,2,2)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;4,3,3,2,2,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;4,4,2,2,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,2,2,2,2,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,3,2,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;5,5,3,3,2,2)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;5,5,4,2,2,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,4,3,3,2,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,4,4,2,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,5,2,2,2,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,5,3,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,3,2,2,2,2,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,3,3,2,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,4,2,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;7,5,5,2,2,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;7,7,2,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;8,4,4,3,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;8,5,2,2,2,2,2)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;8,5,3,2,2,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;8,6,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,2,2,2,2,2,2,2)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,3,2,2,2,2,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,3,3,2,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,4,2,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;10,4,3,3,2,2,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;10,4,4,2,2,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;10,5,2,2,2,2,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;10,5,3,2,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,2,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,3,2,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,4,4,4,3,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,5,5,2,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,7,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,3,2,2,2,2,2,2,2)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,3,3,2,2,2,2,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,3,3,3,2,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,4,2,2,2,2,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,4,3,2,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,5,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,4,4,3,2,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,5,2,2,2,2,2,2,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,2,2,2,2,2,2,2,2,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,3,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,3,3,2,2,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(12;2,2,1,1,1,1)", "p": 11, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E1", "kL": "0", "kLrow": "E7", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 12, "nops": 4}
+{"key": "(13;4,4,2,1)", "p": 11, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E1", "kL": "0", "kLrow": "E8", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 10, "nops": 4}
+{"key": "(13;5,2,2,2)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(13;5,3,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,5,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;7,3,2,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,6,2,2)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;8,4,3,2)", "p": 11, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E2", "kL": "0", "kLrow": "F-E3", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 10, "nops": 5}
+{"key": "(15;8,5,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;9,2,2,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;10,3,3,2,1,1)", "p": 11, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E1", "kL": "0", "kLrow": "F-E3", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 12, "nops": 5}
+{"key": "(16;10,4,2,1,1,1,1)", "p": 11, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E2", "kL": "0", "kLrow": "E3", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 13, "nops": 5}
+{"key": "(16;9,5,4,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,6,2,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,6,4,2,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,7,2,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,3,3,3,3)", "p": 11, "q": 3, "status": "thmQ", "lemF": "F", "kR": "1/40", "kRrow": "E3", "kL": "0", "kLrow": "E7", "census_slope": "1/40", "agree": true, "strictR": true, "strictL": true, "gapR": "1/440", "gapL": "1/44", "N": 11, "nops": 6}
+{"key": "(17;11,4,3,3,1,1)", "p": 11, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E3", "kL": "0", "kLrow": "E8", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 12, "nops": 5}
+{"key": "(17;11,4,4,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;11,5,2,2,1,1,1)", "p": 11, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E3", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 13, "nops": 5}
+{"key": "(17;12,2,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,7,4,2,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,5,4,2,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;13,2,2,2,2,2,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;13,3,2,2,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,5,5,2,2,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,6,4,2,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,3,2,2,2,2,2,2)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,3,3,2,2,2,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,3,3,3,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,4,2,2,2,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;14,4,3,1,1,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,3,3,3,2,2,2,2)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,3,3,3,3,2,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,4,3,2,2,2,2,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,4,3,3,2,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,4,4,2,1,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,5,3,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;16,4,4,3,2,2,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;17,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;18,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;18,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;2,2,2,2,2,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "prop5", "lemF": "F", "kR": "1/16", "kRrow": "E7", "kL": "0", "kLrow": "E1", "census_slope": "1/16", "agree": true, "strictR": true, "strictL": true, "gapR": "1/32", "gapL": "1/32", "N": 19, "nops": 8}
+{"key": "(16;3,2,2,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(16;3,3,2,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(16;4,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;4,4,4,3,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;5,4,3,2,2,2,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;5,4,3,3,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;5,4,4,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;5,5,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,2,2,2,2,2,2,2,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,3,2,2,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,3,3,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,4,2,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;7,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;6,6,3,3,2,2,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;6,6,4,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,4,4,3,2,2,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,5,3,2,2,2,2,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,5,3,3,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,5,4,2,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,6,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,3,3,2,2,2,2,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,3,3,3,2,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,4,2,2,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,4,3,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,5,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;9,2,2,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,3,2,2,2,2,2,2,2)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,3,3,2,2,2,2,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,3,3,3,2,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,4,2,2,2,2,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,4,3,2,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,5,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,6,4,4,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,7,2,2,2,2,2,2)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,7,3,3,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,4,4,4,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,5,3,3,2,2,2,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,5,3,3,3,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,5,4,3,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,6,2,2,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,6,3,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,7,3,3,2,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,8,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,4,3,3,3,2,2,2)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,4,4,3,2,2,2,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,4,4,3,3,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,4,4,4,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,5,3,3,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,6,2,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,2,2,2,2,2,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,3,2,2,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,3,3,2,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,4,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,3,3,3,3,2,2,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,4,2,2,2,2,2,2,2,2)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,4,3,2,2,2,2,2,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,4,3,3,2,2,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,5,2,2,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;14,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,4,4,4,3,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,2,2,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,3,2,2,2,2,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,3,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,4,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,3,3,3,3,2,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,4,2,2,2,2,2,2,2,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;17,3,3,3,3,3,3,2,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;18,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 8, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(14;2,2,2,2,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(14;3,2,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;4,4,3,2,2)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,3,3,2,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;5,4,2,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(15;6,2,2,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,5,3,3,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,5,4,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;6,6,2,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,3,3,3,2)", "p": 11, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E3", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 11, "nops": 5}
+{"key": "(16;7,4,3,2,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,5,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(16;8,2,2,2,1,1,1,1)", "p": 11, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E2", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 14, "nops": 5}
+{"key": "(16;8,3,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,2,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;7,7,3,2,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;8,4,4,4,1)", "p": 11, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E3", "kL": "0", "kLrow": "E8", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 11, "nops": 5}
+{"key": "(17;8,5,4,2,2)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;8,6,2,2,2,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;8,6,3,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,3,3,3,2,1)", "p": 11, "q": 4, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E3", "kL": "0", "kLrow": "E6", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 12, "nops": 5}
+{"key": "(17;9,4,2,2,2,2)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,4,3,2,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,5,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;10,5,3,3,2,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;10,5,4,2,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;10,6,2,2,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,3,2,2,2,2,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,3,3,2,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(18;11,4,2,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,6,4,2,2,2)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,7,2,2,2,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,7,3,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,3,3,3,3,2,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,4,3,2,2,2,2)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,4,3,3,2,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,4,4,2,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,5,2,2,2,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;12,5,3,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,7,5,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,8,3,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,4,4,3,3,2,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,4,4,4,2,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,5,4,2,2,2,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,5,4,3,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,6,3,2,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,2,2,2,2,2,2,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,3,2,2,2,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,3,3,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,4,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(21;14,5,5,3,2,2,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(21;14,6,5,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,3,3,2,2,2,2,2,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,3,3,3,2,2,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,4,2,2,2,2,2,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,4,3,2,2,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,5,2,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(22;16,3,3,3,3,3,2,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(22;16,4,4,3,2,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(22;16,5,4,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(22;16,6,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(22;17,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(24;19,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 11, "q": 4, "status": "fails63", "lemF": "neg"}
+{"key": "(13;8,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(16;12,2,1,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E14", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 5}
+{"key": "(17;12,5,4)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(17;13,2,2,2,2)", "p": 13, "q": 2, "status": "thmQ", "lemF": "F", "kR": "1/50", "kRrow": "E13", "kL": "0", "kLrow": "E6", "census_slope": "1/50", "agree": true, "strictR": true, "strictL": true, "gapR": "1/1300", "gapL": "1/52", "N": 13, "nops": 6}
+{"key": "(17;13,3,2,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E14", "kL": "0", "kLrow": "E4", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 6}
+{"key": "(18;13,5,5,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(18;14,3,3,2,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E3", "kL": "0", "kLrow": "E7", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 6}
+{"key": "(18;14,4,2,1,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E15", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 6}
+{"key": "(19;15,3,3,3,2,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E14", "kL": "0", "kLrow": "F-E5", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 7}
+{"key": "(19;15,4,2,2,2,2)", "p": 13, "q": 2, "status": "thmQ", "lemF": "F", "kR": "1/50", "kRrow": "F-E2", "kL": "0", "kLrow": "E7", "census_slope": "1/50", "agree": true, "strictR": true, "strictL": true, "gapR": "1/1300", "gapL": "1/52", "N": 14, "nops": 7}
+{"key": "(19;15,4,3,2,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E15", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 6}
+{"key": "(20;16,3,3,3,3,2)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E3", "kL": "0", "kLrow": "E7", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 7}
+{"key": "(20;16,4,3,3,2,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E15", "kL": "0", "kLrow": "E2", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 7}
+{"key": "(20;16,4,4,2,1,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E16", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 16, "nops": 6}
+{"key": "(21;17,4,3,3,3,2,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E7", "kL": "0", "kLrow": "E8", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 7}
+{"key": "(21;17,4,4,2,2,2,2)", "p": 13, "q": 2, "status": "thmQ", "lemF": "F", "kR": "1/50", "kRrow": "E15", "kL": "0", "kLrow": "E8", "census_slope": "1/50", "agree": true, "strictR": true, "strictL": true, "gapR": "1/1300", "gapL": "1/52", "N": 15, "nops": 7}
+{"key": "(21;17,4,4,3,2,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E16", "kL": "0", "kLrow": "E6", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 16, "nops": 7}
+{"key": "(22;18,4,3,3,3,3,2)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E15", "kL": "0", "kLrow": "F-E7", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 8}
+{"key": "(22;18,4,4,3,3,2,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E5", "kL": "0", "kLrow": "E9", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 16, "nops": 7}
+{"key": "(22;18,4,4,4,2,1,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E17", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 17, "nops": 7}
+{"key": "(22;19,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(23;19,4,4,3,3,3,2,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E16", "kL": "0", "kLrow": "F-E7", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 16, "nops": 8}
+{"key": "(23;19,4,4,4,3,2,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E17", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 17, "nops": 7}
+{"key": "(23;20,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(23;20,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(24;20,4,4,4,3,3,2,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E17", "kL": "0", "kLrow": "E2", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 17, "nops": 8}
+{"key": "(24;20,4,4,4,4,2,1,1,1,1)", "p": 13, "q": 2, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E18", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 18, "nops": 7}
+{"key": "(24;21,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(24;21,3,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(25;22,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(25;22,3,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 2, "status": "fails63", "lemF": "neg"}
+{"key": "(17;3,2,2,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;3,3,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;3,3,3,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;4,2,2,2,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(17;4,3,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;5,4,3,3,3,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;5,4,4,2,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;5,4,4,3,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;5,5,2,2,2,2,2,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;5,5,3,2,2,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;6,3,3,2,2,2,2,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;6,3,3,3,2,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;6,4,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;6,4,3,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;6,5,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,2,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,3,2,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;6,6,4,3,2,2,2)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;6,6,4,3,3,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;6,6,5,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,4,4,4,3,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,5,4,3,2,2,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,5,5,2,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,6,2,2,2,2,2,2)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,6,3,2,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,6,3,3,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,6,4,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;7,7,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,3,3,3,3,2,2,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,4,3,2,2,2,2,2)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,4,3,3,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,4,4,2,2,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,5,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,5,3,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,2,2,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,3,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,3,3,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,4,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,3,3,3,3,3,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,4,3,3,2,2,2,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,4,3,3,3,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,4,4,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,4,4,3,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,5,2,2,2,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,5,3,2,2,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,6,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,3,2,2,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;8,8,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;8,8,3,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,5,4,4,2,2,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,5,5,3,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,6,3,3,2,2,2,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,6,3,3,3,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,6,4,2,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,6,4,3,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,7,2,2,2,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,7,3,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;11,5,4,4,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;11,5,5,3,2,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;11,6,3,3,3,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;11,6,4,3,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;11,7,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,3,3,3,2,2,2,2,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,3,3,3,3,2,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,4,2,2,2,2,2,2,2,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,4,3,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,4,3,3,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,4,4,2,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,5,2,2,2,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,5,3,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;13,4,4,3,3,3,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;13,4,4,4,3,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;13,5,3,3,3,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;13,5,4,3,2,2,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;13,6,2,2,2,2,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;13,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,2,2,2,2,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,3,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,3,3,2,2,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,4,2,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;14,5,5,4,3,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;15,3,3,3,3,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;15,4,2,2,2,2,2,2,2,2,2)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;15,4,3,2,2,2,2,2,2,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;15,4,3,3,2,2,2,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;15,4,3,3,3,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;15,5,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;15,6,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;16,4,4,3,3,3,2,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;16,4,4,4,3,2,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;17,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;17,3,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;17,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(24;17,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(25;18,3,2,2,2,2,2,2,2,2,2,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(25;18,4,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(27;21,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 9, "q": 7, "status": "fails63", "lemF": "neg"}
+{"key": "(16;3,3,2,2,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;3,3,3,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;4,2,2,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;4,3,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(16;5,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;5,4,4,2,2,2)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;5,4,4,3,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;5,5,3,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,3,3,3,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,4,2,2,2,2,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,4,3,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;6,5,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;7,2,2,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(17;7,3,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,5,4,3,2,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,5,5,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;7,6,3,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,3,3,3,3,2)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,4,3,3,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,4,4,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,5,2,2,2,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;8,5,3,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;9,2,2,2,2,2,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(18;9,3,2,2,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,3,3,3,3,2,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,4,3,2,2,2,2)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,4,3,3,2,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,4,4,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,5,2,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;10,5,3,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,2,2,2,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;11,3,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,7,4,3,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;8,8,2,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,5,4,4,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,5,5,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,6,3,3,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,6,4,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(19;9,7,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;10,8,2,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E5", "kL": "0", "kLrow": "E1", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 16, "nops": 6}
+{"key": "(20;11,4,4,4,3,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,5,4,3,2,2,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,5,5,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,6,3,2,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,6,3,3,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,6,4,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;11,7,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,3,3,2,2,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,3,3,3,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,4,2,2,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,4,3,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;12,5,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(20;9,9,2,2,2,2,1,1)", "p": 11, "q": 5, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E6", "kL": "0", "kLrow": "E2", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 15, "nops": 7}
+{"key": "(21;11,9,2,2,2,2,1,1,1)", "p": 11, "q": 5, "status": "prop5", "lemF": "F", "kR": "1/22", "kRrow": "E6", "kL": "0", "kLrow": "E4", "census_slope": "1/22", "agree": true, "strictR": true, "strictL": true, "gapR": "1/44", "gapL": "1/44", "N": 16, "nops": 7}
+{"key": "(21;12,7,4,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;12,8,2,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,4,3,3,3,2,2,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,4,4,3,2,2,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,5,3,2,2,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,5,3,3,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,5,4,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;13,6,2,2,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;14,2,2,2,2,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(21;14,3,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;13,7,6,2,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,4,4,4,4,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,5,5,3,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,6,4,3,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;14,7,2,2,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,3,2,2,2,2,2,2,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,3,3,2,2,2,2,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,3,3,3,2,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,4,2,2,2,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,4,3,2,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,3,3,3,3,3,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,4,3,3,2,2,2,2,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,4,3,3,3,2,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,4,4,3,2,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,5,2,2,2,2,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,5,4,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;16,6,2,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(23;17,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(24;17,4,3,3,3,3,3,2,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(24;17,4,4,4,3,2,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(24;18,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(24;18,3,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(25;19,2,2,2,2,2,2,2,2,2,2,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(25;19,3,2,2,2,2,2,2,2,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(25;19,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(28;23,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 11, "q": 5, "status": "fails63", "lemF": "neg"}
+{"key": "(13;2,2,2,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E3", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 11, "nops": 5}
+{"key": "(13;3,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(14;6,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;7,4,2)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(15;8,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;7,7,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E2", "kL": "0", "kLrow": "E5", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 11, "nops": 5}
+{"key": "(16;9,3,3,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(16;9,4,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,4,4,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;10,5,2,2)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E4", "kL": "0", "kLrow": "E2", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 11, "nops": 6}
+{"key": "(17;11,2,2,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(17;9,7,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E2", "kL": "0", "kLrow": "E6", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 12, "nops": 5}
+{"key": "(18;10,8,1,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E2", "kL": "0", "kLrow": "E7", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 13, "nops": 5}
+{"key": "(18;11,6,3,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(18;12,3,3,2,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E3", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 13, "nops": 5}
+{"key": "(18;12,4,2,1,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E3", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 5}
+{"key": "(19;12,7,2,2,2)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E5", "kL": "0", "kLrow": "E3", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 12, "nops": 6}
+{"key": "(19;12,7,3,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,3,3,3,3)", "p": 13, "q": 3, "status": "thmQ", "lemF": "F", "kR": "1/50", "kRrow": "E3", "kL": "0", "kLrow": "E6", "census_slope": "1/50", "agree": true, "strictR": true, "strictL": true, "gapR": "1/1300", "gapL": "1/52", "N": 12, "nops": 6}
+{"key": "(19;13,4,3,3,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E13", "kL": "0", "kLrow": "E3", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 13, "nops": 5}
+{"key": "(19;13,4,4,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(19;13,5,2,2,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E4", "kL": "0", "kLrow": "E5", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 6}
+{"key": "(20;13,6,6,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;13,7,4,3,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,5,3,3,2,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E13", "kL": "0", "kLrow": "E3", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 13, "nops": 6}
+{"key": "(20;14,5,4,2,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;14,6,2,2,1,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E4", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 6}
+{"key": "(20;15,2,2,2,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(20;15,3,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;14,7,6,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,5,4,3,3,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E4", "kL": "0", "kLrow": "E5", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 13, "nops": 6}
+{"key": "(21;15,5,4,4,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E12", "kL": "0", "kLrow": "E3", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 6}
+{"key": "(21;15,5,5,2,2,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;15,6,3,3,2,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E2", "kL": "0", "kLrow": "E3", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 6}
+{"key": "(21;15,6,4,2,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;16,2,2,2,2,2,2,2,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;16,3,2,2,2,2,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;16,3,3,2,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(21;16,4,2,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;15,7,7,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;16,5,5,4,2,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E5", "kL": "0", "kLrow": "E4", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 6}
+{"key": "(22;16,6,4,3,3,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "F-E5", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 6}
+{"key": "(22;16,6,4,4,1,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E2", "kL": "0", "kLrow": "E3", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 6}
+{"key": "(22;16,6,5,2,2,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;17,3,3,2,2,2,2,2,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;17,3,3,3,2,2,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;17,4,2,2,2,2,2,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;17,4,3,2,2,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(22;17,5,2,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(23;17,5,5,5,2,2,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E6", "kL": "0", "kLrow": "F-E5", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 14, "nops": 7}
+{"key": "(23;17,6,5,4,2,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E5", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 6}
+{"key": "(23;18,3,3,3,3,2,2,2,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,3,3,3,3,3,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,4,3,3,2,2,2,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,4,3,3,3,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,4,4,2,2,2,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,4,4,3,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(23;18,5,3,2,2,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;18,6,5,5,2,2,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E6", "kL": "0", "kLrow": "E2", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 15, "nops": 7}
+{"key": "(24;18,6,6,4,2,1,1,1,1)", "p": 13, "q": 3, "status": "prop5", "lemF": "F", "kR": "1/26", "kRrow": "E5", "kL": "0", "kLrow": "E1", "census_slope": "1/26", "agree": true, "strictR": true, "strictL": true, "gapR": "1/52", "gapL": "1/52", "N": 16, "nops": 6}
+{"key": "(24;19,3,3,3,3,3,3,2,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;19,4,3,3,3,3,2,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;19,4,4,3,2,2,2,2,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;19,4,4,3,3,2,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;19,4,4,4,2,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;19,5,4,2,2,2,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;19,5,4,3,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(24;20,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(25;20,4,4,4,3,2,2,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(25;21,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(25;21,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}
+{"key": "(26;22,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1)", "p": 13, "q": 3, "status": "fails63", "lemF": "neg"}

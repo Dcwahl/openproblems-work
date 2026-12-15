@@ -8,6 +8,7 @@
 - Theorem 4 depends on two unpublished proofs, each refereed only by Claude instances: PROOF.md (Conjecture 6.16 for non-integer r) and PROOF_integer.md (Theorem 3).
 - Every other input is published: CGHMP (arXiv:2004.13062) Theorem 1.13, Proposition 2.8 and the sequence-subtraction formula (2.7).
 - §3d (Theorem G and (6,8)), §3e (Theorem Q and the per ≤ 26 census) and §3f (Theorem 6: every q = 1 domain) were added on 2026-12-14. Each was found by a Claude (Opus) agent and refereed by a separate Opus instance. All three verdicts were MINOR, and all fixes are applied (`review/opus-theoremG.md`, `review/opus-theoremQ.md`, `review/opus-theoremW.md`).
+- §3g (the fibre frame: Lemma F, Theorem F, Proposition FAM, Theorem 7 for per ≤ 42, Conjecture T) was added on 2026-12-14 (night). Found by a Claude (Opus) agent, refereed by a separate Opus instance with independent code, verdict MINOR on every part, fixes applied (`review/opus-fibre.md`).
 
 ## 1. The reduction, for every rational convex toric domain
 
@@ -664,7 +665,7 @@ So for W(p,j), cap(0) = 1, c_1 = 2 and c_{3p+1} = 4p, since H_p(2) = 2, H_p(4p�
 - its moment polygon is a scaling of a reflexive polygon; or
 - it is in the residual family with non-integer a0 = p/q (q ≥ 2).
 
-By §3e, no monotone class of the second kind with per ≤ 26 has a staircase.
+By §3e, no monotone class of the second kind with per ≤ 26 has a staircase. §3g extends this to per ≤ 42 and to the infinite family (p+2q; p, q⁴), and reduces the rest to Conjecture T (a statement about lattice polygons).
 
 **Status.**
 - Found by a Claude (Opus) agent (review/theoremW-agent.md).
@@ -687,6 +688,114 @@ Scripts are in scripts/experiments/qone/, with logs in results/qone/:
 - lt_check.py: (R) and (Lt).
 - hyper_extra.py: width-2 weight expansions.
 - refW/: the referee's independent code, namely thmW.py, cb.py, width2.py, strip_enum.py, exc.py and diag.py.
+
+## 3g. The fibre frame: q ≥ 2 reduced to a finite check, the family (p+2q; p, q⁴), and every class with per ≤ 42
+
+*Added 2026-12-14 (night). Found by a Claude (Opus) agent (review/fibreF-agent.md, review/fibreT-agent.md). Refereed by a separate Opus instance, verdict MINOR on every part, all fixes applied below (review/opus-fibre.md). Not checked by a person.*
+
+**Setting.** X is a residual class: a0 = p/q, per = 2(p+q), vol = 4pq, weights A = (b; b_1, …, b_n). Let w(a0) be the weight expansion of a0 and
+
+W := (b; b_1, …, b_n, 2q·w(a0)) ∈ Z^{1+N}.
+
+This is the ball-packing vector for "E(2q,2p) and the balls B(b_i) inside B(b)". A vector (d; m) means the class dL − Σ m_iE_i in a blow-up of CP², with the pairing dd′ − Σ m_im′_i and c_1 = 3d − Σ m_i. Then W is integral (2q·w(p/q) is), W² = (b² − Σb_i²) − 4q²|w(a0)|² = vol − 4q²·a0 = 0, and c_1(W) = per − 2q·Σw(a0) = 2(p + q) − 2q(a0 + 1 − 1/q) = 2. Put F := (1; 1, 0, …, 0) = L − E_1, the fibre class of a ruling. C̄ is the closure of the symplectic cone: {v : v² ≥ 0, v_0 ≥ 0, v·E ≥ 0 for every exceptional class E}.
+
+**Literature used** (all checked against the papers by the agent and again by the referee).
+- [CG1] (JDG 112 (2019)): Thm 1.2 (sharpness of ECH capacities, interior to interior), Thm 2.1 (concave into convex ⟺ an open ball packing of B(b)), Thm A.1 (= CGHMP (2.7)), Cor. A.3, Thm A.5 (= Choi–CG–Frenkel–Hutchings–Ramos, Thm 1.4).
+- Karshon–Kessler (arXiv:1407.5312): Def 1.2 (reduced vectors), Thm 1.9, Lemmas 2.12, 2.15, 2.16 (Cremona moves are induced by diffeomorphisms, so they preserve exceptional classes and blow-up forms), 2.17 (the reduction algorithm), Lemma 3.10, and §6 facts (1)–(2), which they attribute to Li–Li (Asian J. Math. 6 (2002)) and Li–Liu (JDG 58 (2001)). These assume the standard canonical class, which holds throughout here (their Remark 6.1).
+- McDuff–Schlenk (Annals 175 (2012)), Thm 1.2.2: a closed E(1,a) embeds in int B(μ) iff μL − Σw_iE_i lies in the open cone.
+- CGHMP Prop 2.1(4) and Thm 1.13, for the last step, exactly as in Theorem P(iii).
+
+**Lemma F (the fibre criterion).** For a residual class the following are equivalent:
+- (a) (6.3), i.e. int E(2q,2p) ↪ int X;
+- (b) W ∈ C̄;
+- (c) the Cremona reduction algorithm applied to W ends at F.
+
+Moreover, (6.3) fails iff the algorithm meets a negative entry.
+
+*Proof.*
+- (a)⇒(b): [CG1] Thm 1.2 and Thm 2.1 give an open ball packing. Blow up slightly shrunk closed balls (a line survives, so this is a blow-up form), apply Karshon–Kessler Lemma 2.12(c) to get v·E > 0 for the shrunk vector v, and let the shrinking tend to 0.
+- (b)⇒(c): C̄ is Cremona-invariant. Along the algorithm d = v·L ≥ 0 and each entry v_i = v·E_i ≥ 0, and each move lowers the integer d, so it stops at a reduced non-negative integral vector with v² = 0 and c_1 = 2. Suppose m_3 > 0 and put s = m_1 + m_2. Then Σ_{i≥3} m_i² ≤ m_3(3d − 2 − s) and d(d − 3m_3) ≥ (s + m_3)(s − 2m_3), which give m_1m_2 + m_3 ≤ m_3² ≤ m_1m_2, a contradiction. So m_3 = 0. Then d ≥ m_1 + m_2 and d² = m_1² + m_2² force m_2 = 0 and d = m_1, and c_1 = 2 gives d = 1: the endpoint is F.
+- (c)⇒(b): F is nef (Karshon–Kessler Lemma 2.15) with F² = 0, so F ∈ C̄, and C̄ is Cremona-invariant.
+- (b)⇒(a): for each n, v_n = (W_0(1 + 1/n); W_1, …) lies in the open cone, so by Karshon–Kessler §6 (1) and blowing down the balls pack. ECH monotonicity and n → ∞ give c_k(⊔ balls) ≤ c_k(B(b)) in the limit form needed; then [CG1] Thm A.5, Cor. A.3/Thm A.1 and Thm 1.2 give (6.3).
+- Negative entries: if no negative entry ever appears, the algorithm stops at a reduced non-negative vector with v² = 0 and c_1 = 2, which lies in C̄ (see step 4 of Theorem F(iii) below), so (6.3) holds. If d would become negative, c_1-invariance forces a negative entry first. If a negative entry appears, then v·E_i < 0 for the transformed vector, so W ∉ C̄. ∎
+
+**Lemma H (the tail).** Let a0 = [k_0; k_1, …, k_m] with m ≥ 1, and r_{j+1} = r_{j−1} − k_jr_j. Write z = a0 ± s with s > 0 small.
+1. r_{m+1}(z) = ±(qz − p) up to sign, so |r_{m+1}| = qs.
+2. w(z) = head(z) ⧺ WE(R, qs), where head(z) has the length of w(a0) and is exactly affine in s on each side, and R = 1/q + O(s).
+3. |head(z)|² = z − s + O(s²), hence ⟨head(z), w(a0)⟩ = a0 on the right and z on the left.
+
+So, after a Cremona transformation Φ with Φ(W) = F = L − E_{i1} (extended by the identity on the tail coordinates), the head of V(z, λ) = (λb; λb_i, w(z)) with λ = 1/2q + μ becomes
+
+U = F/2q + μ·PA + s·PB±, with PA = Φ(A) and PB± integral, and U·F = V·W = 4pqμ (right side), 4pqμ + 2qs (left side).
+
+**Lemma O.** If E² = −1, c_1(E) = 1 and E·F = 0, then E = E_i or F − E_i with i ≠ i1. (A lattice computation.) So the exceptional classes that are tight at (a0, 1/2q) are the 2(N − 1) classes Φ⁻¹(E_i), Φ⁻¹(F − E_i) and the tail class.
+
+**Theorem F.** For 0 < s small, each of the following rows gives an exceptional class E with E·V = c_μ·μ + c_s·s exactly (φ_s = 0 on the right, 2q on the left):
+
+| Row | (c_μ, c_s) |
+|---|---|
+| E_i, i ≠ i1 (head) | (PA_i, PB_i) |
+| F − E_i, i ≠ i1 (head) | (4pq − PA_i, φ_s − PB_i) |
+| F − E_tail | (4pq, φ_s − q) |
+
+Let κ± := max(−c_s/c_μ) over the rows with c_μ > 0 on the given side. Then:
+- (i) c_X(a0 ± s) ≥ 1/2q + κ±·s.
+- (ii) κ+ ∈ [1/4p, 1/2p] and κ− ∈ [−1/4p, 0].
+- (iii) If κ+ > 1/4p, then c_X(a0 + s) = 1/2q + κ+·s for all small s > 0. If κ− > −1/4p, then c_X(a0 − s) = 1/2q + κ−·s for all small s > 0.
+- (iv) If both inequalities in (iii) hold, X has no infinite staircase.
+
+So for each class, (6.3) and (iv) are decided by an exact finite computation without capacities: reduce W, then evaluate the 2N − 1 integer linear forms of the table. The method decides nothing when κ+ = 1/4p or κ− = −1/4p (the volume tangent); this is the δ = 0 case of Theorem Q.
+
+*Proof.*
+- (i) Each row is the image under Φ⁻¹ of an exceptional class, hence exceptional (Karshon–Kessler Lemma 2.16). c_μ = E·A ≥ 0 because A ∈ C̄ (Traynor's trick and Lemma F's argument). A row with c_μ = 0 has c_s ≥ 0, since otherwise no λ would work. So each row with c_μ > 0 gives λ ≥ 1/2q + (−c_s/c_μ)s.
+- (ii) The tail row gives ±1/4p; the bounds 1/2p and 0 come from scaling (c_X(z)/z non-increasing) and monotonicity, with c_X(a0) = 1/2q.
+- (iii), right side; first for rational z (then by continuity of c_X). Take μ = κs with κ = κ+, and write U = (β + φ; β, x_i) with φ = 4pqκs and β = 1/2q + O(s).
+  1. Every row inequality holds, so x_i ∈ [0, φ] for the head entries; the first tail entry is qs ∈ [φ/2, φ].
+  2. Enlarge the tail to n copies of qs (n = n_t + 1 or n_t + 2, chosen for parity). This only makes packing harder: the tail balls WE(qs, r′) pack into E(r′, qs) ⊂ B(qs) ([CG1] Thm A.5 and Traynor).
+  3. The reflection in L − E_{i1} − E_a − E_b acts by (a, b) ↦ (φ − b, φ − a), β ↦ β + φ − a − b, and fixes φ. Pair up the entries larger than φ/2 and flip each pair. If their number is odd (this happens exactly when κ+ = 1/2p, where every tail entry equals φ/2, i.e. in every class settled by Proposition 5(b)), pair the last one, a, with a tail entry φ/2: (a, φ/2) ↦ (φ/2, φ − a). Afterwards every entry is ≤ φ/2 and β_f ≥ (4pκ − 1)/2q − O(s) > φ/2.
+  4. The final vector is reduced and non-negative, with square s(4pκ − 1) + O(s²) > 0. A reduced non-negative vector v with v² ≥ 0 lies in C̄: write v = Σ_k (m_k − m_{k+1})G_k + (d − m_1 − m_2 − m_3)L with G_1 = L − E_1, G_2 = 2L − E_1 − E_2 and G_k = 3L − E_1 − … − E_k for k ≥ 3. For k ≥ 3, G_k·E ≥ 3d_E − Σa_i = 1 for every exceptional E other than the E_i; G_1, G_2 and L are nef (L − E_i is nef; Karshon–Kessler Lemma 3.10).
+  5. By Lemma F's (b)⇒(a) argument applied to E(1, z), c_X(a0 + s) ≤ 1/2q + κs; with (i) this is equality.
+  Left side: the same, with φ = 2qs(1 + 2pκ), β_f ≥ (1 + 4pκ)/2q − O(s) and U² = s(1 + 4pκ) + O(s²).
+- (iv) c_X is affine on a left and on a right neighbourhood of a0. Conclude as in Theorem P(iii): by packing stability (CGHMP Prop 2.1(4)) an infinite staircase has a limit point of singular points, and by the proof of CGHMP Thm 1.13 that limit point is a0. ∎
+
+The rows realise the geometry of Theorem H through a Cremona frame: the F-frame target is a ruled surface with base of area ≈ 1/2q and fibres of area O(s), and the tail of w(z) is a thin ribbon E(qs, ≈ 2·base), a 2-section, which the flips fold.
+
+**Proposition FAM.** For all coprime p > 3q with q ≥ 2, the class (p+2q; p, q⁴) has no infinite staircase. It is realised by Ω = (0,0), (0,2q), (p−3q, 2q), (p+q, q), (p+q, 0). Write M = ⌊p/q⌋ and r = p − qM. Then:
+- c_X ≡ 1/2q on [1, a0];
+- c_X(z) ≥ (M + z)/(2(qM + p)) on [M, M + 1], and c_X is affine on a right neighbourhood of a0.
+
+*Proof.*
+1. W ~ F. In W = (p+2q; p, q⁴, (2q)^M, 2·WE(q, r)), d minus the p-entry is 2q. Flip pairs of 2q-entries, (2q, 2q) ↦ (0, 0), and if M is odd also (2q, q) ↦ (q, 0). This gives W0(q, r) = (r + 2q; r, q⁴, 2·WE(q, r)) for either parity. The reflection on three q-entries gives (q + 2r; q, r⁴, 2·WE(q, r)) = W(q, r). Following the Euclidean algorithm, W ~ … ~ (2; 0, 1⁴) ~ F.
+2. E_R := (M+2; M, 1⁴ | 2^M, 1) is exceptional: the reflection in L − E_{(M-entry)} − two 2-entries sends (M+2; M, 1⁴, 2^M, 1) to (M; M−2, 1⁴, 2^{M−2}, 1), and the base cases (2; 1⁵) and (3; 2, 1⁶) ~ (2; 1⁵) are exceptional. E_R·W = 2p − 2qM − 2r = 0, and for z ∈ [M, M+1], E_R·V = 2(qM + p)λ − (M + z). So κ+ ≥ 1/(2(qM + p)) > 1/4p, because qM < p.
+3. E_L := L − E_{b_1} − E_{w_1} has E_L·W = 0 and E_L·V = 2qλ − 1, so c_X ≥ 1/2q on [1, a0], and c_X ≤ c_X(a0) = 1/2q there. So κ− = 0.
+4. Theorem F (iii)–(iv). ∎
+
+For q = 2 this proves the conjecture of §3e for the family (p+4; p, 2⁴), p odd ≥ 7; 7 of the 10 Theorem Q classes with per ≤ 32 are members. That c_X = (M + z)/(2(qM + p)) exactly just right of a0 is checked for 901 members (2 ≤ q ≤ 12, p ≤ 160) and, by the referee, 129 more (13 ≤ q ≤ 61); it is not proved in general (it is not needed).
+
+**Theorem 7 (computer-assisted).** No primitive monotone residual class with per ≤ 42 has an infinite staircase.
+- per ≤ 32: the capacity census (§3e and its extension, results/residual/census32.jsonl: 520 more classes with per 28–32, 460 failing (6.3), 55 settled by Proposition 5, 5 by Theorem Q, none open). Lemma F agrees with the capacity test on all 817 classes with q ≥ 2: 690 meet a negative entry, 127 end at F. Theorem F gives κ− = 0 and κ+ = the census line slope on all 127, with min(κ+ − 1/4p) = 1/1300.
+- per 34–42: capacity-free, by Lemma F and Theorem F. Of 5119 classes with q ≥ 2, 255 reduce to F, and all 255 have κ+ > 1/4p and κ− = 0 (min(κ+ − 1/4p) = 1/2812). The 4864 others fail (6.3).
+- q = 1 is Theorem 6.
+
+**Conjecture T.** For every residual class satisfying (6.3), κ+ > 1/4p and κ− > −1/4p (in fact κ− = 0). With Theorems F, 6 and 4 this would complete Conjecture 1.23 for rational convex toric domains (subject, as before, to PROOF.md and PROOF_integer.md).
+
+**What is known about Conjecture T.**
+- (A) With Y := PA + 4p·PB+, κ+ > 1/4p iff some head coordinate has Y_i ∉ [0, 4pq]; with Z := PA − 4p·PB−, κ− > −1/4p iff some Z_i ∉ [−4pq, 0]. Also Z = Y − 4pq·Φ(E_last), where E_last is the last weight class of a0 and Φ(E_last) is an exceptional 2-section.
+- (B) Σ_{i≠i1} Y_i(4pq − Y_i) = 4pq(4pq + 2p − 2q + 1) and Σ_{i≠i1} (−Z_i)(4pq + Z_i) = 4pq(4pq − 2p + 2q + 1) (from the invariants Y², c_1(Y)).
+- (C) Second-order flips: in the bad case κ+ = 1/4p, c_X(a0 + s) ≤ 1/2q + s/4p + νs² for an explicit ν, and likewise on the left.
+- (D) **Proposition T-L.** Let U^±(t) = #{(m, n) ∈ Z²_{≥0} : 2qm + 2pn = t, and pn > qm (+) or pn < qm (−)} and H_T^±(t) = ehr0(t) − U^±(t), the right and left limits of the counting function of the volume-tangent line. If cap_X(t) > H_T^+(t) for some t, then κ+ > 1/4p; if cap_X(t) > H_T^−(t) for some t, then κ− > −1/4p. (The limit argument of Lemma Q1, then (C).) So Proposition 5(b) (any n) gives T on the right, Proposition 5(a) (any m) gives T on the left, and lattice width 2q gives T on the left: c_1(X) ≤ 2q (a two-point lattice segment in the lattice-path formula has Ω-length equal to the width of Ω in its direction), so cap_X(2q) ≥ 2 > 1 = H_T^−(2q).
+
+So Conjecture T is now a statement about lattice polygons alone: for each residual Ω satisfying (6.3), find lattice polygons Λ± with #(Λ± ∩ Z²) > H_T^±(ℓ_Ω(Λ±)). Such witnesses were found on both sides for all 127 classes with per ≤ 32 (CHECKED; they are not of a single shape).
+
+**Scripts** (scripts/experiments/residual/fibre/; logs in results/residual/fibre/ and results/residual/census32.*):
+- frame.py: library (tracked Cremona reduction, Lemma H, the rows, κ±).
+- fibre.py: Lemma F against the capacity census (817 classes). run_frame.py: κ± against the census lines (run_frame.log).
+- flipcheck.py: the Theorem F(iii) certificate, exactly, at s = 1/7003, 1/70003, 1/700003 on both sides, plus the repo's Cremona packing test at and just below the predicted λ.
+- family.py, family_W0.py, family_rec.py: Proposition FAM (W ~ F, E_R, κ±) over ranges of (p, q); famq.py: (L) for the family's lines.
+- tdata.py: (A), (B) and Z = Y − 4pq·Φ(E_last). tlattice.py: lattice witnesses for Proposition T-L (tlattice.log).
+- tcheck.py: the capacity-free check of Theorem 7 for per 34–42 (results t34.jsonl, t36_42.jsonl, t36_42.log). Its inputs classes34–42.json (18 MB) are not in the repo; regenerate them with classes_ext.py (per 42 peaks at about 3 GB).
+- census_ext.py, classes_ext.py: the per 28–32 census (classes32.json is in scripts/experiments/residual/).
+- ref/: the referee's independent code (shares no code with the above): refcore.py, kappa.py, run_kappa.py (κ± on the 127 classes), run_ech.py (κ± against the ECH lower bound max_k N_k(z)/c_k(X) from exact capacities, and the packing test, at s = 1/1009, 1/10007, 1/100003: 180/180 and 120/120), run_fam.py, run_fam_ech.py (Proposition FAM for 129 members with 13 ≤ q ≤ 61), run_BD.py ((A), (B)), run_ext.py, run_lemF_ext.py (per 34–42; random classes against exact capacities), run_G.py. Outputs in results/residual/fibre/ref/.
 
 ## 4. Checks
 

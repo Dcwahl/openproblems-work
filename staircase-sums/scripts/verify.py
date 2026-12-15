@@ -255,4 +255,24 @@ print('   controls: the test fails for two one-sided contrast sums and passes fo
 out = _run(['check_table.py', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'results', 'table_q12_r10_all.jsonl')])
 assert 'rows 349 mismatches 0' in out
 print('   all 349 table rows: 2q cells, n0 = 0, period = Rauzy period of delta, Perron root = 1/eps0 (selfsimilarity.md, Thms 2.2, 4.1)')
+print('14. the fibre frame: Lemma F, Theorem F, Proposition FAM, Conjecture T (A)-(B) (PROOF_rational.md 3g)')
+FB = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'experiments', 'residual', 'fibre')
+def _runf(args):
+    with tempfile.TemporaryDirectory() as td:
+        return subprocess.run([sys.executable, _os.path.join(FB, args[0])] + args[1:], cwd=td, capture_output=True, text=True, check=True).stdout
+out = _runf(['fibre.py'])
+assert "Counter({(False, False, 'neg'): 690, (True, True, 'fibre'): 127})" in out, out[-300:]
+print('   Lemma F: (6.3) <=> W Cremona-reduces to F, on all 817 census classes with q >= 2 and per <= 32 (690 negative entry, 127 fibre)')
+out = _runf(['run_frame.py'])
+assert "Counter({('prop5', 'L<=0', 'R='): 117, ('thmQ', 'L<=0', 'R='): 10})" in out and 'BAD' not in out, out[-300:]
+print('   Theorem F: kappa+ = census line slope, kappa- = 0, on all 127 classes with (6.3)')
+out = _runf(['ref/run_kappa.py'])
+assert "(True, 'neg'): 690" in out and "(False, 'F'): 127" in out and "('agree', True): 127" in out and "('strict both', True): 127" in out, out[-300:]
+print("   the referee's independent code agrees: Lemma F, kappa+ > 1/4p and kappa- > -1/4p strictly, on all 127")
+out = _runf(['tdata.py'])
+assert 'identities OK' in out
+print('   Conjecture T (A) Y-box <=> kappa+, (B) both identities, Z = Y - 4pq G, on all 127')
+out = _runf(['family.py', '5', '60'])
+assert 'family members checked 121 bad 0' in out and 'BAD' not in out, out[-200:]
+print('   Proposition FAM: W ~ F, kappa+ = 1/(2(qM+p)) > 1/4p with binding class E_R, kappa- = 0, for all 121 members with q <= 5, p <= 60')
 print('ok: all checks passed')
