@@ -1,0 +1,8 @@
+[1] Lemma 1 verified on 1778 coprime pairs (2 <= q <= 45, q < p <= 90): OK
+[2] All 127 residual fibre classes with per <= 32 (tlattice.log): OK
+[3] All 195 residual fibre classes with per 36..42 (t36_42.jsonl): OK
+[4] All 96 exhaustive abstract reduced A in C-bar with W ~ F, p+q <= 15: OK
+[5] All 21 stress cases (Hirzebruch m=6, F_0, Fibonacci FAM up to 610/377 m=12): OK
+[6] All 1939 random reverse-Cremona abstract classes W ~ F: OK
+ALL CHECKS PASSED.
+exit 0

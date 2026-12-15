@@ -281,4 +281,12 @@ print('   Conjecture T (A) Y-box <=> kappa+, (B) both identities, Z = Y - 4pq G,
 out = _runf(['family.py', '5', '60'])
 assert 'family members checked 121 bad 0' in out and 'BAD' not in out, out[-200:]
 print('   Proposition FAM: W ~ F, kappa+ = 1/(2(qM+p)) > 1/4p with binding class E_R, kappa- = 0, for all 121 members with q <= 5, p <= 60')
+print('15. Theorem T: Conjecture T, hence no residual class with q >= 2 has a staircase (PROOF_rational.md 3h, PROOF_T.md)')
+out = _runf(['conjT/verify_T.py'])
+assert 'ALL CHECKS PASSED.' in out, out[-400:]
+print("   Gemini's checker: Lemma 1 on 1778 pairs (p, q); Lemmas 2-5, D, D_L and Theorem T on 322 residual and 2056 abstract classes")
+out = _runf(['conjT/refcheck.py', 'out.jsonl', _os.path.join(FB, '..', 'classes26.json'), _os.path.join(FB, '..', 'classes32.json')])
+_nf = sum(int(l.split()[-1]) for l in out.split('\n') if l.startswith('(') and ', True)' in l)
+assert _nf == 127 and 'min_gapR 1/1300' in out, out[-400:]
+print("   the referee's checker (own Cremona reduction): D, D_L, every identity and kappa_+ > 1/4p, kappa_- = 0 on all 127 classes with (6.3), per <= 32")
 print('ok: all checks passed')

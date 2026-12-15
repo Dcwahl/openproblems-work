@@ -87,4 +87,7 @@
    the referee's independent code agrees: Lemma F, kappa+ > 1/4p and kappa- > -1/4p strictly, on all 127
    Conjecture T (A) Y-box <=> kappa+, (B) both identities, Z = Y - 4pq G, on all 127
    Proposition FAM: W ~ F, kappa+ = 1/(2(qM+p)) > 1/4p with binding class E_R, kappa- = 0, for all 121 members with q <= 5, p <= 60
+15. Theorem T: Conjecture T, hence no residual class with q >= 2 has a staircase (PROOF_rational.md 3h, PROOF_T.md)
+   Gemini's checker: Lemma 1 on 1778 pairs (p, q); Lemmas 2-5, D, D_L and Theorem T on 322 residual and 2056 abstract classes
+   the referee's checker (own Cremona reduction): D, D_L, every identity and kappa_+ > 1/4p, kappa_- = 0 on all 127 classes with (6.3), per <= 32
 ok: all checks passed

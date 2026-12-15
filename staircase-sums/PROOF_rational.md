@@ -9,6 +9,7 @@
 - Every other input is published: CGHMP (arXiv:2004.13062) Theorem 1.13, Proposition 2.8 and the sequence-subtraction formula (2.7).
 - §3d (Theorem G and (6,8)), §3e (Theorem Q and the per ≤ 26 census) and §3f (Theorem 6: every q = 1 domain) were added on 2026-12-14. Each was found by a Claude (Opus) agent and refereed by a separate Opus instance. All three verdicts were MINOR, and all fixes are applied (`review/opus-theoremG.md`, `review/opus-theoremQ.md`, `review/opus-theoremW.md`).
 - §3g (the fibre frame: Lemma F, Theorem F, Proposition FAM, Theorem 7 for per ≤ 42, Conjecture T) was added on 2026-12-14 (night). Found by a Claude (Opus) agent, refereed by a separate Opus instance with independent code, verdict MINOR on every part, fixes applied (`review/opus-fibre.md`).
+- **§3h (2026-12-15): Theorem T proves Conjecture T, hence Theorem 8: no residual class with q ≥ 2 has a staircase. With Theorems 4 and 6, every rational convex toric domain with an infinite staircase has a moment polygon that is a scaling of a reflexive polygon (CGHMP Conjecture 1.23), assuming PROOF.md and PROOF_integer.md.** The proof was written by Gemini (PROOF_T.md), checked by hand on its critical path by the main session, and refereed by a separate Opus instance with independent code (MINOR, fixes applied; `review/opus-T.md`).
 
 ## 1. The reduction, for every rational convex toric domain
 
@@ -665,7 +666,7 @@ So for W(p,j), cap(0) = 1, c_1 = 2 and c_{3p+1} = 4p, since H_p(2) = 2, H_p(4p�
 - its moment polygon is a scaling of a reflexive polygon; or
 - it is in the residual family with non-integer a0 = p/q (q ≥ 2).
 
-By §3e, no monotone class of the second kind with per ≤ 26 has a staircase. §3g extends this to per ≤ 42 and to the infinite family (p+2q; p, q⁴), and reduces the rest to Conjecture T (a statement about lattice polygons).
+By §3e, no monotone class of the second kind with per ≤ 26 has a staircase. §3g extends this to per ≤ 42 and to the infinite family (p+2q; p, q⁴), and reduces the rest to Conjecture T. **§3h proves Conjecture T, so the second kind never has a staircase either (Theorem 8).**
 
 **Status.**
 - Found by a Claude (Opus) agent (review/theoremW-agent.md).
@@ -777,7 +778,7 @@ For q = 2 this proves the conjecture of §3e for the family (p+4; p, 2⁴), p od
 - per 34–42: capacity-free, by Lemma F and Theorem F. Of 5119 classes with q ≥ 2, 255 reduce to F, and all 255 have κ+ > 1/4p and κ− = 0 (min(κ+ − 1/4p) = 1/2812). The 4864 others fail (6.3).
 - q = 1 is Theorem 6.
 
-**Conjecture T.** For every residual class satisfying (6.3), κ+ > 1/4p and κ− > −1/4p (in fact κ− = 0). With Theorems F, 6 and 4 this would complete Conjecture 1.23 for rational convex toric domains (subject, as before, to PROOF.md and PROOF_integer.md).
+**Conjecture T.** For every residual class satisfying (6.3), κ+ > 1/4p and κ− > −1/4p (in fact κ− = 0). *(Proved in §3h, Theorem T.)* With Theorems F, 6 and 4 this would complete Conjecture 1.23 for rational convex toric domains (subject, as before, to PROOF.md and PROOF_integer.md).
 
 **What is known about Conjecture T.**
 - (A) With Y := PA + 4p·PB+, κ+ > 1/4p iff some head coordinate has Y_i ∉ [0, 4pq]; with Z := PA − 4p·PB−, κ− > −1/4p iff some Z_i ∉ [−4pq, 0]. Also Z = Y − 4pq·Φ(E_last), where E_last is the last weight class of a0 and Φ(E_last) is an exceptional 2-section.
@@ -796,6 +797,65 @@ So Conjecture T is now a statement about lattice polygons alone: for each residu
 - tcheck.py: the capacity-free check of Theorem 7 for per 34–42 (results t34.jsonl, t36_42.jsonl, t36_42.log). Its inputs classes34–42.json (18 MB) are not in the repo; regenerate them with classes_ext.py (per 42 peaks at about 3 GB).
 - census_ext.py, classes_ext.py: the per 28–32 census (classes32.json is in scripts/experiments/residual/).
 - ref/: the referee's independent code (shares no code with the above): refcore.py, kappa.py, run_kappa.py (κ± on the 127 classes), run_ech.py (κ± against the ECH lower bound max_k N_k(z)/c_k(X) from exact capacities, and the packing test, at s = 1/1009, 1/10007, 1/100003: 180/180 and 120/120), run_fam.py, run_fam_ech.py (Proposition FAM for 129 members with 13 ≤ q ≤ 61), run_BD.py ((A), (B)), run_ext.py, run_lemF_ext.py (per 34–42; random classes against exact capacities), run_G.py. Outputs in results/residual/fibre/ref/.
+
+## 3h. Theorem T: Conjecture T holds, so no residual class with q ≥ 2 has a staircase
+
+*Added 2026-12-15. The proof was written by Gemini (gemini-4-neon-xhigh); its note is PROOF_T.md. The main session checked the critical path below by hand. Refereed by a separate Claude (Opus) instance with independent code: overall MINOR, critical path correct, fixes applied here (review/opus-T.md). Not checked by a person.*
+
+Notation as in §3g. a0 = p/q = [k_0; k_1, …, k_m] with m ≥ 1 and k_m ≥ 2. The weight expansion w(a0) has blocks 0, …, m of lengths k_0, …, k_m. Block r consists of k_r copies of t_r/q, where t_{−1} = p, t_0 = q, t_{r+1} = t_{r−1} − k_rt_r (so t_m = 1, t_{m+1} = 0). Let P_r/Q_r be the convergents (Q_{−1} = 0, Q_0 = 1). The classes are A = bL − Σ b_iE_i and W = A − Σ_j 2q·w_{0,j}·E_{n+j}, and Φ is a Cremona transformation with Φ(W) = F = L − E_{i1}. Indices i range over I = {1, …, N} ∖ {i1}, and v_i = v·E_i.
+
+**Lemma T1 (head derivatives).** Write head(a0 ± s) = w(a0) + s·B_± (Lemma H). For j in block r,
+
+B_{+,j} = (−1)^{r−1}Q_{r−1} − [m odd, j last]·q,  B_{−,j} = −(−1)^{r−1}Q_{r−1} − [m even, j last]·q.
+
+*Proof.* The Euclidean remainders of z are r_r(z) = (−1)^{r−1}(Q_{r−1}z − P_{r−1}), with r_r(a0) = t_r/q. For small s the first m quotients do not change, and r_{m+1}(a0 + σs) = (−1)^mσqs. If (−1)^mσ = 1, block m keeps k_m entries and the tail starts with qs. Otherwise the last entry of block m becomes r_m(z) − qs. Differentiate in s. ∎
+
+Put B^±_cls = −Σ_j B_{±,j}E_{n+j}, PA = Φ(A), PB_± = Φ(B^±_cls) and G^(j) = Φ(E_{n+j}). Then PA = F + Σ_j 2q·w_{0,j}·G^(j) and PB_± = −Σ_j B_{±,j}G^(j). These are exactly the PA and PB_± of Theorem F (U = F/2q + μ·PA + s·PB_±). Write G = G^(last). From Lemma T1 one checks the following by telescoping sums: PB_+·F = 0, PB_−·F = 2q, PA·F = 4pq, and 4p·B_{+,j} − 4q·w_{0,j} = 4q(−1)^{r−1}P_{r−1} ≡ 0 mod 4q.
+
+**Lemma T2.**
+- (a) For all j and i ∈ I, 0 ≤ G^(j)·E_i ≤ G^(j)·F = 2q·w_{0,j}. Hence 0 ≤ PA_i ≤ 4pq. Moreover PA_i = 0 iff every G^(j)·E_i = 0, and PA_i = 4pq iff every G^(j)·E_i = G^(j)·F.
+- (b) G_i ∈ {0, 1, 2} for i ∈ I, and exactly five of them equal 1.
+- (c) PA_i is even. Let Y = PA + 4p·PB_+ and Z̃ = 4p·PB_− − PA. Then Y_i ≡ PA_i mod 4p and Y_i ≡ −PA_i mod 4q. If Y_i ≡ 0 mod 4pq or Z̃_i ≡ 0 mod 4pq, then PA_i ∈ {0, 4pq}.
+
+*Proof.*
+- (a) G^(j) is exceptional, since Cremona moves preserve exceptional classes (Karshon–Kessler, Lemma 2.16). G^(j) ≠ E_i because G^(j)·F ≥ 2 > 0 = E_i·F. Distinct exceptional classes meet non-negatively (both are represented by embedded J-spheres for generic tame J; positivity of intersections). This gives G^(j)·E_i ≥ 0. For the upper bound, take k ∈ I ∖ {i} and the reflection R in L − E_{i1} − E_i − E_k. It sends F − E_i to E_k, and R(G^(j)) ≠ E_k, so G^(j)·(F − E_i) = R(G^(j))·E_k ≥ 0. The rest follows from PA_i = Σ_j 2q·w_{0,j}·(G^(j)·E_i) and Σ_j (2q·w_{0,j})² = 4pq.
+- (b) Let d = G·L. Then G·F = 2 gives G_{i1} = d − 2. G² = −1 and c_1(G) = 1 then give Σ_{i∈I} G_i(2 − G_i) = 5.
+- (c) PA − F = Φ(A − W) has even coordinates. Also Y − 2F = −PA + 4q·Φ(C) for an integral class C, by the congruence above. Write PA_i = 2a and Y_i = 2y. Then y ≡ a mod 2p and y ≡ −a mod 2q. If y ≡ 0 mod 2pq, then 2pq divides a, because gcd(p, q) = 1; and 0 ≤ a ≤ 2pq. For Z̃: G = Φ(E_last) and B^+_cls + B^−_cls = q·E_last, so Z̃ = −Y + 4pq·G, and Z̃_i ≡ −Y_i mod 4pq. ∎
+
+**The test classes.** The right-hand class is D = Φ(E_a − E_b) if m is odd, where a and b are the last two indices of block m. If m is even, it is D = Φ(E_c − Σ_{block m} E_j), where c is the last index of block m − 1. The left-hand class D_L is defined in the same way with the parities swapped (for m = 1, block m − 1 = 0). In every case:
+- D·F = 0 and PA·D = 0;
+- G·D = 1;
+- PB_+·D = q, respectively PB_−·D_L = q;
+- D² = −2 and c_1(D) = 0, or D² = −(k_m + 1) and c_1(D) = 1 − k_m.
+
+All of these follow from Lemma T1 and Q_{m−2} + k_mQ_{m−1} = q, t_{m−1} = k_m. Since D_0 = D_{i1}, the last three facts give
+
+Σ_{G_i=0} D_i(D_i − 1) + Σ_{G_i=1} D_i² + Σ_{G_i=2} D_i(D_i + 1) = 1.
+
+The first and third sums consist of even non-negative terms. So D_i ∈ {0, 1} where G_i = 0, D_i ∈ {0, −1} where G_i = 2, and exactly one index with G_i = 1 has D_i = ±1. With G·D = 1 this gives D_0 + #{i : D_i = −1} = 1, and then Y·D = 4pq and Y·F = 4pq give
+
+Σ_{D_i=1} Y_i + Σ_{D_i=−1} (4pq − Y_i) = 0.   (★)
+
+The same holds for D_L with Z̃ in place of Y (Z̃·F = 4pq and Z̃·D_L = 4pq).
+
+**Theorem T.** For every residual class with q ≥ 2 satisfying (6.3),
+
+κ_+ ≥ 1/4p + 1/(4p(2pq − 1)) and κ_− ≥ −1/4p + 1/(4p(2pq − 1)).
+
+In fact κ_− = 0 (PROOF_T.md, Theorem T(2); this part also uses Theorem F(ii), i.e. that c_X is non-decreasing).
+
+*Proof.* If D_i ≠ 0, then 0 < PA_i < 4pq: D is an integral combination of the G^(j) with D·F = 0, so apply Lemma T2(a). By Lemma T2(c), every summand of (★) is then a non-zero even integer, and the sum is non-empty. So some summand is ≤ −2.
+- If D_i = 1 and Y_i ≤ −2, the row E_i has c_μ = PA_i > 0 and gives κ_+ ≥ −PB_{+,i}/PA_i ≥ 1/4p + 1/(2p·PA_i).
+- If D_i = −1 and Y_i ≥ 4pq + 2, the row F − E_i has c_μ = 4pq − PA_i > 0 and gives κ_+ ≥ PB_{+,i}/(4pq − PA_i) ≥ 1/4p + 1/(2p(4pq − PA_i)).
+
+Since PA_i is even with 0 < PA_i < 4pq, both bounds are at least 1/4p + 1/(4p(2pq − 1)). The left side is the same with D_L and Z̃, using the rows (PA_i, PB_{−,i}) and (4pq − PA_i, 2q − PB_{−,i}). ∎
+
+**Theorem 8.** No residual rational convex toric domain with q ≥ 2 has an infinite staircase. By Theorem T and Theorem F(iii)–(iv), each such domain either fails (6.3) or has c_X affine on both sides of a0. Together with Theorems 4 and 6: **if a rational convex toric domain has an infinite staircase, its moment polygon is a scaling of a reflexive polygon.** This is CGHMP Conjecture 1.23 for rational convex toric domains, assuming PROOF.md and PROOF_integer.md.
+
+**Checks.**
+- verify_T.py (Gemini) checks every identity above, and Theorem T(1)–(2), on 1778 pairs (p, q), on the 127 classes with (6.3) and per ≤ 32 and the 195 with per 36–42, and on 2056 abstract classes with W ~ F.
+- The referee's refcheck.py (its own Cremona reduction, weight expansions and rows) builds D and D_L in each class and checks every identity and bound: 727 classes with (6.3) at per 36–54 (min(κ_+ − 1/4p) = 1/4900, κ_− = 0 throughout, κ_± equal to frame.constraints), 6564 members of the family (p+2q; p, q⁴) with p ≤ 260, and abstract classes with three weights. lemma4_coeffs.py checks Lemma 4 of PROOF_T.md for all 48278 coprime pairs with p ≤ 400.
+- The census agrees: tcheck.py on all 39922 classes with q ≥ 2 and per 44–54 (classes_stream.py) finds 638 with (6.3). All have κ_+ > 1/4p and κ_− = 0, with min(κ_+ − 1/4p) = 1/4900, attained by (29;25,2,2,2,2). That class is in the family (p+2q; p, q⁴), where κ_+ = 1/(2(qM + p)) = 1/98.
 
 ## 4. Checks
 

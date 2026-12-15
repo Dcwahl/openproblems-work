@@ -1,0 +1,25 @@
+(36, False) 329
+(36, True) 8
+(38, False) 1510
+(38, True) 81
+(44, False) 1765
+(44, True) 72
+(46, False) 5781
+(46, True) 129
+(48, False) 2759
+(48, True) 16
+(50, False) 8868
+(50, True) 176
+(52, False) 6392
+(52, True) 93
+(54, False) 13719
+(54, True) 152
+n_strict_minus_bound {4: 73, 3: 42, 2: 37, 1: 3, 8: 89, 7: 147, 6: 85, 5: 93, 0: 2, 10: 47, 9: 7, 11: 53, 12: 49}
+supp_minus_bound {0: 724, -1: 3}
+m {3: 62, 1: 413, 2: 252}
+n {8: 142, 7: 164, 6: 145, 5: 30, 10: 60, 11: 35, 9: 93, 3: 3, 4: 5, 12: 20, 13: 14, 14: 8, 15: 5, 16: 2, 17: 1}
+D_witness_is_argmax {True: 726, False: 1}
+DL_witness_is_argmax {True: 712, False: 15}
+min_gapR 1/4900
+min_DLgap 1/7832
+time 1.2s

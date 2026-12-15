@@ -67,4 +67,11 @@ Run these from this folder, with Python 3, numpy and the repo's `scripts/` on th
 - `fibre/census_ext.py`, `fibre/classes_ext.py`: the per 28–32 capacity census (`classes32.json`, `results/residual/census32.jsonl`).
 - `fibre/binding.py`, `show.py`, `leftblock.py`: diagnostics.
 - `fibre/ref/`: the referee's independent code, sharing no code with the above. `run_kappa.py` checks Lemma F and κ± on the census. `run_ech.py` checks κ± against exact ECH bounds and Cremona packings. `run_fam.py` and `run_fam_ech.py` check Proposition FAM. `run_BD.py` checks (A) and (B). `run_ext.py` and `run_lemF_ext.py` cover per 34–42. Outputs are in `results/residual/fibre/ref/`.
+- `fibre/classes_stream.py LO HI OUTDIR`: the same classes as classes_ext.py, generated one at a time with constant memory (per 54 takes about 40 minutes). It was used for per 44–54 (`results/residual/fibre/enum44_54.log`, `t44_54.log`, and `t44_54_fibre.jsonl` for the 638 classes with (6.3)).
+
+## §3h: Theorem T (Conjecture T)
+
+- `fibre/conjT/verify_T.py`: Gemini's checker for PROOF_T.md (Lemmas 1–5, D, D_L, Theorem T).
+- `fibre/conjT/refcheck.py`: the referee's independent checker (`python refcheck.py OUT.jsonl classesXX.json ...`, or `--extra`). `refextra2.py` covers the family (p+2q; p, q⁴) for p ≤ 260 and abstract three-weight classes. `lemma4_coeffs.py` checks Lemma 4 for p ≤ 400.
+- Logs and outputs are in `results/residual/fibre/conjT/`.
 

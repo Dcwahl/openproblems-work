@@ -1,0 +1,11 @@
+('extra', False) 882
+('extra', True) 14
+n_strict_minus_bound {0: 11, 2: 3}
+supp_minus_bound {0: 14}
+m {2: 5, 4: 4, 6: 1, 1: 2, 3: 2}
+n {1: 3, 2: 11}
+D_witness_is_argmax {True: 14}
+DL_witness_is_argmax {True: 14}
+min_gapR 985/6625108
+min_DLgap 1/4756
+time 0.2s
