@@ -1,0 +1,35 @@
+== Step 0 (issue 5): explicit F vs brute-force S(n), exact
+{'r': '7/2', 'S_qm_match': True, 'max_tail': '1/2', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '9/2', 'S_qm_match': True, 'max_tail': '1/2', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '7/3', 'S_qm_match': True, 'max_tail': '1', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '8/3', 'S_qm_match': True, 'max_tail': '1', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '9/4', 'S_qm_match': True, 'max_tail': '3/4', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '11/5', 'S_qm_match': True, 'max_tail': '6/5', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '21/10', 'S_qm_match': True, 'max_tail': '3/2', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '43/7', 'S_qm_match': True, 'max_tail': '3', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '48/5', 'S_qm_match': True, 'max_tail': '2', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '51/25', 'S_qm_match': True, 'max_tail': '2', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+{'r': '61/9', 'S_qm_match': True, 'max_tail': '4/3', 'tail_lt_q': True, 'mean': '0', 'jumps_ok': True, 'distinct': True, 'j_eq_q_const': True, 'halfZ': True}
+== Step 6 (issue 1): 2x2 Rauzy matrices, rho unit of norm 1
+{'r': '7/2', 'n0': 0, 'L': 10, 'M': [[19, -32], [-16, 27]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '23+4*r33', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 4}
+{'r': '9/2', 'n0': 0, 'L': 18, 'M': [[145, -128], [-128, 113]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '129+16*r65', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 4}
+{'r': '7/3', 'n0': 0, 'L': 6, 'M': [[4, -9], [-3, 7]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '11/2+3/2*r13', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 6}
+{'r': '8/3', 'n0': 0, 'L': 7, 'M': [[11, -6], [-9, 5]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '8+3/2*r28', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 6}
+{'r': '9/4', 'n0': 0, 'L': 10, 'M': [[41, -32], [-32, 25]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '33+8*r17', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 8}
+{'r': '11/5', 'n0': 0, 'L': 4, 'M': [[4, -1], [-3, 1]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '5/2+1/2*r21', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 10}
+{'r': '21/10', 'n0': 0, 'L': 22, 'M': [[3009, -1280], [-2560, 1089]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '2049+320*r41', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 20}
+{'r': '43/7', 'n0': 0, 'L': 50, 'M': [[1184, -245], [-1155, 239]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '1423/2+35/2*r1653', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 14}
+{'r': '48/5', 'n0': 0, 'L': 67, 'M': [[8023, -8925], [-7854, 8737]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '8380+357/2*r2204', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 10}
+{'r': '51/25', 'n0': 0, 'L': 22, 'M': [[221, -200], [-200, 181]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '201+20*r101', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 50}
+{'r': '61/9', 'n0': 0, 'L': 156, 'M': [[59952894255046, -33447062235195], [-58930538223915, 32876701017031]], 'detM': 1, 'lengths_linear': True, 'eigvec': True, 'charpoly': True, 'rho': '92829595272077/2+1592717249295/2*r3397', 'N_rho': '1', 'rho_eq_certify': True, 'cells': 18}
+== Step 1 (issue 6): static cell boundaries == recursive (renorm.py) partition
+{'r': '7/2', 'levels': 31, 'mismatches': 0, 'cells': 4, 'two_q': 4}
+{'r': '9/2', 'levels': 37, 'mismatches': 0, 'cells': 4, 'two_q': 4}
+{'r': '7/3', 'levels': 29, 'mismatches': 0, 'cells': 6, 'two_q': 6}
+{'r': '9/4', 'levels': 28, 'mismatches': 0, 'cells': 8, 'two_q': 8}
+{'r': '11/5', 'levels': 31, 'mismatches': 0, 'cells': 10, 'two_q': 10}
+{'r': '8/3', 'levels': 30, 'mismatches': 0, 'cells': 6, 'two_q': 6}
+{'r': '21/10', 'levels': 32, 'mismatches': 0, 'cells': 20, 'two_q': 20}
+{'r': '43/7', 'levels': 81, 'mismatches': 0, 'cells': 14, 'two_q': 14}
+{'r': '61/9', 'levels': 43, 'mismatches': 0, 'cells': 18, 'two_q': 18}
+ check_step0_rauzy.py  8.99s user 0.03s system 99% cpu 9.018 total

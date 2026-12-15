@@ -1,0 +1,5 @@
+(1) P(g,phi) == block sum: True
+(2) H(g+1)-H(g) == psi(phi-g): True ; H(0) == 0: True
+(3) int_0^1 F_x - x kappa(x) = 0
+(4) int phi(phi-1/2) = 1/12 ; int_{1-x}^1 psi - (x/4 - x^2/12) = 0
+(5) control, kappa + 1/100: True
